@@ -78,8 +78,19 @@ export function configChecks(env, legalSource) {
     badKeys.length ? `${badKeys.join(" and ")} must be 64 hex characters. CODE_PEPPER_V1 must be the escrowed value: a new one voids every unclaimed card.` : "CODE_PEPPER_V1 and IP_HASH_KEY are set.",
   );
 
-  if (!val(env, "RESEND_API_KEY")) {
-    add("email", "Email delivery", "fail", "No RESEND_API_KEY: link emails, recovery links and gift codes are logged in the admin but not delivered.");
+  const smtpHost = val(env, "SMTP_HOST");
+  if (smtpHost) {
+    const user = val(env, "SMTP_USER");
+    const from = val(env, "EMAIL_FROM") || user;
+    if (!user || !val(env, "SMTP_PASS")) {
+      add("email", "Email delivery", "fail", "SMTP_HOST is set but SMTP_USER or SMTP_PASS is missing, so every email fails.");
+    } else if (/@(gmail|googlemail|outlook|hotmail|live|yahoo|icloud|me).[a-z.]+>?s*$/i.test(from)) {
+      add("email", "Email delivery", "warn", `Sending through ${smtpHost} as ${from}: fine for testing, but launch email should come from Saudade's own domain (Resend, HANDOVER §3).`);
+    } else {
+      add("email", "Email delivery", "ok", `Sending through ${smtpHost} as ${from}.`);
+    }
+  } else if (!val(env, "RESEND_API_KEY")) {
+    add("email", "Email delivery", "fail", "No RESEND_API_KEY or SMTP_HOST: link emails, recovery links and gift codes are logged in the admin but not delivered.");
   } else {
     const from = val(env, "EMAIL_FROM");
     const fromDomain = /@([^>\s]+)>?\s*$/.exec(from)?.[1]?.toLowerCase() ?? "";

@@ -1,12 +1,15 @@
 /**
- * Airmail route (recover masthead): a little biplane carries your link from the Saudade postmark
- * to a heart pin, round and round, along a dashed route that marches like a moving map. A
- * gumroad.com-style character loop; constant motion, so linear dashes and a smooth ease-in-out
- * flight. Reduced motion hides the plane and keeps the route. Decorative.
+ * Airmail route (recover masthead, and "Lost your link?" on the home page): the hero's biplane
+ * tows your envelope from the Saudade postmark to a heart pin, round and round, along a dashed
+ * route that marches like a moving map. A gumroad.com-style character loop; constant motion, so
+ * linear dashes and a smooth ease-in-out flight. Reduced motion hides the plane and keeps the
+ * route. Decorative. `clipId` must be unique on the page (the biplane's rudder stripes).
  */
+import { BiplaneShape } from "@/components/public/home/HomeArt";
+
 const ROUTE = "M44 214 C 112 150, 52 92, 158 92 S 288 140, 318 50";
 
-export function MailLoop({ className }: { className?: string }) {
+export function MailLoop({ className, clipId = "ix-route-fin" }: { className?: string; clipId?: string }) {
   return (
     <svg viewBox="0 0 360 260" className={`ix-route ${className ?? ""}`} aria-hidden focusable="false">
       <path className="ix-route__path" d={ROUTE} fill="none" stroke="var(--accent-navy)" strokeWidth="2.5" strokeDasharray="3 8" strokeLinecap="round" />
@@ -30,17 +33,16 @@ export function MailLoop({ className }: { className?: string }) {
       </text>
 
       <g className="ix-route__traveller">
-        <g transform="scale(1.35) translate(-26 -16)">
-          {/* the envelope it carries */}
-          <rect x="-4" y="22" width="22" height="15" rx="2" fill="var(--paper-raised)" stroke="var(--accent-navy)" strokeWidth="2" />
-          <path d="M-4 22 L7 31 L18 22" fill="none" stroke="var(--accent-navy)" strokeWidth="2" strokeLinejoin="round" />
-          <path d="M7 22v-4" stroke="var(--accent-navy)" strokeWidth="1.6" />
-          {/* the plane, nose to the right */}
-          <path d="M6 10h30c6 0 10 2.5 10 5s-4 5-10 5H10c-3 0-5-2-5-5z" fill="var(--accent-terracotta)" stroke="var(--accent-navy)" strokeWidth="2.2" strokeLinejoin="round" />
-          <rect x="16" y="2" width="20" height="5" rx="2.5" fill="var(--paper-raised)" stroke="var(--accent-navy)" strokeWidth="2" />
-          <path d="M22 7v3M31 7v3" stroke="var(--accent-navy)" strokeWidth="2" />
-          <path d="M6 12l-6-6v14z" fill="var(--accent-ochre)" stroke="var(--accent-navy)" strokeWidth="2" strokeLinejoin="round" />
-          <path d="M48 8v14" stroke="var(--accent-navy)" strokeWidth="2.2" strokeLinecap="round" />
+        {/* the hero's biplane, mirrored so its nose leads, centred on the route */}
+        <g transform="scale(-0.46 0.46) translate(-84 -44)">
+          <BiplaneShape clipId={clipId} tow />
+        </g>
+        {/* towing your envelope, as the hero tows its banner */}
+        <path d="M-38.6 0 L-44 2" stroke="var(--accent-navy)" strokeWidth="1.4" strokeLinecap="round" />
+        <g transform="translate(-68 -5)">
+          <rect width="24" height="16" rx="2" fill="var(--paper-raised)" stroke="var(--accent-navy)" strokeWidth="1.8" />
+          <path d="M0 0 L12 9 L24 0" fill="none" stroke="var(--accent-navy)" strokeWidth="1.8" strokeLinejoin="round" />
+          <path d="M12 13.4s-2.6-1.6-3.2-3.2c-.4-1.1.3-2.3 1.5-2.3.7 0 1.2.4 1.7 1 .5-.6 1-1 1.7-1 1.2 0 1.9 1.2 1.5 2.3-.6 1.6-3.2 3.2-3.2 3.2z" fill="var(--accent-red)" />
         </g>
         <animateMotion dur="6s" repeatCount="indefinite" rotate="auto" path={ROUTE} keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.45 0 0.25 1" />
       </g>

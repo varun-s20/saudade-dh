@@ -4,6 +4,7 @@
  */
 import type { ReactNode } from "react";
 import { HeartSeal } from "@/components/stamps/HeartSeal";
+import "./biplane.css";
 
 const NAVY = "var(--accent-navy)";
 const LINE = { stroke: NAVY, strokeWidth: 2.4, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
@@ -12,13 +13,23 @@ const LINE = { stroke: NAVY, strokeWidth: 2.4, strokeLinejoin: "round" as const,
  * A 1930s barnstorming biplane, drawn side-on with its nose to the left: a cowled radial engine
  * and a spinning prop, two wings with N-struts and bracing wires, a pilot in a leather helmet and
  * goggles with a scarf streaming back, a heart roundel on the fuselage and a striped rudder.
- * Used by the hero (towing a banner) and the year timeline (flying the route, mirrored).
+ * Used by the hero (towing a banner), the year timeline (flying the route, mirrored) and the
+ * airmail route on the recover page and "Lost your link?" (MailLoop, towing the envelope).
  * `clipId` must be unique on the page (it clips the rudder stripes). `tow` adds the line from
  * the tail that a banner's bridle ties to.
  */
 export function BiplaneCraft({ className, clipId, tow = false }: { className?: string; clipId: string; tow?: boolean }) {
   return (
     <svg viewBox="0 0 168 88" className={className} overflow="visible" aria-hidden>
+      <BiplaneShape clipId={clipId} tow={tow} />
+    </svg>
+  );
+}
+
+/** The biplane's drawing on its own (168 × 88 units, nose at the left), to place inside another SVG. */
+export function BiplaneShape({ clipId, tow = false }: { clipId: string; tow?: boolean }) {
+  return (
+    <>
       <defs>
         <clipPath id={clipId}>
           <path d="M130 40C135 31 141 23 149 21c6-1 8 3 7 7l-3 14z" />
@@ -67,7 +78,7 @@ export function BiplaneCraft({ className, clipId, tow = false }: { className?: s
       <path className="hm-plane__scarf" d="M104.5 31.5c7-3.4 12 1.6 20-2.4-2.6 4.6-9.6 5.6-17.6 5z" fill="var(--paper-raised)" stroke={NAVY} strokeWidth="1.5" strokeLinejoin="round" />
       {/* tow line to the banner's bridle */}
       {tow ? <path d="M152 47l16-3" stroke={NAVY} strokeWidth="1.6" strokeLinecap="round" /> : null}
-    </svg>
+    </>
   );
 }
 
@@ -101,7 +112,9 @@ export const OCCASION_ICONS: Record<string, ReactNode> = {
   ),
   plane: (
     <svg viewBox="0 0 24 24">
-      <path {...STROKE} d="M3 13.5l7-1.8L14.5 4c.8-1.3 2.8-1 2.6.6l-.9 6.7 4.3 1.6c.9.4.7 1.7-.3 1.8l-5 .2-3.7 5.8c-.5.8-1.8.4-1.7-.6l.5-4.8-6.1-.7c-1-.1-1.1-1-.2-1.1z" />
+      {/* the hero's biplane as a line icon: prop, fuselage and tail, top wing on struts, wheel */}
+      <path {...STROKE} d="M3.2 9.4v6M5 12.5c0-1.1.9-1.7 2-1.7h9l3.4-2.6c.5-.4 1.1 0 1.1.6v6.5c0 .6-.6 1-1.1.6L16 14.2H7c-1.1 0-2-.6-2-1.7zM6.8 7.2h8.4M8.6 7.2v3.6M13.4 7.2v3.6M10 14.2v2" />
+      <circle {...STROKE} cx="10" cy="17.6" r="1.4" />
     </svg>
   ),
   house: (

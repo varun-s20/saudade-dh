@@ -127,26 +127,7 @@
       rotate: 1deg;
     }
   }
-  .hm-plane__prop {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: hm-prop 120ms linear infinite;
-  }
-  @keyframes hm-prop {
-    50% {
-      transform: scaleY(0.15);
-    }
-  }
-  .hm-plane__scarf {
-    transform-box: fill-box;
-    transform-origin: 0% 40%;
-    animation: hm-scarf 420ms var(--motion-ease-in-out) infinite alternate;
-  }
-  @keyframes hm-scarf {
-    to {
-      transform: skewY(-9deg) scaleX(0.9);
-    }
-  }
+  /* The propeller and scarf animate in biplane.css (shared with the airmail route). */
   /* The tow: a bridle, then the banner, fluttering from its leading edge */
   .hm-plane__tow {
     display: flex;
@@ -1972,14 +1953,14 @@
 
   /* ── Still states ──────────────────────────────────────────────────────── */
   @media (prefers-reduced-motion: reduce) {
-    html:not([data-motion="full"]) :is(.hm-plane__bob, .hm-plane__craft, .hm-plane__prop, .hm-plane__scarf, .hm-plane__tow, .hm-plane__banner, .hm-phone__seal, .kn-art, .hm-hero__peek, .hm-hero__sun, .hm-yr-swap, .hm-yr__craft) {
+    html:not([data-motion="full"]) :is(.hm-plane__bob, .hm-plane__craft, .hm-plane__tow, .hm-plane__banner, .hm-phone__seal, .kn-art, .hm-hero__peek, .hm-hero__sun, .hm-yr-swap, .hm-yr__craft) {
       animation: none !important;
     }
     html:not([data-motion="full"]) .hm-plane__bob {
       transform: translateX(52vw);
     }
   }
-  html[data-motion="reduce"] :is(.hm-plane__bob, .hm-plane__craft, .hm-plane__prop, .hm-plane__scarf, .hm-plane__tow, .hm-plane__banner, .hm-phone__seal, .kn-art, .hm-hero__peek, .hm-hero__sun, .hm-yr-swap, .hm-yr__craft) {
+  html[data-motion="reduce"] :is(.hm-plane__bob, .hm-plane__craft, .hm-plane__tow, .hm-plane__banner, .hm-phone__seal, .kn-art, .hm-hero__peek, .hm-hero__sun, .hm-yr-swap, .hm-yr__craft) {
     animation: none !important;
   }
   html[data-motion="reduce"] .hm-plane__bob {

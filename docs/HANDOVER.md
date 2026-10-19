@@ -96,6 +96,7 @@ API against a test database). Vercel deploys `main`; preview deployments get the
 | `CODE_PEPPER_V1` | Yes | 64 hex. **Escrow in two places**: losing it voids every unclaimed card |
 | `IP_HASH_KEY` | Yes | 64 hex. Keys IP addresses for rate limits; can be rotated any time |
 | `RESEND_API_KEY` | Yes | Without it, emails are logged in the admin but never sent |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | Testing only | Send through an SMTP server instead of Resend (used when `SMTP_HOST` is set). For staging with a Gmail account: `smtp.gmail.com`, `465`, the Gmail address, and an App Password (Google Account → Security → App passwords; needs 2-Step Verification). Emails come from that Gmail address to anyone, ~500 a day. Remove these for launch so Resend sends from Saudade's domain |
 | `EMAIL_FROM` | Yes | e.g. `Saudade <letters@saudade.gift>`, on the verified domain. Before the domain exists, `Saudade <onboarding@resend.dev>` works for testing, but Resend then delivers only to its own account's address |
 | `PUBLIC_APP_ORIGIN` | Yes | e.g. `https://saudade.gift`: the start of every emailed link, and where the emails' images load from. Unset, emails use the address the request came in on (fine on one domain; set it so preview deployments never email their own URLs) |
 | `CRON_SECRET` | Yes | Any long random string. Vercel Cron sends it to the nightly job; the backup workflow uses it to report in |

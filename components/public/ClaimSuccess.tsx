@@ -76,6 +76,12 @@ const NEXT = [
   ["Seal it, then give it", "Their first tap opens it. You can keep adding afterwards."],
 ] as const;
 
+/** Coming back with a new code (after a code reset): the envelope already has stamps in it. */
+const nextFor = (filled: number) =>
+  filled
+    ? ([[`Pick up where you left off`, `${filled} of 4 stamps already ${filled === 1 ? "has" : "have"} something in ${filled === 1 ? "it" : "them"}. Add or change anything.`], NEXT[1], NEXT[2]] as const)
+    : NEXT;
+
 function Gentle({ title, body, action }: { title: string; body: string; action: React.ReactNode }) {
   return (
     <>
@@ -91,6 +97,7 @@ function Gentle({ title, body, action }: { title: string; body: string; action: 
 }
 
 function Claimed({ token, envelope }: { token: string; envelope: SenderEnvelope }) {
+  const filled = Object.keys(envelope.contents).length;
   const origin = useOrigin();
   const canShare = useCanShare();
   const link = `${origin}${senderPath(token)}`;
@@ -132,13 +139,23 @@ function Claimed({ token, envelope }: { token: string; envelope: SenderEnvelope 
     <>
       <PageMasthead
         tone="sky"
-        eyebrow="Step 2 of 3 · Keep your link"
+        eyebrow={filled ? "Welcome back · Your new link" : "Step 2 of 3 · Keep your link"}
         title={
-          <>
-            Your envelope is <em>yours.</em>
-          </>
+          filled ? (
+            <>
+              Welcome back to your <em>envelope.</em>
+            </>
+          ) : (
+            <>
+              Your envelope is <em>yours.</em>
+            </>
+          )
         }
-        lede="This is your private link. Use it any time to add to your envelope or change what's inside, before or after you give it."
+        lede={
+          filled
+            ? "Everything you put inside is still here. This is your new private link: keep it somewhere safe and use it to come back any time."
+            : "This is your private link. Use it any time to add to your envelope or change what's inside, before or after you give it."
+        }
         art={
           <span className="ix-thunk block">
             <Postmark
@@ -166,7 +183,7 @@ function Claimed({ token, envelope }: { token: string; envelope: SenderEnvelope 
                   <Stamp kind="letter" width={60} rotate={4} />
                 </StampBox>
               </div>
-              <AddressLines items={NEXT.map(([t, b], i) => [`${i + 1} · ${t}`, b] as const)} />
+              <AddressLines items={nextFor(filled).map(([t, b], i) => [`${i + 1} · ${t}`, b] as const)} />
               {site.captureSenderEmailAtClaim && (
                 <div className="border-t-[1.5px] border-dashed border-paper-edge pt-6">
                   <EmailMe token={token} saved={envelope.unit.senderEmail} />
@@ -195,7 +212,7 @@ function Claimed({ token, envelope }: { token: string; envelope: SenderEnvelope 
           </div>
 
           <InkLink href={senderPath(token)} size="lg" className="mt-10">
-            Start filling your envelope
+            {filled ? "Open your envelope" : "Start filling your envelope"}
           </InkLink>
         </PostcardSheet>
       </div>

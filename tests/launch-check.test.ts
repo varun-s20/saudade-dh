@@ -39,6 +39,13 @@ describe("npm run launch:check (developer only, not in the admin)", () => {
     expect(configChecks(env, approved).filter((c) => c.status !== "ok")).toEqual([]);
   });
 
+  it("accepts Gmail over SMTP for testing, and says it isn't the launch setup", () => {
+    const gmail = { SMTP_HOST: "smtp.gmail.com", SMTP_USER: "varun4467@gmail.com", SMTP_PASS: "abcdefghijklmnop" };
+    expect(byId(configChecks(gmail, legal)).email.status).toBe("warn");
+    expect(byId(configChecks({ ...gmail, SMTP_PASS: "" }, legal)).email.status).toBe("fail");
+    expect(byId(configChecks({ ...gmail, EMAIL_FROM: "Saudade <letters@saudade.gift>" }, legal)).email.status).toBe("ok");
+  });
+
   it("refuses hosting-provider domains and the wrong data source", () => {
     const c = byId(configChecks({ NEXT_PUBLIC_DATA_SOURCE: "mock", NEXT_PUBLIC_CHIP_DOMAIN: "saudade.vercel.app" }, legal));
     expect(c.chip_domain.status).toBe("fail");

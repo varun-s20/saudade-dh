@@ -1037,6 +1037,14 @@ batches, support actions, history, activity. Taken out:
   timeline, the "Proposed" badge on Reset the reveal, and open-question numbers like "(O2)" in admin text.
   The batch screen's placeholder-domain warning stays (it protects whoever generates a batch), reworded.
 
+### D-092 · SMTP as a second way to send (Gmail for staging)
+Resend's test sender only delivers to its own account, and the domain isn't decided yet (O2), so staging couldn't
+email anyone else. `lib/server/email.ts` now also sends over SMTP (nodemailer 10, pinned, no dependencies), used
+when `SMTP_HOST` is set: a Gmail account with an App Password sends as itself to anyone, authenticated by Google,
+so it isn't spam-flagged the way a forged sender would be. Launch still uses Resend on Saudade's domain;
+`npm run launch:check` warns while a free-mail sender is configured. Delivery is split from logging
+(`deliver()`), tested against a fake SMTP server in `tests/email-delivery.test.ts`.
+
 ### D-091 · Emails look like the site
 Every email is now HTML in the site's look (`lib/email/html.ts`) with the plain-text version alongside: linen
 ground, the stamp-and-heart wordmark, a paper card edged with the airmail stripe and a postmark, a block-capital

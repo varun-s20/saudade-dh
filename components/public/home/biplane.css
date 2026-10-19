@@ -1,0 +1,39 @@
+/*
+ * The biplane's own motion (components/public/home/HomeArt.tsx BiplaneShape): the propeller
+ * flicking through its blur disc and the pilot's scarf in the slipstream. Shared by the hero, the
+ * year timeline and the airmail route (recover page, "Lost your link?"), so it lives outside
+ * home.css. Linear for the constant prop, ease-in-out for the flutter; still for reduced motion.
+ */
+@layer theme, base, components, utilities;
+
+@layer components {
+  .hm-plane__prop {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hm-prop 120ms linear infinite;
+  }
+  @keyframes hm-prop {
+    50% {
+      transform: scaleY(0.15);
+    }
+  }
+  .hm-plane__scarf {
+    transform-box: fill-box;
+    transform-origin: 0% 40%;
+    animation: hm-scarf 420ms var(--motion-ease-in-out) infinite alternate;
+  }
+  @keyframes hm-scarf {
+    to {
+      transform: skewY(-9deg) scaleX(0.9);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html:not([data-motion="full"]) :is(.hm-plane__prop, .hm-plane__scarf) {
+      animation: none !important;
+    }
+  }
+  html[data-motion="reduce"] :is(.hm-plane__prop, .hm-plane__scarf) {
+    animation: none !important;
+  }
+}

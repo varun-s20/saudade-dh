@@ -35,9 +35,22 @@ export const env = {
   codePepper: () => key32("CODE_PEPPER_V1"),
   /** Keys IP addresses for rate limits and abuse correlation; raw IPs are never stored. */
   ipHashKey: () => key32("IP_HASH_KEY"),
-  /** Optional: transactional email via Resend. Without it, emails are logged, not delivered. */
+  /** Optional: transactional email via Resend. Without it (or SMTP), emails are logged, not delivered. */
   resendApiKey: () => process.env.RESEND_API_KEY?.trim() || null,
-  emailFrom: () => process.env.EMAIL_FROM?.trim() || "Saudade <letters@saudade.example>",
+  /**
+   * Optional: send through an SMTP server instead (checked first). Gmail: SMTP_HOST=smtp.gmail.com,
+   * SMTP_USER = the Gmail address, SMTP_PASS = a 16-letter App Password (Google Account → Security →
+   * App passwords; needs 2-Step Verification). Port 465 is TLS from the start; 587 upgrades with STARTTLS.
+   */
+  smtp: () => {
+    const host = optional("SMTP_HOST");
+    if (!host) return null;
+    const port = Number(optional("SMTP_PORT") ?? 465);
+    // App Passwords are shown in groups of four ("abcd efgh ijkl mnop"): the spaces aren't part of it.
+    return { host, port, secure: port === 465, user: optional("SMTP_USER"), pass: process.env.SMTP_PASS?.replace(/\s+/g, "") || null };
+  },
+  /** Who emails come from. Gmail only sends as its own address, so with SMTP_USER that's the default. */
+  emailFrom: () => optional("EMAIL_FROM") || (optional("SMTP_USER") ? `Saudade <${optional("SMTP_USER")}>` : "Saudade <letters@saudade.example>"),
   /** Optional: the public origin used in emailed links. Defaults to the request's own origin. */
   publicOrigin: () => process.env.PUBLIC_APP_ORIGIN?.trim().replace(/\/+$/, "") || null,
   /** Bearer secret Vercel Cron sends to /api/cron/*. Unset = the cron routes refuse every call. */

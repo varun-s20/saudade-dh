@@ -107,7 +107,7 @@ export function GoodToKnowBento() {
               </>
             }
             body="We'll send it again, to the email you gave us."
-            art={<MailLoop className="kn-art__route" />}
+            art={<MailLoop className="kn-art__route" clipId="kn-route-fin" />}
           />
           <Scene
             i={2}
