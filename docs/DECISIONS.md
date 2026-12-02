@@ -1066,7 +1066,8 @@ The client renamed the brand **Suente** and sent the branding manager's suite (0
   Terracotta uses `--ink-deep` (5.3:1).
 - **Type:** Gryphius MVB (titles, capitals), Emmascript MVB Std (subheadings, script words, the sender's hand),
   FreeSerif (body and interface). FreeSerif is self-hosted (GNU FreeFont). The two MVB faces are commercial and
-  need a web licence, so the open look-alikes IM Fell English SC and La Belle Aurore stand in until the files
+  need a web licence, so the open look-alikes IM Fell English SC and Nothing You Could Do (La Belle Aurore at
+  first; its capital G, F and I weren't legible) stand in until the files
   arrive (OPEN_QUESTIONS O16); the swap is two loaders in `app/fonts.ts`. Numbers (stats, counts, dates) are set
   in FreeSerif bold, because the display face's old-style "1" reads as "I".
 - **Logo suite:** the primary wordmark, the script logo and the submark were exported as vectors from the

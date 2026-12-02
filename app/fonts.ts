@@ -9,7 +9,9 @@
  * Gryphius MVB and Emmascript MVB Std are commercial MVB Fonts faces: they need a WEB licence
  * before they can ship (desktop licences and the presentation's embedded copies don't cover a
  * website). Until those files arrive, the closest open (SIL OFL) stand-ins load into the same
- * variables: IM Fell English SC (worn old-style capitals) and La Belle Aurore (an inky pen script).
+ * variables: IM Fell English SC (worn old-style capitals) and Nothing You Could Do (an inky pen
+ * hand whose capitals stay legible; La Belle Aurore was tried first, but its G, F and I read as
+ * S, J and J).
  *
  * To switch to the licensed faces: put the .woff2 files in styles/fonts/, replace the two
  * `next/font/google` loaders below with `localFont({ src: "../styles/fonts/<file>.woff2", ... })`
@@ -17,7 +19,7 @@
  *
  * Performance (QA_CHECKLIST §4): `subsets` = what is PRELOADED; other scripts load on demand.
  */
-import { IM_Fell_English_SC, La_Belle_Aurore } from "next/font/google";
+import { IM_Fell_English_SC, Nothing_You_Could_Do } from "next/font/google";
 import localFont from "next/font/local";
 
 /** Primary: worn, ink-stamped capitals (stand-in for Gryphius MVB). One weight. */
@@ -29,7 +31,7 @@ export const brandDisplay = IM_Fell_English_SC({
 });
 
 /** Secondary: the inky handwritten signature (stand-in for Emmascript MVB Std). One weight. */
-export const brandScript = La_Belle_Aurore({
+export const brandScript = Nothing_You_Could_Do({
   subsets: ["latin"],
   weight: "400",
   variable: "--font-brand-script",

@@ -5,7 +5,7 @@
  *
  * Email-safe on purpose: tables and inline styles (Gmail strips most <style>), PNG images instead
  * of SVG (public/email/, drawn by scripts/email-assets.mjs), and web fonts with solid fallbacks
- * (Apple Mail shows the open stand-ins IM Fell English SC and La Belle Aurore; Gmail and Outlook
+ * (Apple Mail shows the open stand-ins IM Fell English SC and Nothing You Could Do; Gmail and Outlook
  * show Georgia and the system script). Every message also carries the plain-text version (templates.ts).
  */
 
@@ -47,7 +47,7 @@ const C = {
 const FONT = {
   display: "'Gryphius MVB','IM Fell English SC',Georgia,'Times New Roman',serif",
   ui: "FreeSerif,Georgia,'Times New Roman',serif",
-  hand: "'Emmascript MVB Std','La Belle Aurore','Segoe Script','Bradley Hand',cursive",
+  hand: "'Emmascript MVB Std','Nothing You Could Do','Segoe Script','Bradley Hand',cursive",
 };
 
 export const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -92,7 +92,7 @@ export function renderEmailHtml(c: EmailContent, opts: { subject: string; origin
 <meta name="color-scheme" content="light">
 <meta name="supported-color-schemes" content="light">
 <title>${esc(opts.subject)}</title>
-<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=La+Belle+Aurore&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Nothing+You+Could+Do&display=swap" rel="stylesheet">
 <style>
   body{margin:0;padding:0;-webkit-text-size-adjust:100%}
   @media (max-width:600px){.sd-pad{padding:28px 22px 26px !important}.sd-h1{font-size:28px !important}.sd-mark{width:56px !important;height:56px !important}}

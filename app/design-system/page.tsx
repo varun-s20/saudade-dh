@@ -149,7 +149,7 @@ function TypeSection() {
         </div>
 
         <div>
-          <SubHead note="Emmascript MVB Std (stand-in: La Belle Aurore) · --ff-hand · 1.6rem / 1.55, ink-letter on aged paper">Handwriting: the letter</SubHead>
+          <SubHead note="Emmascript MVB Std (stand-in: Nothing You Could Do) · --ff-hand · 1.6rem / 1.55, ink-letter on aged paper">Handwriting: the letter</SubHead>
           <PaperSheet edge="deckled" tone="aged" ruled className="px-6 pt-6 pb-8" seed={9}>
             <p className="font-hand text-[length:var(--text-letter)] leading-[var(--leading-letter)] text-ink-letter">Dear {sampleLetter.to},</p>
             {sampleLetter.body

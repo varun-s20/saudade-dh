@@ -138,7 +138,7 @@
    * Primary (headers, titles): Gryphius MVB. Secondary (subheadings, script accents, the sender's
    * hand): Emmascript MVB Std. Supporting (body copy, UI): FreeSerif Medium. Until the licensed
    * Gryphius and Emmascript web fonts are in, app/fonts.ts loads the closest open stand-ins
-   * (IM Fell English SC, La Belle Aurore) into the same variables. */
+   * (IM Fell English SC, Nothing You Could Do) into the same variables. */
   --ff-display: var(--font-brand-display), "Gryphius MVB", Georgia, "Times New Roman", serif;
   --ff-script: var(--font-brand-script), "Emmascript MVB Std", "Segoe Script", cursive;
   --ff-hand: var(--font-brand-script), "Emmascript MVB Std", "Segoe Script", cursive;
