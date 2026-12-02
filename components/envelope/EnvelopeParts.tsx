@@ -117,7 +117,7 @@ export function EnvelopePocket({ toName, mark = true }: { toName?: string | null
       ) : null}
       {mark ? (
         <span className="postal-label absolute text-ink-faded opacity-70" style={{ right: "5%", bottom: "5.5%", fontSize: "clamp(0.5rem, 2.3cqw, 0.7rem)" }}>
-          Saudade
+          Suente
         </span>
       ) : null}
     </div>

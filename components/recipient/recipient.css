@@ -17,14 +17,16 @@
     }
   }
 
-  /* The desk the envelope rests on (same surface as the settled envelope view). */
+  /* The desk the envelope rests on (same surface as the settled envelope view): Faded Blue, the
+   * matchbox's table in the presentation (p.20), in burgundy ink (D-094). */
   .rc-desk {
-    background-color: var(--accent-cobalt);
-    background-image: var(--texture-riso), var(--texture-azulejo);
+    background-color: var(--brand-blue);
+    background-image: var(--texture-riso), var(--texture-linen-light);
     background-size:
       180px 180px,
-      var(--texture-azulejo-size) var(--texture-azulejo-size);
-    color: var(--paper);
+      var(--texture-linen-size);
+    color: var(--ink);
+    --print-shade: var(--paper-raised);
   }
 
   /* ── Sender preview (S13) ────────────────────────────────────────────── */

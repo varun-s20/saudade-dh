@@ -82,14 +82,14 @@ export function PublicShell({
 }
 
 /**
- * The footer. Same layout as the approved one (D-060), now drawn in the site's own language
- * (D-078): a navy linen band with a perforated top edge and a postmark's wavy cancellation lines,
- * block-capital headline with a script word, typewritten labels, the site's ticket button, and
- * the giant wordmark in large letters, cropped by the page edge.
+ * The footer. Same layout as the approved one (D-060), in the Suente brand (D-093, D-094): a
+ * Burgundy Ink band with a perforated top edge and a postmark's wavy cancellation lines; stamped
+ * capitals in cream with a Golden Love script word, the site's button, and the primary logo at
+ * full width in two tones, Faded Blue over a Terracotta print, cropped by the page edge.
  */
 export function PublicFooter() {
   return (
-    <footer className="ft band-ink mt-auto overflow-hidden">
+    <footer className="ft band-burgundy mt-auto overflow-hidden">
       <div className="wrap pt-20 md:pt-28">
         {/* the links take the width their labels need (never "Find my / private link"); the
             headline takes the rest */}
@@ -100,14 +100,14 @@ export function PublicFooter() {
             </h2>
             <p className="ft-lede mt-5 max-w-md">{site.tagline} A ceramic envelope with a letter inside, made to keep for years.</p>
             <div className="mt-8">
-              <InkLink href="/claim" variant="paper" size="lg" className="ft-cta">
+              <InkLink href="/claim" size="lg" className="ft-cta">
                 Claim your code
               </InkLink>
             </div>
           </div>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(11rem,1fr))] gap-8 sm:grid-cols-[repeat(3,max-content)] sm:gap-x-12 lg:pt-3 xl:gap-x-16">
             <nav aria-label="Start">
-              <p className="eyebrow text-ochre">Start</p>
+              <p className="eyebrow ft-label">Start</p>
               <ul className="mt-3 space-y-0.5">
                 <li>
                   <Link href="/claim" className="ft-link">
@@ -122,7 +122,7 @@ export function PublicFooter() {
               </ul>
             </nav>
             <nav aria-label="Help">
-              <p className="eyebrow text-ochre">Help</p>
+              <p className="eyebrow ft-label">Help</p>
               <ul className="mt-3 space-y-0.5">
                 <li>
                   <Link href="/help/tap" className="ft-link">
@@ -142,7 +142,7 @@ export function PublicFooter() {
               </ul>
             </nav>
             <nav aria-label="The fine print">
-              <p className="eyebrow text-ochre">Fine print</p>
+              <p className="eyebrow ft-label">Fine print</p>
               <ul className="mt-3 space-y-0.5">
                 <li>
                   <Link href="/privacy" className="ft-link">
@@ -159,13 +159,15 @@ export function PublicFooter() {
           </div>
         </div>
         <div className="ft-base mt-16 flex flex-col gap-2 pt-5 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 Saudade. Made to keep.</p>
-          <p className="postal-label">Showcase prototype · stamp artwork is placeholder</p>
+          <p>© 2026 Suente. Made to keep.</p>
+          <p className="postal-label">Little gestures, lasting reminders</p>
         </div>
       </div>
-      {/* Giant wordmark in large letters, cropped by the page edge: cream on an extruded coral side */}
+      {/* The primary logo at full width, cropped by the page edge: Faded Blue over a Terracotta print */}
       <div aria-hidden className="wrap mt-10 select-none md:mt-14">
-        <p className="ft-mark">Saudade</p>
+        <div className="ft-mark">
+          <span className="sd-wordmark" />
+        </div>
       </div>
     </footer>
   );

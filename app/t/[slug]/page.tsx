@@ -10,7 +10,7 @@ import { RecipientRoute } from "@/components/recipient/RecipientRoute";
 export const metadata: Metadata = {
   title: { absolute: "A letter for you" },
   description: "Something is waiting for you.",
-  openGraph: { title: "A letter for you", description: "Something is waiting for you.", type: "website", siteName: "Saudade" },
+  openGraph: { title: "A letter for you", description: "Something is waiting for you.", type: "website", siteName: "Suente" },
   twitter: { card: "summary", title: "A letter for you", description: "Something is waiting for you." },
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
 };

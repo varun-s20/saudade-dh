@@ -1,22 +1,23 @@
 import { CoverStack } from "@/components/motion/CoverStack";
-import { FirstTap, FourStamps, GoodToKnow, Hero, HowItWorks, Kept, Occasions, Wish } from "@/components/public/home/HomeSections";
+import { FirstTap, FourStamps, GoodToKnow, Hero, HowItWorks, Kept, Occasions, TapeCross, Wish } from "@/components/public/home/HomeSections";
 import { PublicShell } from "@/components/public/PublicShell";
 
 /**
- * S1: brand entry, told as a 1940s linen postcard ("Wish You Were Here", D-060). The order is a
- * story (D-074): what it is → why it matters → how it works → what goes inside → the moment they
- * open it → when people send one → how it keeps growing → answers. Colour bands alternate
- * (sky, sunset, cream, sea, sunset→cream, cream, seasons, cream), and the two pinned scroll
- * sequences never run back to back. The four stamps (sea) scroll up over how it works (D-078).
+ * S1: brand entry, in the Suente brand suite (D-093). The order is a story (D-074): what it is →
+ * why it matters → how it works → what goes inside → the moment they open it → when people send
+ * one → how it keeps growing → answers. Colour fields alternate (paper and stationery, Faded
+ * Blue, paper, Burgundy, Golden Love, paper, washi tape, the seasons, paper, a Terracotta footer;
+ * D-094), and the two pinned scroll sequences never run back to back. The four stamps (Burgundy) scroll up over how it works (D-078).
  */
 export default function Home() {
   return (
-    <PublicShell headTone="light">
+    <PublicShell>
       <Hero />
       <Wish />
       <CoverStack under={<HowItWorks />} over={<FourStamps />} />
       <FirstTap />
       <Occasions />
+      <TapeCross />
       <Kept />
       <GoodToKnow />
     </PublicShell>

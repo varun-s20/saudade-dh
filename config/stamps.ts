@@ -1,10 +1,14 @@
 /**
  * STAMP ASSET MAP: the single source for stamp artwork, colour, labels and motifs.
  *
- * When the client's artwork arrives (OPEN_QUESTIONS O4: SVG, or transparent PNG @2x/@3x):
- *   1. Drop the files in /public/stamps/ (keep the placeholders for reference).
+ * The artwork (D-093) is built from the Suente brand illustrations (Brand Presentation p.14):
+ * Letter = the typewriter, Song = the record player, each on its stamp's colour. The brand set has
+ * no camera or wireless, so Photos and Voice carry a camera and a cathedral radio drawn in the same
+ * sticker style (burgundy ink line over an offset colour block) until the branding manager supplies
+ * matching ones (docs/OPEN_QUESTIONS.md O4). To swap any artwork:
+ *   1. Drop the files in /public/stamps/ (SVG, or transparent PNG @2x/@3x).
  *   2. Point `art.src` (and `art.width`/`art.height`, the artwork's intrinsic aspect) at them.
- *   3. Set `art.placeholder = false`, which removes the "PLACEHOLDER" marking everywhere.
+ *   3. `art.placeholder = true` prints a "PLACEHOLDER" marking, for unapproved art only.
  * Nothing else in the codebase should reference stamp art paths.
  */
 import type { StampKind } from "@/lib/services/types";
@@ -53,7 +57,7 @@ export const STAMPS: Record<StampKind, StampDefinition> = {
     label: "Photos",
     denomination: "No. 1 · Photographs",
     accent: "terracotta",
-    art: { src: "/placeholders/stamps/photos.svg", width: 240, height: 300, placeholder: true },
+    art: { src: "/stamps/photos.svg", width: 240, height: 300, placeholder: false },
     motif: "snapshot",
     postmark: "SNAPSHOTS",
     place: { x: 8, y: 12, rotate: -4 },
@@ -71,7 +75,7 @@ export const STAMPS: Record<StampKind, StampDefinition> = {
     label: "Letter",
     denomination: "No. 2 · Correspondence",
     accent: "dusty-blue",
-    art: { src: "/placeholders/stamps/letter.svg", width: 240, height: 300, placeholder: true },
+    art: { src: "/stamps/letter.svg", width: 240, height: 300, placeholder: false },
     motif: "stationery",
     postmark: "BY HAND",
     place: { x: 55, y: 7, rotate: 3 },
@@ -89,7 +93,7 @@ export const STAMPS: Record<StampKind, StampDefinition> = {
     label: "Voice",
     denomination: "No. 3 · Wireless",
     accent: "sage",
-    art: { src: "/placeholders/stamps/voice.svg", width: 240, height: 300, placeholder: true },
+    art: { src: "/stamps/voice.svg", width: 240, height: 300, placeholder: false },
     motif: "radio",
     postmark: "ON THE AIR",
     place: { x: 11, y: 52, rotate: 2 },
@@ -107,7 +111,7 @@ export const STAMPS: Record<StampKind, StampDefinition> = {
     label: "Song",
     denomination: "No. 4 · Gramophone",
     accent: "ochre",
-    art: { src: "/placeholders/stamps/song.svg", width: 240, height: 300, placeholder: true },
+    art: { src: "/stamps/song.svg", width: 240, height: 300, placeholder: false },
     motif: "vinyl",
     postmark: "NOW PLAYING",
     place: { x: 56, y: 50, rotate: -3 },
@@ -133,11 +137,11 @@ export const HEART_SEAL: StampArt = {
 export const PLACEHOLDER_LABEL = "PLACEHOLDER · client artwork pending";
 
 /**
- * Each stamp's "world" colour field (Lisbon Post): the pastel ground its cards, editor header and
- * opened view sit on. Ink text on every fill is ≥ 7:1.
+ * Each stamp's "world" colour field: the brand colour its cards, editor header and opened view
+ * sit on (the same ground as its stamp artwork). Burgundy ink on every fill is ≥ 6:1.
  */
 export const WORLD_FILL: Record<StampKind, string> = {
-  photos: "color-mix(in srgb, var(--accent-terracotta) 55%, var(--paper-raised))",
+  photos: "var(--accent-rose)",
   letter: "var(--accent-dusty-blue)",
   voice: "var(--accent-sage)",
   song: "var(--accent-ochre)",

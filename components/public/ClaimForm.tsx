@@ -18,7 +18,7 @@ const MESSAGES: Partial<Record<ServiceErrorCode, string>> = {
   invalid_code: "We can't find that code. Check the card in your box, or the email we sent you.",
   already_claimed: "This code has already found its envelope. If that's yours, check your email for your link.",
   rate_limited: "Too many tries in a row. Take a breath: you can try again shortly, and your code is still here.",
-  network: "We couldn't reach Saudade. Check your connection and try again.",
+  network: "We couldn't reach Suente. Check your connection and try again.",
   invalid_input: "That doesn't look like a code. Check the card in your box, or the email we sent you.",
   challenge_required: "One quick check that you're a person, then we'll open your envelope.",
 };

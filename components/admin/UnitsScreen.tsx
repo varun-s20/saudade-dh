@@ -109,7 +109,7 @@ export function UnitsScreen() {
   return (
     <>
       <PageHeader
-        eyebrow="Saudade admin"
+        eyebrow="Suente admin"
         title="Units"
         description="Search by code, the sender's email, the NFC slug, or the unit number (S-0042). Select a unit to see its content and actions."
       />

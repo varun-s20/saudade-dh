@@ -38,7 +38,7 @@ export function ButtonsDemo() {
             How tapping works
           </InkButton>
         </Cell>
-        <Cell label="paper" note="Cream on turquoise / navy bands, ochre shadow" bodyClassName="band-cobalt">
+        <Cell label="paper" note="Cream on a Faded Blue field, Golden Love shadow" bodyClassName="band-sky">
           <InkButton variant="paper" arrow>
             Claim your code
           </InkButton>

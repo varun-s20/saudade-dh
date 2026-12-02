@@ -51,3 +51,7 @@ next-env.d.ts
 /backup-out/
 # provisioning files (scripts/provision.mjs): the card file holds every code in clear
 /provision-out/
+
+# local agency skills and the client documents built from them (not part of the app)
+/skills/
+/ref

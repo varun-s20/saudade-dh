@@ -48,7 +48,7 @@ export function ClaimSuccess() {
   if (q.status === "error") {
     return q.error.code === "network" ? (
       <Gentle
-        title="We couldn't reach Saudade"
+        title="We couldn't reach Suente"
         body="Check your connection, then try again. Your envelope is safe."
         action={<InkButton onClick={() => q.reload()}>Try again</InkButton>}
       />
@@ -126,8 +126,8 @@ function Claimed({ token, envelope }: { token: string; envelope: SenderEnvelope 
   const share = async () => {
     try {
       await navigator.share({
-        title: "My Saudade envelope",
-        text: "The private link to my Saudade envelope.",
+        title: "My Suente envelope",
+        text: "The private link to my Suente envelope.",
         url: link,
       });
     } catch {
@@ -162,7 +162,7 @@ function Claimed({ token, envelope }: { token: string; envelope: SenderEnvelope 
               variant="circle"
               size={230}
               rotate={-12}
-              place="SAUDADE · CLAIMED"
+              place="SUENTE · CLAIMED"
               date={envelope.unit.claimedAt ?? undefined}
               ink="red"
               opacity={0.95}

@@ -148,7 +148,7 @@ export function EnvelopeFace({
         <motion.div aria-hidden className="pointer-events-none absolute inset-0" style={{ opacity: decorOpacity }}>
           {postmarkDate ? (
             <div className="absolute" style={{ right: "19%", bottom: footer ? "8.5%" : "4.5%" }}>
-              <Postmark date={postmarkDate} place="SAUDADE" size={Math.round(Math.max(64, width * 0.2))} rotate={-8} opacity={0.8} />
+              <Postmark date={postmarkDate} place="SUENTE" size={Math.round(Math.max(64, width * 0.2))} rotate={-8} opacity={0.8} />
             </div>
           ) : null}
           <div ref={blockRef} className="absolute" style={{ left: "9%", right: "9%", bottom: footer ? "11.5%" : "7.5%" }}>

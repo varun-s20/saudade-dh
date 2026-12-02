@@ -82,7 +82,7 @@ export function EnvelopeBoard({
       className={cn("relative w-full overflow-hidden", contained ? "h-full" : "h-svh min-h-screen", className)}
       style={{ overscrollBehavior: "none" }}
     >
-      {/* The table the letter rests on: a cobalt azulejo field (Lisbon Post), fading in over the cream page. */}
+      {/* The table the letter rests on: a Faded Blue field (the matchbox's table, p.20), fading in over the cream page. */}
       <motion.div aria-hidden className="band-cobalt absolute inset-0" style={deskOpacity ? { opacity: deskOpacity } : undefined} />
 
       {/* The face box: inset paper on phones, a centred letter on the desk from sm up. */}

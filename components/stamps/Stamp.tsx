@@ -118,7 +118,7 @@ export function Stamp({
           size={ring}
           rotate={wavy ? -5 : -9}
           place={pm.place ?? def.postmark}
-          bottom="SAUDADE"
+          bottom="SUENTE"
           date={pm.date}
         />
       )}
@@ -130,7 +130,7 @@ export function Stamp({
           variant="new"
           size={newSize}
           rotate={10}
-          place="SAUDADE"
+          place="SUENTE"
           ink="red"
         />
       )}

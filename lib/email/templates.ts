@@ -1,5 +1,5 @@
 /**
- * Transactional email copy: the single source for every email Saudade sends. Used by the server
+ * Transactional email copy: the single source for every email Suente sends. Used by the server
  * (lib/server/email.ts), the mock services and the admin's preview-before-send, so wording never
  * drifts. Each template's words fill both the plain-text body and the branded HTML (./html.ts).
  *
@@ -43,7 +43,7 @@ export function senderLinkEmail(p: { to: string; link: string }): EmailDraft {
   const lead = "Here's the private link to your envelope. Anyone with this link can edit what's inside, so keep it somewhere safe.";
   const after = "Come back any time to add, change, or remove things. Your code never expires.";
   return compose(
-    { template: "sender_link", to: p.to.trim().toLowerCase(), subject: "Your Saudade envelope link", link: p.link },
+    { template: "sender_link", to: p.to.trim().toLowerCase(), subject: "Your Suente envelope link", link: p.link },
     {
       preheader: "Keep this link: it opens your envelope, any time.",
       eyebrow: "Your private link",
@@ -62,7 +62,7 @@ export function senderLinkEmail(p: { to: string; link: string }): EmailDraft {
 
 export function recoverLinkEmail(p: { to: string; links: string[] }): EmailDraft {
   const many = p.links.length > 1;
-  const lead = `Someone (hopefully you) asked for the link to your Saudade envelope${many ? "s" : ""}.`;
+  const lead = `Someone (hopefully you) asked for the link to your Suente envelope${many ? "s" : ""}.`;
   const ignore = "If this wasn't you, you can ignore this email.";
   return compose(
     { template: "recover_link", to: p.to.trim().toLowerCase(), subject: "Your link back to your envelope", link: p.links[0] },
@@ -90,7 +90,7 @@ export function giftCodeEmail(p: { to: string; code: string; origin: string }): 
   const lead =
     "Thank you for your order. Your envelope is on its way to your friend, and there's no card in the box, so what goes inside stays a surprise until you're ready.";
   return compose(
-    { template: "gift_code", to: p.to.trim().toLowerCase(), subject: "Your Saudade envelope code", code: p.code, link: claim },
+    { template: "gift_code", to: p.to.trim().toLowerCase(), subject: "Your Suente envelope code", code: p.code, link: claim },
     {
       preheader: `Your code ${p.code} opens your envelope. It never expires.`,
       eyebrow: "Your envelope code",
@@ -100,7 +100,7 @@ export function giftCodeEmail(p: { to: string; code: string; origin: string }): 
       code: p.code,
       buttons: [{ label: "Enter your code", href: claim }],
       fallbackLink: claim,
-      footer: "You're getting this because a Saudade envelope was bought with this email address.",
+      footer: "You're getting this because a Suente envelope was bought with this email address.",
     },
     `${lead}\n\nYour code: ${p.code}\n\nEnter it at ${claim} to start filling your envelope. Your code never expires.`,
     p.origin,

@@ -433,7 +433,7 @@ function MainView({ onOpenEmail, onClose }: { onOpenEmail: (id: string) => void;
           onClick={() => {
             onClose();
             demo.setEnabled(false);
-            toast("Demo panel hidden", { body: "Triple-tap the Saudade logo to show it again." });
+            toast("Demo panel hidden", { body: "Triple-tap the Suente logo to show it again." });
           }}
         >
           Hide demo panel

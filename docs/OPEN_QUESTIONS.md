@@ -20,6 +20,14 @@ critical path** (21 Nov 2026), because the ceramics are made before the software
 | **O7** | Do you approve the proposed **"Seal & send"** step and the **"still being written"** state? | It protects the first-tap moment: if the friend taps before the sender is ready, they see a sealed envelope, and the reveal waits for them. | Yes to both. The reveal unlocks once the sender seals; they can keep editing afterwards. | Built. One switch (`requireSealBeforeReveal`) turns it off: if you prefer, a filled envelope reveals without sealing. |
 | **O8** | A **fallback QR code** for phones without background NFC reading? | Older iPhones, and Android phones with NFC turned off. | Yes: a small QR on the code-free tap note in the box (see SQ1), pointing at the same `/t/{slug}` URL. | The help page mentions it; nothing else is built. |
 
+## From the Suente rebrand (D-093, 02 Dec 2026)
+
+| # | Question | Why it matters | Recommended default | In the build |
+|---|---|---|---|---|
+| **O16** ⏱ | **Web fonts:** can the branding manager supply **web** licences and `.woff2` files for Gryphius MVB and Emmascript MVB Std (MVB Fonts; also on Adobe Fonts)? | Both are commercial. A desktop licence, or the copies embedded in the presentation PDF, doesn't cover a website. | Buy the web licences (or use an Adobe Fonts web project) and send the files. | Open look-alikes stand in (IM Fell English SC, La Belle Aurore). The swap is two loaders in `app/fonts.ts`. |
+| **O17** | **Code prefix:** keep `SAUD-` on activation codes, or move to a Suente prefix (e.g. `SUEN-`) for new batches? | Printed cards and stored codes already use `SAUD-`; changing it needs a migration plan, and old cards must keep working. | Keep `SAUD-` for launch; decide before the next print run. | `SAUD-` everywhere. |
+| **O4 (update)** | **Two more stickers:** a camera (Photos) and a vintage wireless or microphone (Voice) in the same style as the six in the presentation? | The suite has a typewriter (Letter) and a record player (Song), but nothing for Photos or Voice. | Ask the branding manager for both, as SVG. | Team-drawn interim art in the same style (`public/stamps/photos.svg`, `voice.svg`). |
+
 ## New questions from Phase 0 research and architecture
 
 | # | Question | Why it matters | Recommended default | In the prototype |

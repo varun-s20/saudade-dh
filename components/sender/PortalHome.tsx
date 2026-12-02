@@ -120,7 +120,7 @@ function StampChecklist({ env, links }: { env: SenderEnvelope; links: ReturnType
           The four <em>stamps</em>
         </h2>
         <p className="eyebrow flex items-baseline gap-1.5 text-ink-faded">
-          <Odometer value={String(done)} className="font-display text-[1.6rem] text-ink" /> of 4 filled
+          <Odometer value={String(done)} className="font-[family-name:var(--ff-figures)] text-[1.6rem] font-bold text-ink" /> of 4 filled
         </p>
       </div>
       <ul className="ss-list mt-4">

@@ -112,7 +112,7 @@ export function BatchScreen() {
   return (
     <>
       <PageHeader
-        eyebrow="Saudade admin"
+        eyebrow="Suente admin"
         title="Batches"
         description="Make the identifiers for a production run, then hand the card file to the printer and the factory file to the encoding run."
       />
@@ -245,7 +245,7 @@ export function BatchScreen() {
             can pair them. They&apos;re not secret.
           </p>
           <p>
-            <strong className="font-medium text-admin-ink">Chip URLs</strong> use Saudade&apos;s own domain, never a hosting provider&apos;s:
+            <strong className="font-medium text-admin-ink">Chip URLs</strong> use Suente&apos;s own domain, never a hosting provider&apos;s:
             <span className="mt-1 block font-mono text-xs break-all text-admin-ink">{sampleUrl}</span>
             <span className="mt-1 block text-xs">
               {placeholderDomain && `${site.chipDomain} is a placeholder until the real domain is set. `}

@@ -1,13 +1,13 @@
 /**
  * The Privacy Policy and Terms of Service (CLIENT_GUIDE §10, OPEN_QUESTIONS O14).
  *
- * STATUS: DRAFT written by the build team from how the system actually works, for Saudade and their
+ * STATUS: DRAFT written by the build team from how the system actually works, for Suente and their
  * legal adviser to review and correct (product owner's request, 16 Oct). It is not legal advice.
  * While `draft` is true the pages say "Draft, under review" and `npm run launch:check` warns.
  *
  * To publish the reviewed wording:
  *   1. replace the paragraphs (one string per paragraph, plain text) and fill every [bracketed] gap;
- *   2. set `updated` to the date Saudade gives ("1 November 2026") and `draft` to false;
+ *   2. set `updated` to the date Suente gives ("1 November 2026") and `draft` to false;
  *   3. rebuild. The facts behind this text (retention, processors, regions) are in docs/HANDOVER.md §9:
  *      if the system changes, change both.
  */
@@ -22,7 +22,7 @@ export interface LegalSection {
 export interface LegalDoc {
   title: string;
   intro: string;
-  /** True until Saudade's reviewers approve the wording. */
+  /** True until Suente's reviewers approve the wording. */
   draft: boolean;
   /** The "last updated" date of the approved wording; null until then. */
   updated: string | null;
@@ -33,14 +33,14 @@ const CONTACT = `Write to us at ${site.supportEmail}. We read every message and 
 
 export const privacyPolicy: LegalDoc = {
   title: "Privacy Policy",
-  intro: "This is a draft of Saudade's Privacy Policy.",
+  intro: "This is a draft of Suente's Privacy Policy.",
   draft: true,
   updated: null,
   sections: [
     {
       title: "Who we are",
       paragraphs: [
-        "Saudade makes ceramic keepsake envelopes with a small NFC chip inside, and the website that holds what the sender puts in them. In this policy, \"Saudade\", \"we\" and \"us\" means [legal name of the business], [registered address].",
+        "Suente makes ceramic keepsake envelopes with a small NFC chip inside, and the website that holds what the sender puts in them. In this policy, \"Suente\", \"we\" and \"us\" means [legal name of the business], [registered address].",
         "This policy explains what we collect when you use the website, why, who can see it, how long we keep it, and the choices you have.",
       ],
     },
@@ -76,14 +76,14 @@ export const privacyPolicy: LegalDoc = {
       paragraphs: [
         "Anyone who taps the ceramic, or who has its web address, can open the envelope. That is what makes it simple: no login, no app. If the recipient shares the address, the people they share it with can see the envelope too.",
         "The address is long and random, so it cannot be guessed, and envelopes are hidden from search engines. Photos and voice messages are served through private links that expire.",
-        "Only the sender, with their private link, can change what is inside. Saudade's support staff can see an envelope when they need to help you or deal with a problem, and every such action is recorded.",
+        "Only the sender, with their private link, can change what is inside. Suente's support staff can see an envelope when they need to help you or deal with a problem, and every such action is recorded.",
       ],
     },
     {
       title: "Where it's stored and for how long",
       paragraphs: [
         "We use these service providers, who process information only on our instructions: Vercel (the website), Supabase (the database and file storage, in [region]), Resend (email), Backblaze or Cloudflare (encrypted backups) and Cloudflare Turnstile (a bot check, used only if the site is under attack).",
-        "Envelopes have no expiry date: what you put inside stays for as long as Saudade runs the service, so the keepsake keeps working.",
+        "Envelopes have no expiry date: what you put inside stays for as long as Suente runs the service, so the keepsake keeps working.",
         "When you replace or remove a photo or voice message, we keep it for 90 days so it can be restored if that was a mistake, then delete it. Earlier versions of a letter or song choice are kept so they can be restored.",
         "Encrypted backups are kept for up to 35 days (daily) and 12 months (monthly). Deleted photos and voice messages leave the backups within about three months.",
         "Records of the emails we send (address, subject and time, never the message itself) are kept for 13 months, after which the address is removed.",
@@ -94,7 +94,7 @@ export const privacyPolicy: LegalDoc = {
       paragraphs: [
         "As the sender you can change or remove anything in your envelope at any time with your private link.",
         "You can ask us for a copy of the information we hold about you, to correct it, or to delete it, including deleting an envelope's content and your email address. Write to us (below) from the email address involved, or include the envelope's private link, so we know the request is yours.",
-        "[Add the rights and the supervisory authority that apply in Saudade's country, e.g. UK/EU GDPR or US state law, as advised.]",
+        "[Add the rights and the supervisory authority that apply in Suente's country, e.g. UK/EU GDPR or US state law, as advised.]",
       ],
     },
     {
@@ -120,14 +120,14 @@ export const privacyPolicy: LegalDoc = {
 
 export const termsOfService: LegalDoc = {
   title: "Terms of Service",
-  intro: "This is a draft of Saudade's Terms of Service.",
+  intro: "This is a draft of Suente's Terms of Service.",
   draft: true,
   updated: null,
   sections: [
     {
       title: "About these terms",
       paragraphs: [
-        "These terms apply to the Saudade website: claiming an envelope, filling it, and opening it. They are between you and [legal name of the business]. By using the website you agree to them.",
+        "These terms apply to the Suente website: claiming an envelope, filling it, and opening it. They are between you and [legal name of the business]. By using the website you agree to them.",
         "Buying the ceramic itself is covered by the terms of the shop you bought it from.",
       ],
     },
@@ -141,7 +141,7 @@ export const termsOfService: LegalDoc = {
     {
       title: "What you put inside",
       paragraphs: [
-        "You can add photos, a letter, a voice message and a song. You keep all rights to your content. You give Saudade permission to store it, convert it into formats that work on every phone, and show it to whoever opens the envelope, only to provide the service.",
+        "You can add photos, a letter, a voice message and a song. You keep all rights to your content. You give Suente permission to store it, convert it into formats that work on every phone, and show it to whoever opens the envelope, only to provide the service.",
         "You must have the right to share what you add, and it must not be unlawful, hateful, threatening, or anyone's private information shared without their consent.",
         "We may remove content that breaks these terms or the law, or when we are legally required to.",
       ],
@@ -157,7 +157,7 @@ export const termsOfService: LegalDoc = {
     {
       title: "How long envelopes stay online",
       paragraphs: [
-        "Envelopes have no expiry date. We intend to keep them online for as long as Saudade runs the service, and we back them up every night.",
+        "Envelopes have no expiry date. We intend to keep them online for as long as Suente runs the service, and we back them up every night.",
         "If we ever have to stop the service, we will give senders who gave us their email address at least [90] days' notice and a way to download what they put in their envelopes.",
       ],
     },
@@ -165,7 +165,7 @@ export const termsOfService: LegalDoc = {
       title: "Things we ask you not to do",
       paragraphs: [
         "Don't try to guess activation codes or envelope addresses, get into envelopes that aren't yours, overload the website, or get around its protections.",
-        "Don't use Saudade to harass anyone or to share anything unlawful.",
+        "Don't use Suente to harass anyone or to share anything unlawful.",
       ],
     },
     {
@@ -177,8 +177,8 @@ export const termsOfService: LegalDoc = {
     {
       title: "Liability",
       paragraphs: [
-        "We work hard to keep Saudade available and your content safe, but the website is provided as it is, and we can't promise it will never be interrupted.",
-        "[Liability limits and consumer rights wording for Saudade's country, as advised. Nothing in these terms limits rights you have by law.]",
+        "We work hard to keep Suente available and your content safe, but the website is provided as it is, and we can't promise it will never be interrupted.",
+        "[Liability limits and consumer rights wording for Suente's country, as advised. Nothing in these terms limits rights you have by law.]",
       ],
     },
     {

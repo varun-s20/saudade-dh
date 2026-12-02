@@ -36,11 +36,11 @@ export function labelSlug(label: string): string {
   );
 }
 
-/** saudade-[kind-]<label-slug>-<yyyy-mm-dd>.csv, dated by the batch's creation (local date). */
+/** suente-[kind-]<label-slug>-<yyyy-mm-dd>.csv, dated by the batch's creation (local date). */
 export function batchFilename(label: string, createdAtIso: string, kind?: "cards" | "factory"): string {
   const d = new Date(createdAtIso);
   const ymd = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  return `saudade-${kind ? `${kind}-` : ""}${labelSlug(label)}-${ymd}.csv`;
+  return `suente-${kind ? `${kind}-` : ""}${labelSlug(label)}-${ymd}.csv`;
 }
 
 /** Trigger a file download from text (Blob + temporary object URL). */

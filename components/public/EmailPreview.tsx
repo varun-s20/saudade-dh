@@ -90,7 +90,7 @@ export function EmailPreview({ message, interactive = true, status, className }:
           className="pointer-events-none absolute top-3 right-3 opacity-80"
           size={64}
           rotate={-12}
-          place="SAUDADE · POST"
+          place="SUENTE · POST"
           date={sent}
           variant="circle"
         />

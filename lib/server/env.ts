@@ -50,7 +50,7 @@ export const env = {
     return { host, port, secure: port === 465, user: optional("SMTP_USER"), pass: process.env.SMTP_PASS?.replace(/\s+/g, "") || null };
   },
   /** Who emails come from. Gmail only sends as its own address, so with SMTP_USER that's the default. */
-  emailFrom: () => optional("EMAIL_FROM") || (optional("SMTP_USER") ? `Saudade <${optional("SMTP_USER")}>` : "Saudade <letters@saudade.example>"),
+  emailFrom: () => optional("EMAIL_FROM") || (optional("SMTP_USER") ? `Suente <${optional("SMTP_USER")}>` : "Suente <letters@suente.example>"),
   /** Optional: the public origin used in emailed links. Defaults to the request's own origin. */
   publicOrigin: () => process.env.PUBLIC_APP_ORIGIN?.trim().replace(/\/+$/, "") || null,
   /** Bearer secret Vercel Cron sends to /api/cron/*. Unset = the cron routes refuse every call. */

@@ -65,7 +65,7 @@ export function EnvelopeNotFound({ contained }: { contained?: boolean }) {
       state="not_found"
       contained={contained}
       title="We couldn't find this envelope"
-      mark={<Postmark variant="circle" place="SAUDADE" bottom="ADDRESS UNKNOWN" size={104} rotate={-8} opacity={0.75} />}
+      mark={<Postmark variant="circle" place="SUENTE" bottom="ADDRESS UNKNOWN" size={104} rotate={-8} opacity={0.75} />}
       actions={
         <>
           <InkLink href="/help/tap" fullWidth>
@@ -75,7 +75,7 @@ export function EnvelopeNotFound({ contained }: { contained?: boolean }) {
         </>
       }
     >
-      <p>This link doesn&apos;t match any Saudade envelope. It may be incomplete, or it may have been copied wrongly.</p>
+      <p>This link doesn&apos;t match any Suente envelope. It may be incomplete, or it may have been copied wrongly.</p>
       <p>If you tapped a ceramic envelope, hold the top of your phone to the heart again.</p>
     </RecipientNotice>
   );

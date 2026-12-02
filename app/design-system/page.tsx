@@ -44,7 +44,7 @@ function Cover() {
   return (
     <header className="relative grid gap-10 pt-10 pb-12 md:grid-cols-[1.15fr_1fr] md:items-center md:pt-16 md:pb-16">
       <div>
-        <p className="tag">Saudade · Design system · Phase 1</p>
+        <p className="tag">Suente · Design system · Phase 1</p>
         <h1 className="display mt-5 text-[2.75rem] text-ink md:text-[4.25rem]">
           Stationery
           <br />
@@ -122,7 +122,7 @@ function TypeSection() {
     <Section id="type" no="02" title="Type" lede="Three faces (D-082): large-letter block capitals for headlines, a real-pen handwriting for the letter and the word that carries the feeling, and a warm humanist sans for everything you read and tap, labels included. All OFL; swap the loaders in app/fonts.ts.">
       <div className="grid gap-10 lg:grid-cols-2">
         <div>
-          <SubHead note="Bowlby One · --ff-display · the display utility (uppercase)">Display</SubHead>
+          <SubHead note="Gryphius MVB (stand-in: IM Fell English SC) · --ff-display · the display utility (uppercase)">Display</SubHead>
           <p className="display text-[2.75rem] text-ink">Someone who misses you <em>sent this.</em></p>
           <p className="display mt-4 text-[1.75rem] text-ink">A letter for someone you miss.</p>
           <p className="mt-3 text-[0.8125rem] text-ink-faded">
@@ -136,20 +136,20 @@ function TypeSection() {
             The &ldquo;Greetings from&rdquo; line, the recipient&apos;s prompt, and the paired word in headings. One phrase at a time, never paragraphs.
           </p>
 
-          <SubHead note="Karla, tracked capitals · --ff-postal · labels and codes only">Postal</SubHead>
+          <SubHead note="FreeSerif, tracked capitals · --ff-postal · labels and codes only">Postal</SubHead>
           <p className="font-postal text-[1.75rem] tracking-[0.06em] text-ink">SAUD-3K7M</p>
           <p className="postal-label mt-2 text-postmark">No. 1 · Photographs · 08 Oct 2026</p>
           <p className="mt-3 text-[0.8125rem] text-ink-faded">
             Codes, postmarks, labels. Use the <Tok>postal-label</Tok> utility; never for sentences.
           </p>
 
-          <SubHead note="Karla · --ff-ui">UI</SubHead>
+          <SubHead note="FreeSerif · --ff-ui">UI</SubHead>
           <p className="text-[1rem] leading-relaxed text-ink">Only for sending you your private link. Never shared, never used for anything else.</p>
           <p className="mt-2 text-[0.875rem] text-ink-soft">Forms, hints, admin tables. 14–16px.</p>
         </div>
 
         <div>
-          <SubHead note="Nanum Pen Script · --ff-hand · 30px / 1.4, ink-letter on aged paper">Handwriting: the letter</SubHead>
+          <SubHead note="Emmascript MVB Std (stand-in: La Belle Aurore) · --ff-hand · 1.6rem / 1.55, ink-letter on aged paper">Handwriting: the letter</SubHead>
           <PaperSheet edge="deckled" tone="aged" ruled className="px-6 pt-6 pb-8" seed={9}>
             <p className="font-hand text-[length:var(--text-letter)] leading-[var(--leading-letter)] text-ink-letter">Dear {sampleLetter.to},</p>
             {sampleLetter.body
@@ -345,16 +345,16 @@ function StampsSection() {
       <SubHead note="date, place, bottom, variant circle | wavy | new, ink postmark | red | terracotta">Postmark</SubHead>
       <Grid className="lg:grid-cols-4">
         <Cell label="circle · dated">
-          <Postmark date="2026-10-08" place="SAUDADE · BY HAND" />
+          <Postmark date="2026-10-08" place="SUENTE · BY HAND" />
         </Cell>
         <Cell label="circle · undated · terracotta">
-          <Postmark place="SNAPSHOTS" bottom="SAUDADE" ink="terracotta" rotate={-8} />
+          <Postmark place="SNAPSHOTS" bottom="SUENTE" ink="terracotta" rotate={-8} />
         </Cell>
         <Cell label="new · red" note="Small, for updates">
           <Postmark variant="new" size={64} rotate={8} />
         </Cell>
         <Cell label="wavy" className="col-span-2 sm:col-span-3 lg:col-span-1" bodyClassName="overflow-hidden">
-          <Postmark variant="wavy" date="2026-10-08" place="ON THE AIR" bottom="SAUDADE" size={78} />
+          <Postmark variant="wavy" date="2026-10-08" place="ON THE AIR" bottom="SUENTE" size={78} />
         </Cell>
       </Grid>
 

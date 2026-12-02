@@ -112,7 +112,7 @@ export function HypeToTap() {
   if (reduced) {
     return (
       <>
-        <section aria-labelledby="hype-title" className="hm-hype hm-hype--static band-sunset perf-edge">
+        <section aria-labelledby="hype-title" className="hm-hype hm-hype--static band-gold sheet perf-edge">
           <Stats />
         </section>
         <section aria-labelledby="tap-title" className="hm-hype-tap--static section-y">
@@ -138,7 +138,7 @@ export function HypeToTap() {
     <section ref={ref} aria-labelledby="hype-title" className="hm-hype">
       <div className="hm-hype__stage">
         {/* the colour field that becomes the photograph's frame */}
-        <motion.div aria-hidden className="hm-hype__panel band-sunset" style={vars({ "--c": c })}>
+        <motion.div aria-hidden className="hm-hype__panel band-gold" style={vars({ "--c": c })}>
           <motion.div className="hm-hype__media" style={vars({ "--m": m })}>
             <Image src="/demo/photos/02.jpg" alt="" width={1600} height={1067} sizes="(min-width: 960px) 46vw, 92vw" />
             <span className="hm-hype__cap">your last train out. I waved till it was gone</span>
@@ -168,7 +168,7 @@ export function HypeToTap() {
 function Stats() {
   return (
     <div className="wrap hm-hype__statsin">
-      <p className="eyebrow text-ink/80">What fits in one envelope</p>
+      <p className="kicker mx-auto">What fits in one envelope</p>
       <h2 id="hype-title" className="display hm-hype__title">
         Small envelope. <em>Big feelings.</em>
       </h2>
@@ -193,7 +193,7 @@ function Stats() {
 function TapCopy({ rows, cta }: { rows?: MotionValue<number>[]; cta?: MotionValue<number> }) {
   return (
     <div>
-      <p className="eyebrow text-terracotta-ink">The first tap</p>
+      <p className="kicker">The first tap</p>
       <h2 id="tap-title" className="display hm-hype__tapTitle">
         It opens like a <em>letter.</em> Once.
       </h2>

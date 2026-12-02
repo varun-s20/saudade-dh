@@ -47,7 +47,7 @@ export function EmptyEnvelope({ toName, contained, note }: EmptyEnvelopeProps) {
           {today ? (
             <Postmark
               date={today}
-              place="SAUDADE"
+              place="SUENTE"
               variant="circle"
               size={92}
               rotate={-12}
@@ -58,10 +58,10 @@ export function EmptyEnvelope({ toName, contained, note }: EmptyEnvelopeProps) {
           ) : null}
         </div>
 
-        <h1 id="still-being-written" className="mt-12 font-script text-[clamp(2.3rem,1.7rem+2vw,3.2rem)] leading-[1.02] text-paper text-balance">
+        <h1 id="still-being-written" className="mt-12 font-script text-[clamp(2.3rem,1.7rem+2vw,3.2rem)] leading-[1.02] text-ink text-balance">
           Your letter is still being written ✉
         </h1>
-        <p className="mt-4 text-lg leading-relaxed text-paper/85">Someone is still filling this envelope for you. Come back and tap again soon.</p>
+        <p className="mt-4 text-lg leading-relaxed text-ink-soft">Someone is still filling this envelope for you. Come back and tap again soon.</p>
         {note}
       </motion.div>
     </section>

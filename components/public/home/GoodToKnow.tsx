@@ -1,5 +1,7 @@
 /**
  * Good to know (D-072): three postcard scenes and a postcard back of quick answers, in a bento.
+ * The scenes are Faded Blue, Golden Love and Vintage Paper (D-094): light grounds, burgundy ink;
+ * "Private by design" carries the matchbox from the presentation (p.20), the seal on the checks.
  * Each scene is a link that fills the screen with its own colour (the oatly.com transition).
  * Motion (Emil Kowalski): the cards rise in once, staggered; under a mouse a card lifts and its
  * art leans in (200–300ms, ease-out); the art drifts slightly with scroll where CSS scroll
@@ -10,7 +12,7 @@ import { InView } from "@/components/motion/InView";
 import { TransitionLink } from "@/components/motion/TransitionLink";
 import { MailLoop } from "@/components/public/MailLoop";
 import { TapIllustration } from "@/components/public/TapIllustration";
-import { HeartSeal } from "@/components/stamps/HeartSeal";
+import { Submark } from "@/components/brand/Submark";
 import { Stamp } from "@/components/stamps/Stamp";
 import { InkLink } from "@/components/ui/InkButton";
 import { site } from "@/config/site";
@@ -22,7 +24,7 @@ const ANSWERS: [string, ReactNode][] = [
   ["Which phones work?", "iPhone XS and later, and most Android phones with NFC switched on."],
 ];
 
-const BAND = { sky: "band-sky", sunset: "band-sunset", sea: "band-sea" } as const;
+const BAND = { sky: "band-sky", gold: "band-gold", paper: "band-paper" } as const;
 
 function Scene({
   href,
@@ -35,7 +37,7 @@ function Scene({
   i,
 }: {
   href: string;
-  tone: "sky" | "sunset" | "sea";
+  tone: keyof typeof BAND;
   fill: string;
   title: ReactNode;
   body: string;
@@ -71,7 +73,7 @@ export function GoodToKnowBento() {
       <div className="wrap">
         <div className="kn-head">
           <div>
-            <p className="eyebrow text-terracotta-ink">Before you give one</p>
+            <p className="kicker">Before you give one</p>
             <h2 id="know-title" className="display mt-4 text-d1">
               Good to <em>know.</em>
             </h2>
@@ -99,8 +101,8 @@ export function GoodToKnowBento() {
           <Scene
             i={1}
             href="/recover"
-            tone="sunset"
-            fill="var(--accent-terracotta)"
+            tone="gold"
+            fill="var(--brand-gold)"
             title={
               <>
                 Lost your <em>link?</em>
@@ -112,8 +114,8 @@ export function GoodToKnowBento() {
           <Scene
             i={2}
             href="/privacy"
-            tone="sea"
-            fill="var(--accent-cobalt)"
+            tone="paper"
+            fill="var(--paper-deep)"
             title={
               <>
                 Private by <em>design.</em>
@@ -121,8 +123,9 @@ export function GoodToKnowBento() {
             }
             body="Only someone with the envelope, or its link, can open it."
             art={
-              <span className="kn-art__seal">
-                <HeartSeal size={112} glow />
+              // the matchbox (p.20): Terracotta and cream checks, the Suente seal pressed on the lid
+              <span className="kn-art__box">
+                <Submark size="clamp(6.5rem, 4.5rem + 5vw, 9.5rem)" rotate={-8} className="kn-art__submark" />
               </span>
             }
           />
@@ -144,7 +147,7 @@ export function GoodToKnowBento() {
               </dl>
               <p className="kn-back__foot">
                 Still stuck? Write to{" "}
-                <a href={`mailto:${site.supportEmail}`} className="font-semibold text-ink underline decoration-red decoration-2 underline-offset-4">
+                <a href={`mailto:${site.supportEmail}`} className="font-semibold text-ink underline decoration-terracotta decoration-2 underline-offset-4">
                   {site.supportEmail}
                 </a>{" "}
                 and a person will help.

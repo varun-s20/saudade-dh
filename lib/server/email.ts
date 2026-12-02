@@ -5,7 +5,7 @@
  * Delivery, first one configured wins:
  *   SMTP_HOST       any SMTP server, e.g. a Gmail account with an App Password (staging: sends as
  *                   that address to anyone, no domain needed; ~500 recipients a day)
- *   RESEND_API_KEY  Resend, from EMAIL_FROM on Saudade's verified domain (launch)
+ *   RESEND_API_KEY  Resend, from EMAIL_FROM on Suente's verified domain (launch)
  *   neither         recorded in email_log as `provider = 'log'`, not delivered
  * The body is never stored: it carries a private link or an activation code.
  */

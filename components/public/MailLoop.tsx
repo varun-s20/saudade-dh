@@ -1,6 +1,6 @@
 /**
  * Airmail route (recover masthead, and "Lost your link?" on the home page): the hero's biplane
- * tows your envelope from the Saudade postmark to a heart pin, round and round, along a dashed
+ * tows your envelope from the Suente postmark to a heart pin, round and round, along a dashed
  * route that marches like a moving map. A gumroad.com-style character loop; constant motion, so
  * linear dashes and a smooth ease-in-out flight. Reduced motion hides the plane and keeps the
  * route. Decorative. `clipId` must be unique on the page (the biplane's rudder stripes).
@@ -14,14 +14,14 @@ export function MailLoop({ className, clipId = "ix-route-fin" }: { className?: s
     <svg viewBox="0 0 360 260" className={`ix-route ${className ?? ""}`} aria-hidden focusable="false">
       <path className="ix-route__path" d={ROUTE} fill="none" stroke="var(--accent-navy)" strokeWidth="2.5" strokeDasharray="3 8" strokeLinecap="round" />
 
-      {/* from: the Saudade postmark */}
+      {/* from: the Suente postmark */}
       <g transform="translate(44 214)">
         <circle r="22" fill="var(--paper-raised)" stroke="var(--accent-red)" strokeWidth="2.5" />
         <circle r="15" fill="none" stroke="var(--accent-red)" strokeWidth="1.2" strokeDasharray="2 3" />
         <path d="M0 6c-3.4-3-8-6-8-10.2 0-2.6 2-4.4 4.2-4.4 1.6 0 2.9.9 3.8 2.3.9-1.4 2.2-2.3 3.8-2.3 2.2 0 4.2 1.8 4.2 4.4C8 0 3.4 3 0 6z" fill="var(--accent-red)" />
       </g>
       <text x="44" y="254" textAnchor="middle" fill="var(--accent-navy)" style={{ fontFamily: "var(--ff-script)", fontSizeAdjust: "var(--fsa-script)", fontSize: 22 }}>
-        Saudade
+        Suente
       </text>
 
       {/* to: a heart pin */}

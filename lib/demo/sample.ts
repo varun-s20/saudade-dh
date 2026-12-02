@@ -53,7 +53,7 @@ export const sampleSong: SongContent = {
   title: song.spotify.title,
   artist: song.spotify.artist,
   artworkUrl: song.spotify.thumbnail,
-  embedUrl: `https://open.spotify.com/embed/track/${song.spotify.trackId}?utm_source=saudade&theme=0`,
+  embedUrl: `https://open.spotify.com/embed/track/${song.spotify.trackId}?utm_source=suente&theme=0`,
 };
 
 /** Apple Music variant of the sample song, for demonstrating the second provider. */

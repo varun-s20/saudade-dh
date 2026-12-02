@@ -159,7 +159,7 @@ export function StampButton({ slot, label, isNew, entrance, mv, reduced, onOpen 
           variant={mark.variant}
           wavySide={mark.side}
           place={def.postmark}
-          bottom="SAUDADE"
+          bottom="SUENTE"
           size={markSize}
           rotate={mark.rotate}
           opacity={0.82}
@@ -180,7 +180,7 @@ export function StampButton({ slot, label, isNew, entrance, mv, reduced, onOpen 
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: entrance === "calm" ? calm.newMarkAt : 0.1, duration: 0.18, ease: ease.ink }}
         >
-          <Postmark variant="new" place="SAUDADE" size={newSize} rotate={NEW_PLACE[kind].rotate} ink="red" />
+          <Postmark variant="new" place="SUENTE" size={newSize} rotate={NEW_PLACE[kind].rotate} ink="red" />
         </motion.span>
       ) : null}
 

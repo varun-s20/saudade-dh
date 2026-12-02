@@ -87,7 +87,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
       </main>
 
       <footer className="mx-auto w-full max-w-(--measure-admin) px-4 pb-6 text-xs text-admin-ink-soft md:px-8">
-        {dataSource === "mock" ? "Saudade admin · simulated data in this prototype" : "Saudade admin"}
+        {dataSource === "mock" ? "Suente admin · simulated data in this prototype" : "Suente admin"}
       </footer>
     </div>
   );

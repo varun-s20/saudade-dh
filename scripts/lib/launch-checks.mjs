@@ -36,9 +36,9 @@ export function configChecks(env, legalSource) {
 
   const domain = val(env, "NEXT_PUBLIC_CHIP_DOMAIN").toLowerCase() || PLACEHOLDER_CHIP_DOMAIN;
   if (domain === PLACEHOLDER_CHIP_DOMAIN) {
-    add("chip_domain", "Chip domain", "fail", `Still the placeholder ${domain}. Set NEXT_PUBLIC_CHIP_DOMAIN to Saudade's own domain and redeploy before generating the launch batch.`);
+    add("chip_domain", "Chip domain", "fail", `Still the placeholder ${domain}. Set NEXT_PUBLIC_CHIP_DOMAIN to Suente's own domain and redeploy before generating the launch batch.`);
   } else if (PROVIDER_DOMAIN.test(domain)) {
-    add("chip_domain", "Chip domain", "fail", `${domain} belongs to a hosting provider. Chips must carry a domain Saudade owns, or they break when hosting changes.`);
+    add("chip_domain", "Chip domain", "fail", `${domain} belongs to a hosting provider. Chips must carry a domain Suente owns, or they break when hosting changes.`);
   } else {
     add("chip_domain", "Chip domain", "ok", `Chips will open https://${domain}/t/… (${domain.length + 23} of the NTAG213's 144 bytes).`);
   }
@@ -56,7 +56,7 @@ export function configChecks(env, legalSource) {
     "support_email",
     "Support address",
     !support || support.endsWith(".example") ? "warn" : "ok",
-    !support || support.endsWith(".example") ? "The pages still show the placeholder hello@saudade.example. Set NEXT_PUBLIC_SUPPORT_EMAIL." : `Pages show ${support}.`,
+    !support || support.endsWith(".example") ? "The pages still show the placeholder hello@suente.example. Set NEXT_PUBLIC_SUPPORT_EMAIL." : `Pages show ${support}.`,
   );
 
   const drafts = (legalSource.match(/^\s*draft:\s*true\b/gm) ?? []).length;
@@ -85,7 +85,7 @@ export function configChecks(env, legalSource) {
     if (!user || !val(env, "SMTP_PASS")) {
       add("email", "Email delivery", "fail", "SMTP_HOST is set but SMTP_USER or SMTP_PASS is missing, so every email fails.");
     } else if (/@(gmail|googlemail|outlook|hotmail|live|yahoo|icloud|me).[a-z.]+>?s*$/i.test(from)) {
-      add("email", "Email delivery", "warn", `Sending through ${smtpHost} as ${from}: fine for testing, but launch email should come from Saudade's own domain (Resend, HANDOVER §3).`);
+      add("email", "Email delivery", "warn", `Sending through ${smtpHost} as ${from}: fine for testing, but launch email should come from Suente's own domain (Resend, HANDOVER §3).`);
     } else {
       add("email", "Email delivery", "ok", `Sending through ${smtpHost} as ${from}.`);
     }
@@ -94,7 +94,7 @@ export function configChecks(env, legalSource) {
   } else {
     const from = val(env, "EMAIL_FROM");
     const fromDomain = /@([^>\s]+)>?\s*$/.exec(from)?.[1]?.toLowerCase() ?? "";
-    if (!from || fromDomain.endsWith(".example")) add("email", "Email delivery", "warn", "Sending is on, but EMAIL_FROM is unset or a placeholder. Use an address on Saudade's verified domain.");
+    if (!from || fromDomain.endsWith(".example")) add("email", "Email delivery", "warn", "Sending is on, but EMAIL_FROM is unset or a placeholder. Use an address on Suente's verified domain.");
     else add("email", "Email delivery", "ok", `Delivered through Resend from ${from}.`);
   }
 

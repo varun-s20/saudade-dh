@@ -76,7 +76,7 @@ export function RecoverForm() {
     return (
       <div className="mt-8" aria-live="polite">
         <div className="flex items-start gap-4">
-          <Postmark variant="circle" size={64} rotate={-10} place="SAUDADE · SENT" ink="postmark" className="shrink-0" />
+          <Postmark variant="circle" size={64} rotate={-10} place="SUENTE · SENT" ink="postmark" className="shrink-0" />
           <div>
             <h2 className="font-display text-2xl leading-snug text-ink">If that email has an envelope, a link is on its way.</h2>
             <p className="mt-2 leading-relaxed text-ink-soft">

@@ -82,7 +82,7 @@
   height: 46px;
   margin: -23px 0 0 -20px;
   filter: drop-shadow(0 0 0.6px var(--paper-raised)) drop-shadow(0 0 0.6px var(--paper-raised)) drop-shadow(0 0 0.6px var(--paper-raised))
-    drop-shadow(0 3px 4px rgb(47 35 27 / 0.35));
+    drop-shadow(0 3px 4px rgb(63 13 22 / 0.35));
   opacity: 0;
   scale: 0.5;
   rotate: -14deg;

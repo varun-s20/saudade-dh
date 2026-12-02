@@ -11,7 +11,8 @@
  *   easing of their own). Each card's progress is a CSS variable on that card only, and its
  *   transform is computed in CSS from it (cheap: no inherited recalculation down the page).
  * - Chapter text changes are discrete, so they crossfade with a little blur (320ms, ease-out).
- * - Season colours crossfade as stacked layers (opacity only).
+ * - Season colours crossfade as stacked layers (opacity only): the light brand fields and the
+ *   paper itself, never Terracotta or Burgundy (D-094).
  * - Reduced motion: not pinned; the finished envelope and the whole year are shown at once.
  * Screen readers get the year as a plain list; the animated stage is decorative.
  */
@@ -35,7 +36,7 @@ const CHAPTERS: { month: string; year: string; moment: string; added: string; se
     year: "2026",
     moment: "Given on his birthday",
     added: "a letter and the lane to the sea",
-    season: "var(--grad-sunset)",
+    season: "var(--brand-blue)",
     thumb: "/demo/photos/03.jpg",
     cards: [
       { kind: "letter", a: -7 },
@@ -47,7 +48,7 @@ const CHAPTERS: { month: string; year: string; moment: string; added: string; se
     year: "2026",
     moment: "A hard week",
     added: "a voice note and a coffee",
-    season: "linear-gradient(180deg, #c9d3df 0%, #a9b8c9 100%)",
+    season: "var(--paper-deep)",
     thumb: "/demo/photos/04.jpg",
     cards: [
       { kind: "photo", src: "/demo/photos/04.jpg", w: 1600, h: 1216, cap: "coffee, missing you", a: -17 },
@@ -59,7 +60,7 @@ const CHAPTERS: { month: string; year: string; moment: string; added: string; se
     year: "2027",
     moment: "Just because",
     added: "Biscuit, waiting by the door",
-    season: "linear-gradient(180deg, #f7c9d2 0%, #eea3b3 100%)",
+    season: "var(--brand-sage)",
     thumb: "/demo/photos/06.jpg",
     cards: [{ kind: "photo", src: "/demo/photos/06.jpg", w: 1600, h: 1067, cap: "Biscuit waits by the door", a: -27 }],
   },
@@ -68,7 +69,7 @@ const CHAPTERS: { month: string; year: string; moment: string; added: string; se
     year: "2027",
     moment: "Planning the summer",
     added: "a lake, and a song for the drive",
-    season: "linear-gradient(180deg, #cfe8c6 0%, #a9d49e 100%)",
+    season: "var(--brand-gold)",
     thumb: "/demo/photos/05.jpg",
     cards: [
       { kind: "photo", src: "/demo/photos/05.jpg", w: 1067, h: 1600, cap: "next summer: this lake?", a: 27 },
@@ -80,7 +81,7 @@ const CHAPTERS: { month: string; year: string; moment: string; added: string; se
     year: "2027",
     moment: "One year on",
     added: "the pier where it started",
-    season: "linear-gradient(180deg, #f6d27a 0%, #f0a65a 100%)",
+    season: "var(--brand-blue)",
     thumb: "/demo/photos/01.jpg",
     cards: [{ kind: "photo", src: "/demo/photos/01.jpg", w: 1600, h: 1067, cap: "a year on, the pier", a: 0 }],
   },
@@ -128,7 +129,7 @@ export function YearInEnvelope() {
 
         <div className="wrap hm-yr__grid">
           <div className="hm-yr__copy">
-            <p className="eyebrow text-ink/80">An example envelope · from Mira to Theo</p>
+            <p className="kicker">An example envelope · from Mira to Theo</p>
             <h2 id="year-title" className="display hm-yr__title">
               A year in <em>one envelope.</em>
             </h2>

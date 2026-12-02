@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: { default: "Admin", template: "%s · Admin · Saudade" },
+  title: { default: "Admin", template: "%s · Admin · Suente" },
 };
 
 /** Admin area: calmer, utilitarian paper tones (CLIENT_GUIDE §6.6), and the system cursor (a tool). */

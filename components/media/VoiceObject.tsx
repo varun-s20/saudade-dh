@@ -162,7 +162,7 @@ export function VoiceObject({ playing, level, size = 220, className }: VoiceObje
         {/* Maker's plate and feet. */}
         <rect x="80" y="193" width="40" height="8" rx="1.5" style={{ fill: "var(--accent-sage-ink)" }} />
         <text x="100" y="199" fontSize="4.6" letterSpacing="1.2" textAnchor="middle" style={{ fill: "var(--paper-raised)", fontFamily: "var(--ff-postal)" }}>
-          SAUDADE
+          SUENTE
         </text>
         <rect x="38" y="205" width="16" height="5" rx="1.5" style={{ fill: "var(--accent-sage-ink)" }} />
         <rect x="146" y="205" width="16" height="5" rx="1.5" style={{ fill: "var(--accent-sage-ink)" }} />

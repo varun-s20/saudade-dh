@@ -444,7 +444,7 @@ export function FirstTapReveal({
             className="absolute inset-x-0 z-[11] flex flex-col items-center gap-5 px-6 text-center"
             style={{ top: promptTop, opacity: v.prompt, y: v.promptY }}
           >
-            <p role="status" aria-live="polite" className="max-w-[24rem] font-script text-[clamp(2.2rem,1.7rem+2vw,3.1rem)] leading-[1.02] text-paper">
+            <p role="status" aria-live="polite" className="max-w-[24rem] font-script text-[clamp(2.2rem,1.7rem+2vw,3.1rem)] leading-[1.02] text-ink">
               {phase === "intro" ? "" : prompt}
             </p>
             {phase === "threshold" || phase === "intro" ? (
@@ -484,7 +484,7 @@ export function FirstTapReveal({
                   key="skip"
                   type="button"
                   onClick={skip}
-                  className="postal-label pointer-events-auto tap-target rounded-pill px-3 font-bold text-paper/90"
+                  className="postal-label pointer-events-auto tap-target rounded-pill px-3 font-bold text-ink"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
@@ -502,7 +502,7 @@ export function FirstTapReveal({
               onClick={() => setMuted(!muted)}
               aria-pressed={muted}
               aria-label={muted ? "Turn sound on" : "Turn sound off"}
-              className="pointer-events-auto tap-target inline-flex items-center justify-center rounded-pill text-paper/90"
+              className="pointer-events-auto tap-target inline-flex items-center justify-center rounded-pill text-ink"
               data-reveal-mute
             >
               {muted ? <IconVolumeOff size={22} /> : <IconVolumeOn size={22} />}

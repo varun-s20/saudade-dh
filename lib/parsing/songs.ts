@@ -37,7 +37,7 @@ function toUrl(raw: string): URL | null {
 }
 
 export function spotifyEmbedUrl(trackId: string): string {
-  return `https://open.spotify.com/embed/track/${trackId}?utm_source=saudade&theme=0`;
+  return `https://open.spotify.com/embed/track/${trackId}?utm_source=suente&theme=0`;
 }
 
 /**

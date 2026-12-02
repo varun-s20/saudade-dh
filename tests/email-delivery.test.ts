@@ -81,8 +81,8 @@ describe("email delivery over SMTP (e.g. a Gmail account with an App Password)",
     expect(sink.got.auth).toBe("\0varun4467@gmail.com\0abcdefghijklmnop");
     expect(sink.got.from).toContain("<varun4467@gmail.com>");
     expect(sink.got.to).toEqual(["RCPT TO:<friend@example.com>"]);
-    expect(sink.got.data).toMatch(/^From: Saudade <varun4467@gmail\.com>/m);
-    expect(sink.got.data).toMatch(/^Subject: Your Saudade envelope link/m);
+    expect(sink.got.data).toMatch(/^From: Suente <varun4467@gmail\.com>/m);
+    expect(sink.got.data).toMatch(/^Subject: Your Suente envelope link/m);
     expect(sink.got.data).toContain("multipart/alternative");
     expect(sink.got.data).toContain("text/html");
     expect(sink.got.data).toContain("text/plain");

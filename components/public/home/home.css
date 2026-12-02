@@ -9,80 +9,219 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-  /* ── 1. Hero ───────────────────────────────────────────────────────────── */
+  /* ── 1. Hero: a stamped postcard on a little pile of brand stationery, on the paper ──
+   * No field behind it (D-094): the colour is all in the things on the desk, a Faded Blue
+   * striped card and a harlequin swing tag under the postcard, two strips of washi tape across
+   * its corners, and the stickers round it. */
   .hm-hero {
-    --perf: 9px;
     position: relative;
+    isolation: isolate;
     overflow: hidden;
-    -webkit-mask: radial-gradient(circle at 50% 100%, transparent var(--perf), #000 calc(var(--perf) + 0.5px)) bottom / calc(var(--perf) * 3) 100% repeat-x;
-    mask: radial-gradient(circle at 50% 100%, transparent var(--perf), #000 calc(var(--perf) + 0.5px)) bottom / calc(var(--perf) * 3) 100% repeat-x;
-  }
-  .hm-hero__sun {
-    position: absolute;
-    left: 50%;
-    bottom: 14%;
-    width: min(70vw, 40rem);
-    aspect-ratio: 1;
-    translate: -50% 0;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgb(240 190 110 / 0.22) 0 50%, rgb(240 190 110 / 0) 70%);
-    pointer-events: none;
+    padding-top: var(--head-h, 4.75rem);
   }
   .hm-hero__inner {
     position: relative;
+    padding-block: clamp(3.5rem, 1.5rem + 5vw, 5rem) clamp(4.5rem, 2.5rem + 7vw, 7rem);
+  }
+  .hm-hero__stage {
+    position: relative;
+    max-width: 47rem;
+    margin-inline: auto;
+  }
+  /* the stationery under the postcard: each card is the postcard's size, turned and nudged so
+   * only an edge shows (transform only; they land just before the postcard settles) */
+  .hm-hero__under {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: 4px;
+    box-shadow: var(--elev-card);
+    animation: hm-under 700ms var(--ease-out-strong) 120ms backwards;
+  }
+  .hm-hero__under--stripes {
+    translate: -3.5% 4.5%;
+    rotate: -5deg;
+    outline: 8px solid var(--paper-raised);
+    outline-offset: -8px;
+  }
+  .hm-hero__under--tag {
+    --pattern-harlequin-size: 2.6rem 2.6rem;
+    inset: -5% -4% 38% 52%;
+    translate: 2% -2%;
+    rotate: 6deg;
+    border: 6px solid var(--paper-raised);
+  }
+  @keyframes hm-under {
+    from {
+      opacity: 0;
+      transform: translateY(18px) rotate(-3deg);
+    }
+  }
+  .hm-hero__card {
+    --edge: 0.7rem;
+    position: relative;
     z-index: 2;
-    /* the header floats over the sky; content starts just below the plane's flight path */
-    padding-top: calc(var(--head-h, 4.75rem) + clamp(3rem, min(1.25rem + 3.5vw, 7.5svh), 4.25rem));
+    padding: clamp(2.6rem, 1.8rem + 2.6vw, 3.4rem) clamp(1.1rem, 0.2rem + 3.6vw, 3.5rem) clamp(2.1rem, 1.5rem + 2vw, 2.75rem);
+    border-radius: 3px;
+    box-shadow: var(--elev-lifted);
+    rotate: -1deg;
     text-align: center;
   }
-  /* The airmail label (the `tag` utility), stuck on a little crooked */
+  /* the label slip, stuck across the card's top edge */
   .hm-hero__tag {
-    rotate: -1.5deg;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    translate: -50% -55%;
+    rotate: 1.5deg;
+    width: max-content;
+    max-width: calc(100% - 2rem);
     white-space: normal;
     text-align: center;
-    /* on a phone it takes two even lines, not one long line and an orphan */
     text-wrap: balance;
   }
   .hm-hero__title {
-    margin-top: 1.4rem;
+    margin: 0;
   }
   .hm-hero__greet {
     display: block;
-    font-size: var(--fs-script);
-    color: var(--paper-raised);
+    font-size: clamp(1.7rem, 1.1rem + 2.4vw, 3.1rem);
+    line-height: 1.15;
+    color: var(--ink-soft);
   }
-  /* The large letters as two rows at every screen size: "MISSES" over "YOU", sized so the two
-   * rows, the line under them and the buttons fit a laptop screen (19.5svh), up to 9.75rem. The
-   * line box hugs the letters (the inherited line height added half a letter of empty space). */
-  .hm-hero__ll {
-    margin-top: 0.08em;
-    font-size: clamp(3.6rem, min(0.6rem + 9.6vw, 19.5svh), 9.75rem);
-    line-height: 0.95;
-  }
-  .hm-hero__ll .ll__word {
-    flex-direction: column;
-    align-items: center;
-    row-gap: 0.06em;
-  }
-  /* the words and buttons always sit above the letters' shadows */
-  .hm-hero__lede,
-  .hm-hero__ctas {
-    position: relative;
+  /* washi tape across two corners, laid on after the stamp comes down */
+  .hm-hero__tape {
+    position: absolute;
     z-index: 3;
+    font-size: clamp(0.85rem, 0.7rem + 0.5vw, 1.15rem);
+    animation: hm-tape 420ms var(--ease-out-strong) backwards;
+  }
+  .hm-hero__tape--a {
+    --tape: var(--brand-terracotta);
+    top: 0.6rem;
+    left: -2.4rem;
+    width: 10rem;
+    rotate: -38deg;
+    animation-delay: 1150ms;
+  }
+  .hm-hero__tape--b {
+    --tape: var(--brand-blue);
+    right: -2.2rem;
+    bottom: 1rem;
+    width: 9.5rem;
+    rotate: -36deg;
+    animation-delay: 1250ms;
+  }
+  .hm-hero__tape--b .script {
+    font-size: 1.5em;
+    line-height: 0.7;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  /* pulled off the roll from its left end (the strip's own notched clip-path stays put) */
+  .hm-hero__tape {
+    transform-origin: 0% 50%;
+  }
+  @keyframes hm-tape {
+    from {
+      opacity: 0;
+      transform: scaleX(0.3);
+    }
+  }
+  .hm-hero__word {
+    display: flex;
+    margin-top: 0.12em;
+    font-size: clamp(3.9rem, min(1.2rem + 10vw, 15svh), 8.5rem);
+    line-height: 0.9;
+    color: var(--ink);
   }
   .hm-hero__lede {
-    max-width: 40rem;
-    margin: clamp(1.25rem, 3svh, 2rem) auto 0;
+    max-width: 35rem;
+    margin: clamp(1.25rem, 3svh, 1.9rem) auto 0;
     font-size: var(--fs-lede);
-    font-weight: 500;
-    color: color-mix(in srgb, var(--paper) 92%, transparent);
+    color: var(--ink-soft);
   }
   .hm-hero__ctas {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.75rem 1rem;
-    margin-top: clamp(1.25rem, 3svh, 2rem);
+    margin-top: clamp(1.4rem, 3svh, 2rem);
+  }
+
+  /* The stickers: placed round the card in % of the stage, each laid on in turn after the
+   * headline is stamped (a once-per-visit moment), then a mouse can lift one. */
+  .hm-hero__stickers {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    pointer-events: none;
+  }
+  .hm-hero__sticker {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    pointer-events: auto;
+    animation: hm-stick 560ms var(--ease-settle) calc(900ms + var(--i) * 90ms) backwards;
+  }
+  .hm-hero__sticker > img {
+    transition:
+      translate var(--dur-ui) var(--ease-out-strong),
+      filter var(--dur-ui) ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .hm-hero__sticker:hover > img {
+      translate: 0 -6px;
+      filter: drop-shadow(0 2px 1px rgb(63 13 22 / 0.16)) drop-shadow(0 14px 14px rgb(63 13 22 / 0.22));
+    }
+  }
+  @keyframes hm-stick {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.92) rotate(8deg);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  /* the two widest stickers only where the margins can hold them */
+  .hm-hero__sticker--wide {
+    display: none;
+  }
+  @media (min-width: 84rem) {
+    .hm-hero__sticker--wide {
+      display: block;
+    }
+  }
+  /* phones: the stickers sit on the card's corners instead of beside it */
+  @media (max-width: 47.99rem) {
+    .hm-hero__sticker:nth-child(1) {
+      left: -1.25rem;
+      top: -2.75rem;
+    }
+    .hm-hero__sticker:nth-child(2) {
+      left: auto;
+      right: -0.75rem;
+      top: -2.25rem;
+    }
+    .hm-hero__sticker:nth-child(3) {
+      left: -1rem;
+      top: auto;
+      bottom: -2.75rem;
+    }
+    .hm-hero__sticker:nth-child(4) {
+      left: auto;
+      right: -1rem;
+      top: auto;
+      bottom: -2.5rem;
+    }
+    .hm-hero__tag {
+      translate: -50% -50%;
+    }
   }
 
   /* A biplane towing a banner across the sky: the crossing is constant motion, so linear; the
@@ -114,7 +253,7 @@
     z-index: 1;
     flex: none;
     width: clamp(4.75rem, 3.6rem + 3.6vw, 7.5rem);
-    filter: drop-shadow(0 6px 5px rgb(19 30 36 / 0.16));
+    filter: drop-shadow(0 6px 5px rgb(63 13 22 / 0.16));
     animation: hm-bob 3.2s var(--motion-ease-in-out) infinite alternate;
   }
   @keyframes hm-bob {
@@ -135,7 +274,7 @@
     margin-left: -0.2rem;
     transform-origin: 0% 50%;
     /* on the wrapper: the banner's clip-path would cut its own shadow off */
-    filter: drop-shadow(0 4px 4px rgb(19 30 36 / 0.14));
+    filter: drop-shadow(0 4px 4px rgb(63 13 22 / 0.14));
     animation: hm-tow 3.2s var(--motion-ease-in-out) infinite alternate;
   }
   @keyframes hm-tow {
@@ -161,7 +300,7 @@
     border-left: 5px solid var(--accent-navy);
     background-color: var(--paper-raised);
     /* folds in the cloth */
-    background-image: repeating-linear-gradient(90deg, transparent 0 1.6rem, rgb(47 35 27 / 0.07) 1.6rem 2.2rem, transparent 2.2rem 2.9rem);
+    background-image: repeating-linear-gradient(90deg, transparent 0 1.6rem, rgb(63 13 22 / 0.07) 1.6rem 2.2rem, transparent 2.2rem 2.9rem);
     color: var(--accent-navy);
     font-family: var(--ff-display);
     font-size: clamp(0.7rem, 0.6rem + 0.35vw, 0.92rem);
@@ -190,140 +329,36 @@
     }
   }
 
-  /* Postcards tucked behind the perforated edge */
-  /* The postcards sit in the flow under the buttons (so the hero grows around them and they can
-   * never reach the buttons), and tuck behind the perforated edge: the negative bottom margin lets
-   * the hero's edge cut them off. The gap is larger than their scroll rise (below). */
-  .hm-hero__peek {
-    position: relative;
-    z-index: 1;
-    margin-top: clamp(5.5rem, 3.5rem + 5vw, 8.5rem);
-    margin-bottom: -3.5rem;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    gap: clamp(0.75rem, 3vw, 3rem);
-    pointer-events: none;
-  }
-  .hm-peek {
-    position: relative;
-    flex: none;
-    pointer-events: auto;
-    transition: translate var(--dur-ui) var(--ease-out-strong);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .hm-peek:hover {
-      translate: 0 -14px;
-    }
-  }
-  /* hit slop for the rise, so the pointer can't slip off a turned edge and flicker */
-  .hm-peek::after {
-    content: "";
-    position: absolute;
-    inset: -6px -6px -18px;
-  }
-  .hm-peek--a {
-    width: clamp(9.5rem, 6rem + 11vw, 16rem);
-    padding: 8px 8px 0;
-    rotate: -7deg;
-  }
-  .hm-peek__img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 3;
-    border-radius: 6px;
-    object-fit: cover;
-  }
-  .hm-peek__cap {
-    padding: 0.3rem 0.2rem 1.2rem;
-    font-family: var(--ff-hand), var(--ff-hand-fallback);
-    font-size: 1.25rem;
-    line-height: 1;
-    color: var(--ink-letter);
-  }
-  .hm-peek--b {
-    width: clamp(11rem, 7rem + 13vw, 18.5rem);
-    aspect-ratio: 3 / 2;
-    margin-bottom: 1.5rem;
-    border-radius: var(--r-paper);
-    background-color: var(--paper-raised);
-    background-image: var(--texture-fibre), var(--texture-grain);
-    background-size:
-      400px 400px,
-      var(--texture-grain-size);
-    box-shadow: var(--elev-envelope);
-    rotate: 3deg;
-  }
-  .hm-peek--b > svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-  .hm-peek__seal {
-    position: absolute;
-    top: 58%;
-    left: 50%;
-    translate: -50% -50%;
-  }
-  .hm-peek__for {
-    position: absolute;
-    bottom: 8%;
-    left: 7%;
-    font-family: var(--ff-hand);
-    font-size: clamp(1.3rem, 1rem + 1vw, 1.9rem);
-    line-height: 1;
-    color: var(--ink-letter);
-  }
-  .hm-peek--c {
-    width: clamp(10rem, 6.5rem + 11vw, 16.5rem);
-    aspect-ratio: 3 / 2;
-    overflow: hidden;
-    border-radius: var(--r-card);
-    box-shadow: var(--elev-card);
-    rotate: 8deg;
-  }
-  @media (max-width: 47.99rem) {
-    .hm-peek--c {
-      display: none;
-    }
-    .hm-peek--a {
-      rotate: -9deg;
-    }
-  }
-
-  /* Depth on scroll (pitch.com pattern): the peeking postcards rise faster than the page and the
-   * sun sinks slower. CSS scroll timelines run off the main thread; elsewhere the hero is still. */
-  @supports (animation-timeline: scroll()) {
-    .hm-hero__peek {
-      animation: hm-peek-rise linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 75vh;
-    }
-    .hm-hero__sun {
-      animation: hm-sun-sink linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 90vh;
-    }
-  }
-  @keyframes hm-peek-rise {
-    to {
-      transform: translateY(-2.5rem);
-    }
-  }
-  @keyframes hm-sun-sink {
-    to {
-      transform: translateY(6rem) scale(1.08);
-    }
-  }
-
   /* ── 2. Postcards that turn over ───────────────────────────────────────── */
+  /* the fronts: three postcards in three of the brand's colours (Terracotta, Burgundy, Faded Blue),
+   * each in a checkered edge that shows against its own colour (p.19), the step's number in a
+   * contrasting ink (D-094). Each modifier sets the card, its ink, the number and the edge pair. */
   .hm-front {
     position: absolute;
     inset: 0;
-    padding: var(--border-card);
-    background: var(--paper-raised);
+    padding: 0.55rem;
+    background: conic-gradient(var(--edge-a) 0 25%, var(--edge-b) 0 50%, var(--edge-a) 0 75%, var(--edge-b) 0) 0 0 / 1.1rem 1.1rem;
+  }
+  .hm-scene--sun {
+    --scene: var(--brand-terracotta);
+    --scene-ink: var(--ink-deep);
+    --mark: var(--paper-raised);
+    --edge-a: var(--brand-burgundy);
+    --edge-b: var(--brand-blue);
+  }
+  .hm-scene--sky {
+    --scene: var(--brand-burgundy);
+    --scene-ink: var(--paper-raised);
+    --mark: var(--brand-gold);
+    --edge-a: var(--paper-raised);
+    --edge-b: var(--brand-blue);
+  }
+  .hm-scene--coral {
+    --scene: var(--brand-blue);
+    --scene-ink: var(--ink);
+    --mark: var(--brand-burgundy);
+    --edge-a: var(--brand-burgundy);
+    --edge-b: var(--paper-raised);
   }
   .hm-scene {
     position: relative;
@@ -331,33 +366,20 @@
     place-items: center;
     height: 100%;
     overflow: hidden;
-    border-radius: calc(var(--r-card) - 6px);
-    background-image: var(--texture-linen-light), var(--texture-rays), var(--scene);
-    background-size:
-      var(--texture-linen-size),
-      100% 100%,
-      100% 100%;
-  }
-  .hm-scene--sun {
-    --scene: var(--grad-sunset);
-  }
-  .hm-scene--sky {
-    --scene: linear-gradient(180deg, #c5d1de 0%, #a3b4c7 100%);
-  }
-  .hm-scene--coral {
-    --scene: linear-gradient(180deg, #f6b9a3 0%, #f07a5a 100%);
+    border-radius: 2px;
+    background-color: var(--scene);
+    background-image: var(--texture-linen-light);
+    background-size: var(--texture-linen-size);
+    color: var(--scene-ink);
   }
   .hm-scene__n {
     position: absolute;
-    top: 0.35rem;
-    left: 0.7rem;
+    top: 0.4rem;
+    left: 0.8rem;
     font-family: var(--ff-display);
-    font-size: clamp(2.4rem, 2rem + 1.4vw, 3.2rem);
+    font-size: clamp(2.5rem, 2rem + 1.5vw, 3.3rem);
     line-height: 1;
-    color: var(--paper-raised);
-    -webkit-text-stroke: 2px var(--accent-navy);
-    paint-order: stroke fill;
-    text-shadow: 3px 3px 0 var(--accent-navy);
+    color: var(--mark);
   }
   .hm-scene__art {
     translate: 0 -0.6rem;
@@ -369,11 +391,45 @@
     left: 0;
     font-family: var(--ff-script);
     font-size-adjust: var(--fsa-script);
-    font-size: clamp(1.6rem, 1.3rem + 1vw, 2.05rem);
+    font-size: clamp(1.55rem, 1.25rem + 1vw, 2rem);
     font-weight: 400;
     line-height: 1;
     text-align: center;
-    color: var(--accent-navy);
+    color: var(--scene-ink);
+  }
+  /* a little cream envelope under the heart seal (card 3) */
+  .hm-tapart {
+    position: relative;
+    display: grid;
+    place-items: center;
+  }
+  .hm-tapart__env {
+    width: clamp(6.5rem, 5rem + 4vw, 8.5rem);
+    aspect-ratio: 3 / 2;
+    border-radius: 3px;
+    background:
+      linear-gradient(to top right, transparent calc(50% - 1px), var(--paper-shadow) calc(50% - 1px) calc(50% + 0.5px), transparent calc(50% + 0.5px)) 0 100% / 50% 55% no-repeat,
+      linear-gradient(to top left, transparent calc(50% - 1px), var(--paper-shadow) calc(50% - 1px) calc(50% + 0.5px), transparent calc(50% + 0.5px)) 100% 100% / 50% 55% no-repeat,
+      var(--paper-raised);
+    box-shadow: 0 10px 18px -10px rgb(0 0 0 / 0.5);
+    rotate: -4deg;
+  }
+  .hm-tapart__env::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 58%;
+    background: var(--paper-deep);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+  .hm-tapart__env {
+    position: relative;
+  }
+  .hm-tapart__seal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -38%;
   }
   .hm-ticket {
     display: grid;
@@ -494,28 +550,23 @@
     height: 100%;
     overflow: hidden;
     padding: 0.9rem 0.5rem 0.8rem;
-    border-radius: 8px;
+    border-radius: 4px;
     background-color: var(--world);
-    background-image: var(--texture-linen-light), var(--texture-rays);
-    background-size:
-      var(--texture-linen-size),
-      100% 100%;
+    background-image: var(--texture-linen-light);
+    background-size: var(--texture-linen-size);
     text-align: center;
   }
   .hm-rackcard__greet {
     font-size: clamp(1.1rem, 0.9rem + 0.8vw, 1.45rem);
-    color: var(--accent-navy);
+    color: var(--ink);
   }
   .hm-rackcard__name {
-    margin-top: 0.1rem;
+    margin-top: 0.15rem;
     font-family: var(--ff-display);
-    font-size: clamp(1.25rem, 0.9rem + 1.4vw, 1.9rem);
+    font-size: clamp(1.4rem, 1rem + 1.5vw, 2.1rem);
     line-height: 1;
     text-transform: uppercase;
-    color: var(--paper-raised);
-    -webkit-text-stroke: 1.5px var(--accent-navy);
-    paint-order: stroke fill;
-    text-shadow: 3px 3px 0 var(--accent-navy);
+    color: var(--ink);
   }
   .hm-rackcard__stamp {
     margin-top: auto;
@@ -527,8 +578,10 @@
     margin-top: 0.9rem;
   }
   .hm-count .od {
+    font-family: var(--ff-figures);
+    font-weight: 700;
     font-size: clamp(2.6rem, 2rem + 2vw, 3.6rem);
-    color: var(--accent-ochre);
+    color: var(--brand-gold);
   }
 
   /* ── 4. A sheet of occasion stamps ─────────────────────────────────────── */
@@ -653,9 +706,9 @@
     --write-dur: 1700ms;
     display: inline-block;
     padding: 0.05em 0.2em 0.12em;
-    font-size: clamp(3.4rem, 1.4rem + 8.6vw, 9.5rem);
-    line-height: 1;
-    color: var(--accent-navy);
+    font-size: clamp(3rem, 1.2rem + 7.6vw, 8.25rem);
+    line-height: 1.05;
+    color: var(--ink);
   }
   .hm-stickers {
     display: flex;
@@ -667,56 +720,58 @@
     padding: 0;
     list-style: none;
   }
+  /* The promises as brand stickers: a colour block in burgundy ink with a paper surround */
   .hm-stk {
     display: grid;
     place-items: center;
-    padding: 0.6rem 1rem;
-    border: 2.5px solid var(--accent-navy);
-    box-shadow: 3px 3px 0 var(--accent-navy);
+    padding: 0.6rem 1.1rem;
+    border: 2px solid var(--ink);
+    box-shadow:
+      0 0 0 5px var(--paper-raised),
+      0 10px 16px -8px rgb(63 13 22 / 0.4);
     font-family: var(--ff-display);
-    font-size: 0.8rem;
-    letter-spacing: 0.05em;
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
     line-height: 1.1;
     text-align: center;
     text-transform: uppercase;
+    color: var(--ink);
     rotate: var(--r, 0deg);
   }
   .hm-stk--circle {
-    width: 6.75rem;
+    width: 7rem;
     aspect-ratio: 1;
     padding: 0.7rem;
     border-radius: 50%;
-    background: var(--accent-navy);
-    color: var(--paper-raised);
-    outline: 1.5px dashed var(--paper-raised);
+    background: var(--paper-raised);
+    color: var(--ink);
+    outline: 1.5px dashed var(--ink);
     outline-offset: -8px;
   }
   .hm-stk--paper {
-    background: var(--paper-raised);
-    color: var(--accent-navy);
-    outline-color: var(--accent-navy);
+    background: var(--brand-sage);
+    color: var(--ink);
+    outline-color: var(--ink);
   }
   .hm-stk--oval {
-    width: 8.5rem;
+    width: 8.75rem;
     aspect-ratio: 8 / 5;
     border-radius: 50%;
-    background: var(--paper-raised);
-    color: var(--accent-red-ink);
+    background: var(--brand-terracotta);
+    color: var(--ink-deep);
   }
   .hm-stk--label {
     min-height: 4.5rem;
-    border-radius: 12px;
-    background: var(--accent-ochre);
-    color: var(--ink);
+    border-radius: 10px;
+    background: var(--brand-gold);
     outline: 1.5px dashed var(--ink);
-    outline-offset: -6px;
+    outline-offset: -7px;
   }
   .hm-stk--pennant {
-    min-height: 3.25rem;
+    min-height: 3.4rem;
     padding-inline: 1.4rem;
     border-radius: var(--r-pill);
-    background: var(--accent-rose);
-    color: var(--ink);
+    background: var(--paper-raised);
   }
 
   .hm-phone {
@@ -737,7 +792,7 @@
     overflow: hidden;
     padding: 1rem 0.6rem;
     border-radius: 1.25rem;
-    background-image: var(--texture-linen-light), var(--grad-sea);
+    background-image: var(--texture-linen-light), var(--grad-sky);
     background-size:
       var(--texture-linen-size),
       100% 100%;
@@ -758,7 +813,7 @@
     font-size-adjust: var(--fsa-script);
     font-size: clamp(0.95rem, 0.8rem + 0.5vw, 1.2rem);
     line-height: 1.05;
-    color: var(--paper);
+    color: var(--ink);
   }
   .hm-phone__env {
     position: relative;
@@ -830,10 +885,19 @@
     height: 100svh;
     overflow: hidden;
   }
+  /* the Golden Love field starts as a sheet on the paper (under the header, inset from the
+   * edges) and folds into the photograph's frame */
   .hm-hype__panel {
+    --sx: clamp(0.5rem, 0.1rem + 1.6vw, 1.5rem);
     position: absolute;
     inset: 0;
-    clip-path: inset(calc(var(--c, 0) * 13%) calc(var(--c, 0) * 4.5%) calc(var(--c, 0) * 13%) calc(var(--c, 0) * 51%) round calc(var(--c, 0) * 28px));
+    clip-path: inset(
+      calc((1 - var(--c, 0)) * (var(--head-h, 4.75rem) + 0.25rem) + var(--c, 0) * 13%)
+      calc((1 - var(--c, 0)) * var(--sx) + var(--c, 0) * 4.5%)
+      calc((1 - var(--c, 0)) * var(--sx) + var(--c, 0) * 13%)
+      calc((1 - var(--c, 0)) * var(--sx) + var(--c, 0) * 51%)
+      round var(--r-sheet)
+    );
   }
   .hm-hype__media {
     position: absolute;
@@ -896,7 +960,7 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
-  /* later.com's chunky cards, on a hard navy shadow */
+  /* cream cards laid on the Golden Love sheet, a hairline of ink round each */
   .hm-stat {
     display: grid;
     align-content: start;
@@ -904,10 +968,10 @@
     gap: 0.15rem;
     min-height: clamp(8.5rem, 22svh, 13.5rem);
     padding: clamp(0.85rem, 0.5rem + 1.2vw, 1.5rem);
-    border: var(--line-w) solid var(--ink);
-    border-radius: 18px;
+    border: 1.5px solid color-mix(in srgb, var(--ink) 55%, transparent);
+    border-radius: 14px;
     background: var(--paper-raised);
-    box-shadow: 7px 7px 0 var(--accent-navy);
+    box-shadow: var(--elev-card);
     text-align: left;
   }
   .hm-stat__icon {
@@ -925,7 +989,9 @@
   }
   .hm-stat__n {
     margin-top: clamp(0.5rem, 2svh, 1.25rem);
-    font-family: var(--ff-display);
+    font-family: var(--ff-figures);
+    font-weight: 700;
+    letter-spacing: -0.01em;
     font-size: clamp(2.3rem, 1.5rem + 2.6vw, 4.2rem);
     line-height: 0.9;
     color: var(--accent-red);
@@ -1020,7 +1086,13 @@
       display: none;
     }
     .hm-hype__panel {
-      clip-path: inset(calc(var(--c, 0) * 57%) calc(var(--c, 0) * 4%) calc(var(--c, 0) * 3%) calc(var(--c, 0) * 4%) round calc(var(--c, 0) * 22px));
+      clip-path: inset(
+        calc((1 - var(--c, 0)) * (var(--head-h, 4rem) + 0.25rem) + var(--c, 0) * 57%)
+        calc((1 - var(--c, 0)) * var(--sx) + var(--c, 0) * 4%)
+        calc((1 - var(--c, 0)) * var(--sx) + var(--c, 0) * 3%)
+        calc((1 - var(--c, 0)) * var(--sx) + var(--c, 0) * 4%)
+        round var(--r-sheet)
+      );
     }
     .hm-hype__media {
       inset: 57% 4% 3% 4%;
@@ -1095,6 +1167,95 @@
     transform: rotate(-6deg);
   }
 
+  /* ── Between scenes: three rolls of the brand's washi tape crossing (p.13) ──
+   * Terracotta stamped SUENTE, Faded Blue with the signature, cream printed with the stickers.
+   * Each strip is wider than the screen and turned; its print runs on slowly (constant motion,
+   * so linear), the rolls in opposite directions. Transform only. Reduced motion: still. */
+  .hm-tapes {
+    position: relative;
+    height: clamp(16rem, 11rem + 14vw, 25rem);
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .hm-tapes__strip {
+    position: absolute;
+    top: 50%;
+    left: -15%;
+    display: flex;
+    align-items: center;
+    width: 130%;
+    height: clamp(3rem, 2.3rem + 2vw, 4.4rem);
+    overflow: hidden;
+    background-image: var(--texture-linen-light);
+    background-size: var(--texture-linen-size);
+    box-shadow: 0 1px 2px rgb(63 13 22 / 0.14), 0 8px 14px -8px rgb(63 13 22 / 0.3);
+    /* torn-off ends would be off screen; the long edges carry a fine notch like the hero's tape */
+  }
+  /* an X in the upper part (crossing near the middle), the sticker roll laid across below */
+  .hm-tapes__strip--blue {
+    top: 34%;
+    background-color: color-mix(in srgb, var(--brand-blue) 94%, transparent);
+    translate: 0 -50%;
+    rotate: 6deg;
+  }
+  .hm-tapes__strip--terracotta {
+    top: 34%;
+    background-color: color-mix(in srgb, var(--brand-terracotta) 94%, transparent);
+    translate: 0 -50%;
+    rotate: -6deg;
+  }
+  .hm-tapes__strip--cream {
+    top: 76%;
+    z-index: 2;
+    height: clamp(3.6rem, 2.8rem + 2.2vw, 5rem);
+    background-color: var(--paper-raised);
+    translate: 0 -50%;
+    rotate: -2deg;
+  }
+  .hm-tapes__run {
+    display: flex;
+    flex: none;
+    width: max-content;
+    animation: hm-tape-run 46s linear infinite;
+  }
+  .hm-tapes__strip--blue .hm-tapes__run {
+    animation-direction: reverse;
+    animation-duration: 52s;
+  }
+  .hm-tapes__strip--cream .hm-tapes__run {
+    animation-direction: reverse;
+    animation-duration: 26s;
+  }
+  .hm-tapes__print {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: clamp(2.5rem, 1.5rem + 4vw, 5.5rem);
+    padding-right: clamp(2.5rem, 1.5rem + 4vw, 5.5rem);
+  }
+  @keyframes hm-tape-run {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .hm-tapes__word {
+    font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.5rem);
+    line-height: 1;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+  }
+  .hm-tapes__script {
+    font-size: clamp(1.9rem, 1.4rem + 1.8vw, 3rem);
+    line-height: 1;
+    color: var(--ink);
+  }
+  .hm-tapes__strip--cream .sd-sticker {
+    rotate: -6deg;
+  }
+  .hm-tapes__strip--cream .sd-sticker:nth-child(even) {
+    rotate: 7deg;
+  }
+
   /* ── 8. A year in one envelope (pinned scroll story, D-067) ────────────── */
   .hm-yr {
     position: relative;
@@ -1108,6 +1269,9 @@
     position: sticky;
     top: 0;
     isolation: isolate;
+    /* the seasons are a sheet on the paper, not wall to wall (D-094) */
+    margin-inline: clamp(0.5rem, 0.1rem + 1.6vw, 1.5rem);
+    border-radius: var(--r-sheet);
     display: grid;
     grid-template-rows: minmax(0, 1fr) auto;
     height: 100svh;
@@ -1179,6 +1343,8 @@
     color: var(--accent-navy);
   }
   .hm-yr__date span {
+    font-family: var(--ff-figures);
+    font-weight: 700;
     margin-left: 0.18em;
     font-size: 0.34em;
     vertical-align: 0.15em;
@@ -1217,8 +1383,8 @@
     border-radius: 3px;
     background: color-mix(in srgb, var(--paper-raised) 92%, transparent);
     box-shadow:
-      0 1px 0 rgb(47 35 27 / 0.08),
-      0 10px 18px -12px rgb(47 35 27 / 0.4);
+      0 1px 0 rgb(63 13 22 / 0.08),
+      0 10px 18px -12px rgb(63 13 22 / 0.4);
     rotate: -0.6deg;
   }
   .hm-yr__tally-head {
@@ -1343,16 +1509,19 @@
     bottom: 100%;
     left: 0;
     height: 44%;
-    background-color: var(--accent-dusty-blue);
-    background-image: var(--texture-linen-light);
-    background-size: var(--texture-linen-size);
+    /* the open flap shows its liner: the harlequin wrapping paper (p.21), a little of it */
+    background-color: var(--brand-paper);
+    background-image: var(--texture-linen), var(--pattern-harlequin);
+    background-size:
+      var(--texture-linen-size),
+      calc(var(--ew) * 0.07) calc(var(--ew) * 0.07);
     clip-path: polygon(0 100%, 50% 0, 100% 100%);
   }
   .hm-yr__back {
     position: absolute;
     inset: 0;
     border-radius: 6px;
-    background-color: #e9dcc5;
+    background-color: var(--paper-deep);
     background-image: var(--texture-fibre), var(--texture-grain);
     background-size:
       400px 400px,
@@ -1485,8 +1654,8 @@
     aspect-ratio: 1;
     border-radius: 50%;
     background:
-      radial-gradient(circle, var(--accent-red) 0 17%, #1d1712 18% 21%, transparent 22%),
-      repeating-radial-gradient(circle, #1d1712 0 2px, #2c241d 2px 4px);
+      radial-gradient(circle, var(--accent-red) 0 17%, var(--vinyl) 18% 21%, transparent 22%),
+      repeating-radial-gradient(circle, var(--vinyl) 0 2px, var(--vinyl-groove) 2px 4px);
   }
   .hm-yr__front {
     position: absolute;
@@ -1494,7 +1663,7 @@
     z-index: 2;
     width: 100%;
     height: 100%;
-    filter: drop-shadow(0 -2px 3px rgb(47 35 27 / 0.12));
+    filter: drop-shadow(0 -2px 3px rgb(63 13 22 / 0.12));
   }
   .hm-yr__seal {
     position: absolute;
@@ -1592,7 +1761,7 @@
     top: 50%;
     left: 0;
     translate: -50% -56%;
-    filter: drop-shadow(0 4px 3px rgb(19 30 36 / 0.22));
+    filter: drop-shadow(0 4px 3px rgb(63 13 22 / 0.22));
   }
   .hm-yr__craft {
     display: block;
@@ -1620,7 +1789,7 @@
     width: var(--stamp);
     transform-origin: 50% 0;
     /* months still to come: waiting, greyed */
-    filter: grayscale(1) drop-shadow(0 2px 3px rgb(47 35 27 / 0.15));
+    filter: grayscale(1) drop-shadow(0 2px 3px rgb(63 13 22 / 0.15));
     opacity: 0.6;
     scale: 0.9;
     transition:
@@ -1631,12 +1800,12 @@
       rotate 420ms var(--ease-settle);
   }
   .hm-yr__stops li[data-on] .hm-yr__tick {
-    filter: grayscale(0) drop-shadow(0 3px 4px rgb(47 35 27 / 0.22));
+    filter: grayscale(0) drop-shadow(0 3px 4px rgb(63 13 22 / 0.22));
     opacity: 1;
     scale: 1;
   }
   .hm-yr__stops li[data-now] .hm-yr__tick {
-    filter: grayscale(0) drop-shadow(0 10px 12px rgb(47 35 27 / 0.3));
+    filter: grayscale(0) drop-shadow(0 10px 12px rgb(63 13 22 / 0.3));
     scale: 1.1;
     translate: 0 -6px;
     rotate: -4deg;
@@ -1808,6 +1977,9 @@
   .kn-art > * {
     max-height: 100%;
   }
+  .kn-art:has(.kn-art__box) {
+    min-height: clamp(8.5rem, 6rem + 6vw, 11rem);
+  }
   .kn-art__tap {
     width: auto;
     max-width: min(100%, 30rem);
@@ -1818,8 +1990,34 @@
     max-width: 100%;
     height: 100%;
   }
-  .kn-art__seal {
-    filter: drop-shadow(0 18px 18px rgb(8 30 36 / 0.35));
+  /* the matchbox lid: Terracotta and cream checks (p.20), the seal pressed on it */
+  .kn-art__box {
+    /* fills the art area exactly (a definite height, so the seal can be sized from it) */
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 6px;
+    background-color: var(--paper-raised);
+    background-image: var(--texture-linen), var(--pattern-checker);
+    background-size:
+      var(--texture-linen-size),
+      clamp(3.5rem, 2.5rem + 3vw, 5rem) clamp(3.5rem, 2.5rem + 3vw, 5rem);
+    box-shadow:
+      inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 14%, transparent),
+      var(--elev-card);
+  }
+  /* the seal fits the lid, whatever height the card gives it */
+  .kn-art__submark {
+    position: absolute;
+    top: 8%;
+    left: 50%;
+    width: auto !important;
+    height: 84% !important;
+    max-width: 70%;
+    translate: -50% 0;
+    object-fit: contain;
+    filter: drop-shadow(0 3px 2px rgb(63 13 22 / 0.2)) drop-shadow(0 12px 14px rgb(63 13 22 / 0.22));
   }
   /* the art drifts with scroll where CSS scroll timelines exist (off the main thread) */
   @supports (animation-timeline: view()) {
@@ -1856,9 +2054,6 @@
     font-weight: 500;
     line-height: 1.45;
   }
-  .kn-scene:is(.band-sea, .band-sky) .kn-body {
-    color: color-mix(in srgb, var(--paper) 90%, transparent);
-  }
   .kn-go {
     position: absolute;
     right: clamp(1rem, 0.6rem + 1.4vw, 1.6rem);
@@ -1879,8 +2074,8 @@
       translate: 0 -6px;
       rotate: -0.6deg;
       box-shadow:
-        0 2px 2px rgb(47 35 27 / 0.12),
-        0 24px 30px -14px rgb(47 35 27 / 0.4);
+        0 2px 2px rgb(63 13 22 / 0.12),
+        0 24px 30px -14px rgb(63 13 22 / 0.4);
     }
     .kn-card:hover .kn-art {
       transform: scale(1.05) rotate(-1.5deg);
@@ -1953,14 +2148,14 @@
 
   /* ── Still states ──────────────────────────────────────────────────────── */
   @media (prefers-reduced-motion: reduce) {
-    html:not([data-motion="full"]) :is(.hm-plane__bob, .hm-plane__craft, .hm-plane__tow, .hm-plane__banner, .hm-phone__seal, .kn-art, .hm-hero__peek, .hm-hero__sun, .hm-yr-swap, .hm-yr__craft) {
+    html:not([data-motion="full"]) :is(.hm-plane__bob, .hm-plane__craft, .hm-plane__tow, .hm-plane__banner, .hm-phone__seal, .kn-art, .hm-hero__peek, .hm-hero__sun, .hm-yr-swap, .hm-yr__craft, .hm-tapes__run) {
       animation: none !important;
     }
     html:not([data-motion="full"]) .hm-plane__bob {
       transform: translateX(52vw);
     }
   }
-  html[data-motion="reduce"] :is(.hm-plane__bob, .hm-plane__craft, .hm-plane__tow, .hm-plane__banner, .hm-phone__seal, .kn-art, .hm-hero__peek, .hm-hero__sun, .hm-yr-swap, .hm-yr__craft) {
+  html[data-motion="reduce"] :is(.hm-plane__bob, .hm-plane__craft, .hm-plane__tow, .hm-plane__banner, .hm-phone__seal, .kn-art, .hm-hero__peek, .hm-hero__sun, .hm-yr-swap, .hm-yr__craft, .hm-tapes__run) {
     animation: none !important;
   }
   html[data-motion="reduce"] .hm-plane__bob {

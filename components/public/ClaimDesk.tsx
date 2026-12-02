@@ -68,7 +68,7 @@ export function ClaimDesk() {
         </>
       }
     >
-      <p className="ix-dear">Dear Saudade,</p>
+      <p className="ix-dear">Dear Suente,</p>
       <p className="ix-hand">here&apos;s the code from my box:</p>
       <ClaimForm onEcho={echo.set} />
       <p className="mt-7 text-ink-soft">
@@ -101,7 +101,7 @@ function LiveTicket({ store }: { store: EchoStore }) {
       </span>
       <span className="ix-ticket__note">It never expires.</span>
       <span className="ix-ticket__mark">
-        <Postmark variant="circle" size={74} rotate={-10} place="SAUDADE · CLAIMED" ink="red" />
+        <Postmark variant="circle" size={74} rotate={-10} place="SUENTE · CLAIMED" ink="red" />
       </span>
     </div>
   );

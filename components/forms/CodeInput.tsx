@@ -257,7 +257,7 @@ export function CodeInput({
         ))}
         {state === "success" && (
           <span className="sd-code__stamp" aria-hidden>
-            <Postmark variant="circle" place="RECEIVED" bottom="SAUDADE" ink="red" size={96} opacity={0.9} seed={42} />
+            <Postmark variant="circle" place="RECEIVED" bottom="SUENTE" ink="red" size={96} opacity={0.9} seed={42} />
           </span>
         )}
       </div>

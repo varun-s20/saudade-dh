@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
+import { Submark } from "@/components/brand/Submark";
 import { Logo } from "@/components/ui/Logo";
 import { dataSource, services } from "@/lib/services";
 import { DEMO_ADMIN } from "@/lib/services/mock";
@@ -58,13 +59,16 @@ export function LoginScreen() {
 
   return (
     <main className="grid min-h-dvh grid-paper lg:grid-cols-[1fr_1fr]">
-      <aside aria-hidden className="relative hidden overflow-hidden band-cobalt lg:flex lg:flex-col lg:justify-between lg:p-14">
-        <span className="absolute right-[-8rem] bottom-[-8rem] aspect-square w-[24rem] rounded-pill bg-ochre/90" />
-        <p className="relative eyebrow text-ochre">Saudade · Admin</p>
-        <p className="relative max-w-md display text-d1 text-paper">
+      {/* A sheet of Faded Blue on the paper, the Suente seal pressed into its corner (D-094) */}
+      <aside aria-hidden className="band-sky sheet relative my-3 hidden overflow-hidden lg:flex lg:flex-col lg:justify-between lg:p-14">
+        <span className="absolute top-10 right-10 rotate-[-10deg]">
+          <Submark size="13rem" />
+        </span>
+        <p className="kicker relative">Suente · Admin</p>
+        <p className="relative max-w-md display text-d1">
           Every envelope, from the factory run <em>to the first tap.</em>
         </p>
-        <p className="relative max-w-sm text-paper/75">Orders, codes, batches and support. Calm tools for a small, careful operation.</p>
+        <p className="relative max-w-sm text-ink-soft">Orders, codes, batches and support. Calm tools for a small, careful operation.</p>
       </aside>
       <div className="flex items-center justify-center px-4 py-10">
         <div className="w-full max-w-sm">
@@ -80,7 +84,7 @@ export function LoginScreen() {
             aria-describedby="login-error"
           >
             <h1 className="display text-2xl text-admin-ink">Sign in</h1>
-            <p className="mt-1 text-sm text-admin-ink-soft">Orders, codes and support for Saudade.</p>
+            <p className="mt-1 text-sm text-admin-ink-soft">Orders, codes and support for Suente.</p>
 
             <div className="mt-5 grid gap-4">
               <AdminInput

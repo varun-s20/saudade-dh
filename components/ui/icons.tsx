@@ -1,5 +1,5 @@
 /**
- * Saudade icon set: small original stroke drawings, 24px grid, currentColor.
+ * Suente icon set: small original stroke drawings, 24px grid, currentColor.
  * Lines are drawn a touch loose (slightly uneven lengths, soft joins) so they sit with the
  * hand-stamped type rather than looking like a system icon font.
  *

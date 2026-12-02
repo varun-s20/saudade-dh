@@ -12,7 +12,7 @@
 export const PLACEHOLDER_CHIP_DOMAIN = "saudade.example";
 
 export const site = {
-  name: "Saudade",
+  name: "Suente",
   tagline: "A letter for someone you miss.",
 
   /**
@@ -22,8 +22,18 @@ export const site = {
    */
   chipDomain: process.env.NEXT_PUBLIC_CHIP_DOMAIN?.trim().toLowerCase() || PLACEHOLDER_CHIP_DOMAIN,
 
+  /**
+   * The domain printed in COPY (the code card, "your private link" examples): the chip domain once
+   * it is set, otherwise the client's own hellosuente.com (confirmed 05 Nov 2026), so no page shows
+   * the placeholder. Never used to build a link or encode a chip; that is `chipDomain` only.
+   */
+  displayDomain:
+    (process.env.NEXT_PUBLIC_CHIP_DOMAIN?.trim().toLowerCase() || PLACEHOLDER_CHIP_DOMAIN) === PLACEHOLDER_CHIP_DOMAIN
+      ? "hellosuente.com"
+      : (process.env.NEXT_PUBLIC_CHIP_DOMAIN?.trim().toLowerCase() as string),
+
   /** Where customers write for help (NEXT_PUBLIC_SUPPORT_EMAIL). */
-  supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim() || "hello@saudade.example",
+  supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim() || "hello@suente.example",
 
   /**
    * [PROPOSED O7] When true, a unit only reveals after the sender has sealed it;

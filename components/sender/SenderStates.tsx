@@ -24,7 +24,7 @@ export function SenderLoading({ label = "Opening your envelope…" }: { label?: 
 export function SenderNotFound() {
   return (
     <div className="pt-8">
-      <Postmark variant="circle" size={84} rotate={-10} place="SAUDADE · RETURN TO SENDER" className="mb-4" />
+      <Postmark variant="circle" size={84} rotate={-10} place="SUENTE · RETURN TO SENDER" className="mb-4" />
       <h1 className="font-display text-3xl leading-tight text-ink">We couldn&apos;t find this envelope</h1>
       <p className="mt-3 text-lg leading-relaxed text-ink-soft">
         The link may be missing a few characters, or it was replaced after a code reset. We can email your private link to you again.
@@ -44,7 +44,7 @@ export function SenderNotFound() {
 export function SenderNetworkError({ onRetry, message }: { onRetry: () => void; message?: string }) {
   return (
     <div className="pt-10" role="alert">
-      <h1 className="font-display text-3xl leading-tight text-ink">We couldn&apos;t reach Saudade</h1>
+      <h1 className="font-display text-3xl leading-tight text-ink">We couldn&apos;t reach Suente</h1>
       <p className="mt-3 text-lg leading-relaxed text-ink-soft">{message ?? "Check your connection, then try again. Your envelope is safe."}</p>
       <InkButton className="mt-8" onClick={onRetry} icon={<IconRefresh size={18} />}>
         Try again

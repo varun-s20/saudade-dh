@@ -126,7 +126,7 @@
       var(--texture-grain-size);
     color: var(--ink);
     font-family: var(--ff-ui);
-    font-size: 1.0625rem;
+    font-size: 1.125rem;
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
     -webkit-tap-highlight-color: transparent;
@@ -141,32 +141,35 @@
   }
 
   ::selection {
-    background: var(--accent-ochre);
+    background: var(--brand-gold);
     color: var(--ink);
   }
 
-  /* Focus: a turquoise ring, offset from the card, never removed (paper-white on dark bands). */
+  /* Focus: a deep Faded Blue ring, offset from the card, never removed (paper on dark bands). */
   :focus-visible {
     outline: 2.5px solid var(--focus-ring);
     outline-offset: 3px;
     border-radius: var(--r-soft);
   }
 
-  /* The postcard pairing: inside block capitals, an <em> is written in the script hand,
-   * like "Greetings from" sitting on the big letters. Zero specificity, so utilities win. */
+  /* The brand pairing: inside the stamped capitals, an <em> is written in the script hand
+   * (Gryphius MVB with Emmascript, p.10). Zero specificity, so utilities win. */
   :where(.display, .ss-title, .font-display) :where(em, i) {
     font-family: var(--ff-script);
     font-size-adjust: var(--fsa-script);
     font-style: normal;
     font-weight: 400;
-    font-size: 1.12em;
+    font-size: 0.92em;
     line-height: 0.8;
     letter-spacing: 0;
     text-transform: none;
-    color: var(--accent-red);
+    /* the same burgundy ink as the capitals, as in every title of the presentation: the change of
+     * hand is the accent, not a change of colour */
+    color: inherit;
   }
-  :where(.band-cobalt, .band-ink, .band-sky, .band-sea) :where(.display, .ss-title, .font-display) :where(em, i) {
-    color: var(--accent-ochre);
+  /* on the one Burgundy band, the script word is Golden Love */
+  :where(.band-burgundy) :where(.display, .ss-title, .font-display) :where(em, i) {
+    color: var(--brand-gold);
   }
   :where(.display-plain) :where(em, i) {
     font-family: var(--ff-script);
@@ -221,13 +224,22 @@
 
 /* ── Type ──────────────────────────────────────────────────── */
 
-/* Large-letter block capitals (Bowlby One). An <em> inside switches to the script hand. */
+/* The primary face (Gryphius MVB): worn old-style capitals. An <em> inside switches to the script. */
 @utility display {
   font-family: var(--ff-display);
   font-weight: 400;
   line-height: var(--leading-display);
   letter-spacing: var(--tracking-display);
   text-transform: uppercase;
+}
+
+/* Ink-stamp wear (p.06: "texture cut into the letterforms"): tiny gaps in stamped type and marks.
+ * Decorative only; use on large type (≥ 2rem) so reading is never affected. */
+@utility ink-worn {
+  -webkit-mask-image: var(--texture-ink-light);
+  mask-image: var(--texture-ink-light);
+  -webkit-mask-size: var(--texture-ink-light-size);
+  mask-size: var(--texture-ink-light-size);
 }
 
 /* The Tailwind font-script class: the same scaled hand (see --fsa-script) */
@@ -253,14 +265,35 @@
   letter-spacing: -0.03em;
 }
 
-/* Typewritten caption above headings ("No. 2 · Correspondence"), like a postcard back */
+/* A small tracked-capital caption above headings ("No. 2 · Correspondence"), in the serif */
 @utility eyebrow {
   font-family: var(--ff-postal);
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   line-height: 1.3;
   text-transform: uppercase;
+}
+
+/* The presentation's label chip (pp. 08, 16: "NOTES:", "Product & Lifestyle Photography"): the
+ * primary face on a cream slip with softly rounded corners. The section kicker above a title.
+ * --kicker sets the slip's colour (cream by default; Burgundy with paper text for the "ABOUT:" form). */
+@utility kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.45em 0.95em 0.4em;
+  border-radius: 0.55rem;
+  background: var(--kicker, var(--brand-cream));
+  color: var(--ink);
+  font-family: var(--ff-display);
+  font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.08rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  text-transform: none;
 }
 
 /* Older name for the same typewritten label */
@@ -278,104 +311,215 @@
   text-transform: uppercase;
 }
 
-/* An airmail label: a typewritten slip edged in red-and-navy airmail stripes, with a hairline
- * frame printed inside (D-078; it replaced a pill). --tag-face sets the slip's colour. */
+/* A label slip edged in the brand's checkered postcard border (Burgundy and Faded Blue squares),
+ * with a hairline frame printed inside. --tag-face sets the slip's colour. */
 @utility tag {
   display: inline-flex;
   align-items: center;
   gap: 0.5em;
   max-width: 100%;
   padding: 0.5em 1em 0.46em;
-  border: 4px solid transparent;
+  border: 5px solid transparent;
   border-radius: 2px;
   background:
     linear-gradient(var(--tag-face, var(--paper-raised)) 0 0) padding-box,
-    repeating-linear-gradient(-45deg, var(--accent-red) 0 6px, transparent 6px 10px, var(--accent-navy) 10px 16px, transparent 16px 20px) border-box,
-    linear-gradient(var(--paper-raised) 0 0) border-box;
-  outline: 1px solid color-mix(in srgb, var(--accent-navy) 35%, transparent);
+    var(--pattern-edge) 0 0 / 10px 10px border-box;
+  outline: 1px solid color-mix(in srgb, var(--accent-navy) 30%, transparent);
   outline-offset: -3px;
-  box-shadow: 0 1px 0 rgb(47 35 27 / 0.1), 0 6px 12px -6px rgb(47 35 27 / 0.35);
+  box-shadow: 0 1px 0 rgb(63 13 22 / 0.1), 0 6px 12px -6px rgb(63 13 22 / 0.32);
   color: var(--accent-navy);
   font-family: var(--ff-postal);
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   line-height: 1.3;
   text-transform: uppercase;
 }
 
-/* ── Colour fields ─────────────────────────────────────────── */
+/* A sticker (p.14): a colour block with a burgundy-ink outline, laid on a little crooked.
+ * --sticker sets the block colour. */
+@utility sticker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55em 1.1em 0.5em;
+  border: 2px solid var(--ink);
+  border-radius: 0.6em;
+  background: var(--sticker, var(--brand-gold));
+  box-shadow: 0 0 0 5px var(--paper-raised), 0 8px 14px -6px rgb(63 13 22 / 0.35);
+  color: var(--ink);
+  font-family: var(--ff-postal);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
 
-/* Linen-postcard sky: turquoise into a pale horizon, rays and weave */
+/* The checkered postcard edge (pp. 07, 19) round a card: set --edge for the square size */
+@utility edge-checker {
+  border: var(--edge) solid transparent;
+  background:
+    linear-gradient(var(--edge-face, var(--paper-raised)) 0 0) padding-box,
+    var(--pattern-edge) calc(var(--edge) * -1) calc(var(--edge) * -1) / calc(var(--edge) * 2) calc(var(--edge) * 2) border-box;
+}
+
+/* ── Colour fields (D-094) ─────────────────────────────────────
+ * The light accents lay down most fields, in burgundy ink, one at a time as a sheet on the paper.
+ * The two strong ones (band-burgundy, band-terracotta) are used once each, on purpose. The old
+ * names (sunset, dusk, cobalt, sea, ink) resolve to light fields, so nothing turns loud by
+ * accident. Each field sets --print-shade for the hard print shadows that sit on it. */
+
+/* Faded Blue: old postcards, fresh and calming (blue print shadows would vanish: cream ones) */
 @utility band-sky {
-  background-color: var(--accent-sky);
-  background-image: var(--texture-linen-light), var(--texture-rays), var(--grad-sky);
-  background-size:
-    var(--texture-linen-size),
-    100% 100%,
-    100% 100%;
-  color: var(--paper);
-  --focus-ring: var(--paper-raised);
-  --on: var(--paper-raised);
-}
-
-/* A soft dusty-blue panel for drawings in dark ink (the light partner of the sky) */
-@utility band-mist {
-  background-color: var(--accent-dusty-blue);
-  background-image: var(--texture-linen-light), var(--texture-rays);
-  background-size:
-    var(--texture-linen-size),
-    100% 100%;
+  background-color: var(--brand-blue);
+  background-image: var(--texture-linen-light);
+  background-size: var(--texture-linen-size);
   color: var(--ink);
+  --on: var(--ink);
+  --print-shade: var(--paper-raised);
 }
-
-/* Sunset: mustard into coral */
-@utility band-sunset {
-  background-color: var(--accent-terracotta);
-  background-image: var(--texture-linen-light), var(--texture-rays), var(--grad-sunset);
-  background-size:
-    var(--texture-linen-size),
-    100% 100%,
-    100% 100%;
-  color: var(--ink);
-}
-@utility band-dusk {
-  background-color: var(--accent-terracotta);
-  background-image: var(--texture-linen-light), var(--grad-sunset);
-  background-size:
-    var(--texture-linen-size),
-    100% 100%;
-  color: var(--ink);
-}
-
-/* Deep turquoise sea: paper-white text, mustard accents, white focus ring */
 @utility band-cobalt {
-  background-color: var(--accent-cobalt);
-  background-image: var(--texture-linen-light), var(--grad-sea);
-  background-size:
-    var(--texture-linen-size),
-    100% 100%;
-  color: var(--paper);
-  --focus-ring: var(--paper-raised);
-  --on: var(--paper-raised);
+  background-color: var(--brand-blue);
+  background-image: var(--texture-linen-light);
+  background-size: var(--texture-linen-size);
+  color: var(--ink);
+  --on: var(--ink);
+  --print-shade: var(--paper-raised);
+}
+
+/* Worn Sage: the soft, natural field */
+@utility band-mist {
+  background-color: var(--brand-sage);
+  background-image: var(--texture-linen-light);
+  background-size: var(--texture-linen-size);
+  color: var(--ink);
+  --on: var(--ink);
 }
 @utility band-sea {
-  background-color: var(--accent-cobalt);
-  background-image: var(--texture-linen-light), var(--grad-sea);
+  background-color: var(--brand-sage);
+  background-image: var(--texture-linen-light);
+  background-size: var(--texture-linen-size);
+  color: var(--ink);
+  --on: var(--ink);
+}
+
+/* Faded Blue cabana stripes on cream (the business card, p.19): for cards and slips, not pages */
+@utility band-stripes {
+  background-color: var(--paper-raised);
+  background-image: var(--texture-linen), var(--pattern-cabana);
   background-size:
     var(--texture-linen-size),
-    100% 100%;
-  color: var(--paper);
-  --focus-ring: var(--paper-raised);
-  --on: var(--paper-raised);
+    auto;
+  color: var(--ink);
+  --on: var(--ink);
+  --print-shade: var(--paper-raised);
 }
-@utility band-ink {
-  background-color: var(--accent-navy);
+
+/* Terracotta harlequin on Vintage Paper (the wrapping paper, p.21): for an object (a card, a tag,
+ * a strip), never for a whole section */
+@utility band-harlequin {
+  background-color: var(--brand-paper);
+  background-image: var(--texture-linen), var(--pattern-harlequin);
+  background-size:
+    var(--texture-linen-size),
+    var(--pattern-harlequin-size);
+  color: var(--ink);
+  --on: var(--ink);
+}
+
+/* Golden Love: the warm, sunlit field (the old Terracotta "sunset" and "dusk" grounds land here) */
+@utility band-gold {
+  background-color: var(--brand-gold);
+  background-image: var(--texture-linen-light);
+  background-size: var(--texture-linen-size);
+  color: var(--ink);
+  --on: var(--ink);
+}
+@utility band-sunset {
+  background-color: var(--brand-gold);
+  background-image: var(--texture-linen-light);
+  background-size: var(--texture-linen-size);
+  color: var(--ink);
+  --on: var(--ink);
+}
+@utility band-dusk {
+  background-color: var(--brand-gold);
+  background-image: var(--texture-linen-light);
+  background-size: var(--texture-linen-size);
+  color: var(--ink);
+  --on: var(--ink);
+}
+
+/* The two strong fields, each used once on a page (D-094): Terracotta closes it (the footer),
+ * Burgundy holds the four stamps. Burgundy on Terracotta is 4.2:1, so capitals stay Burgundy and
+ * small text is deep burgundy (5.3:1). On Burgundy: paper text, Golden Love accents, a paper focus
+ * ring, Terracotta print shadows. */
+@utility band-terracotta {
+  background-color: var(--brand-terracotta);
+  background-image: var(--texture-linen-light);
+  background-size: var(--texture-linen-size);
+  color: var(--ink-deep);
+  --on: var(--ink-deep);
+}
+@utility band-burgundy {
+  background-color: var(--brand-burgundy);
   background-image: var(--texture-linen-light);
   background-size: var(--texture-linen-size);
   color: var(--paper);
-  --focus-ring: var(--paper-raised);
   --on: var(--paper-raised);
+  --focus-ring: var(--paper-raised);
+  --print-shade: var(--brand-terracotta);
+}
+
+/* Vintage Paper itself, a shade deeper than the page: a desk, an alternate band */
+@utility band-ink {
+  background-color: var(--paper-deep);
+  background-image: var(--texture-linen), var(--texture-grain);
+  background-size:
+    var(--texture-linen-size),
+    var(--texture-grain-size);
+  color: var(--ink);
+  --on: var(--ink);
+}
+@utility band-paper {
+  background-color: var(--paper-deep);
+  background-image: var(--texture-linen), var(--texture-grain);
+  background-size:
+    var(--texture-linen-size),
+    var(--texture-grain-size);
+  color: var(--ink);
+  --on: var(--ink);
+}
+
+/* A scrap of torn paper: ragged on all four sides (p.17). Put a drop-shadow on its parent. */
+@utility torn {
+  clip-path: var(--clip-torn);
+}
+
+/* A sheet: a field laid on the paper rather than wall to wall (inset, softly rounded). */
+@utility sheet {
+  margin-inline: clamp(0.5rem, 0.1rem + 1.6vw, 1.5rem);
+  border-radius: var(--r-sheet);
+}
+
+/* Washi tape (p.13): a translucent strip of coloured paper with notched ends, laid across a
+ * corner. --tape sets the colour. The words on it are stamped, like the brand's own tape. */
+@utility tape {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35em 1.4em 0.3em;
+  background-color: color-mix(in srgb, var(--tape, var(--brand-terracotta)) 88%, transparent);
+  background-image: var(--texture-linen-light);
+  background-size: var(--texture-linen-size);
+  color: var(--ink);
+  font-family: var(--ff-display);
+  letter-spacing: 0.08em;
+  line-height: 1;
+  white-space: nowrap;
+  text-transform: uppercase;
+  clip-path: polygon(0 0, 100% 0, 98.5% 20%, 100% 40%, 98.5% 60%, 100% 80%, 98.5% 100%, 0 100%, 1.5% 80%, 0 60%, 1.5% 40%, 0 20%);
+  box-shadow: 0 1px 2px rgb(63 13 22 / 0.12);
 }
 
 /* Stamp perforations along a band's top and bottom edges */
@@ -464,13 +608,13 @@
   @media (hover: hover) and (pointer: fine) {
     &:hover {
       translate: -2px -2px;
-      box-shadow: 5px 5px 0 var(--lift-c, var(--accent-navy));
+      box-shadow: 5px 5px 0 var(--lift-c, var(--print-shade));
     }
   }
   &:active {
     translate: 0 0;
     scale: 0.97;
-    box-shadow: 1px 1px 0 var(--lift-c, var(--accent-navy));
+    box-shadow: 1px 1px 0 var(--lift-c, var(--print-shade));
   }
 }
 
@@ -482,7 +626,7 @@
   @media (hover: hover) and (pointer: fine) {
     &:hover {
       translate: -2px -2px;
-      box-shadow: 5px 5px 0 var(--lift-c, var(--accent-navy));
+      box-shadow: 5px 5px 0 var(--lift-c, var(--print-shade));
     }
   }
 }
@@ -500,7 +644,7 @@
     :hover > & {
       rotate: -3deg;
       translate: 0 -4px;
-      filter: drop-shadow(0 10px 10px rgb(47 35 27 / 0.22));
+      filter: drop-shadow(0 10px 10px rgb(63 13 22 / 0.22));
     }
   }
 }

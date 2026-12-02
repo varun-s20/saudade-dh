@@ -1,6 +1,7 @@
 /**
  * The interior public pages (claim, recover, help, the fine print) in "Wish You Were Here"
- * (DECISIONS D-061): a linen-postcard masthead with a perforated bottom edge, and the page's work
+ * (DECISIONS D-061): a masthead laid on the paper as a sheet of one light brand colour (Faded Blue,
+ * Golden Love or Worn Sage, D-094) with a perforated bottom edge, and the page's work
  * done on the BACK of a postcard (the message side on the left, stamp box and address lines on
  * the right). Motion (Emil Kowalski): the title is inked on by a roller and its script word is
  * written after it, once, on load; the postcard is posted up out of the masthead. Each page
@@ -13,7 +14,8 @@ import { cn } from "@/lib/utils/cn";
 import "./interior.css";
 
 type Tone = "sky" | "sunset" | "sea";
-const TONE: Record<Tone, string> = { sky: "band-sky ix-head--sky", sunset: "band-sunset ix-head--sunset", sea: "band-sea ix-head--sea" };
+/** The tone names are kept; each is a light field now: sky Faded Blue, sunset Golden Love, sea Worn Sage. */
+const TONE: Record<Tone, string> = { sky: "band-sky ix-head--sky", sunset: "band-gold ix-head--sunset", sea: "band-mist ix-head--sea" };
 
 export function PageMasthead({
   tone = "sky",

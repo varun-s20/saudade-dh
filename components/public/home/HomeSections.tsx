@@ -1,14 +1,15 @@
 /**
- * Home page (S1), "Wish You Were Here" (DECISIONS D-060). A 1940s linen postcard told in nine
- * scenes: the large-letter hero, three postcards that turn over, a souvenir rack of the four
- * stamps, a sheet of occasion stamps, "wish you were here" written across a sunset, the first
- * tap, the numbers on a postcard back, a clothesline of postcards, and luggage-tag help.
+ * Home page (S1), in the Suente brand suite (D-093), coloured the way the presentation's mockups
+ * are (D-094): Vintage Paper carries the page, Burgundy is the ink, and the colour arrives on the
+ * things collected on it. Nine scenes: the stamped postcard on a little pile of brand stationery
+ * (a striped card, a harlequin swing tag, washi tape, the stickers), "wish you were here" on a
+ * Faded Blue sheet, three postcards that turn over (Terracotta, Burgundy, Faded Blue), the four stamps on a
+ * Burgundy sheet, a sheet of occasion stamps, the first tap, the washi tape, a year in one
+ * envelope, and quick answers.
  * Motion follows Emil Kowalski (see components/motion/*); references are noted per section.
  */
-import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { InView } from "@/components/motion/InView";
-import { LargeLetters } from "@/components/motion/LargeLetters";
 import { Odometer } from "@/components/motion/Odometer";
 import { PostcardFlip } from "@/components/motion/PostcardFlip";
 import { PostcardRack, type RackItem } from "@/components/motion/PostcardRack";
@@ -19,73 +20,77 @@ import { Stamp } from "@/components/stamps/Stamp";
 import { InkLink } from "@/components/ui/InkButton";
 import { IconCheck } from "@/components/ui/icons";
 import { STAMPS, WORLD_FILL } from "@/config/stamps";
+import { StampedWord } from "@/components/brand/StampedWord";
+import { Sticker } from "@/components/brand/Sticker";
+import type { StickerName } from "@/config/brand";
 import type { StampKind } from "@/lib/services/types";
 import { STAMP_KINDS } from "@/lib/services/types";
 import { GoodToKnowBento } from "./GoodToKnow";
 import { HypeToTap } from "./HypeToTap";
-import { Biplane, CodeTicket, OCCASION_ICONS, PostcardBack } from "./HomeArt";
+import { CodeTicket, OCCASION_ICONS, PostcardBack } from "./HomeArt";
 import { YearInEnvelope } from "./YearInEnvelope";
 import "./home.css";
 
 const v = (o: Record<string, string | number>) => o as CSSProperties;
-const PHOTOS = ["/demo/photos/01.jpg", "/demo/photos/03.jpg", "/demo/photos/05.jpg", "/demo/photos/02.jpg", "/demo/photos/04.jpg", "/demo/photos/06.jpg"];
-
-/** Back of an envelope: side folds and a closed flap. */
-function EnvelopeBack() {
-  return (
-    <svg aria-hidden viewBox="0 0 300 200" preserveAspectRatio="none">
-      <path d="M0 200 L128 108 M300 200 L172 108" stroke="var(--paper-shadow)" strokeWidth="1.4" fill="none" />
-      <path d="M0 0 L150 118 L300 0 Z" fill="var(--paper-deep)" />
-      <path d="M0 0 L150 118 L300 0" stroke="var(--ink)" strokeWidth="1.6" fill="none" />
-    </svg>
-  );
-}
 
 // ─── 1. Hero: "Greetings from someone who MISSES YOU" ───────────────────────
 
+/** The brand stickers scattered round the hero postcard: position (% of the stage), turn, size. */
+const HERO_STICKERS: { name: StickerName; x: string; y: string; r: number; w: string; wide?: boolean }[] = [
+  { name: "bouquet", x: "-14%", y: "30%", r: -12, w: "clamp(4.75rem, 3rem + 6vw, 9rem)" },
+  { name: "postage-stamp", x: "90%", y: "-8%", r: 9, w: "clamp(4.25rem, 2.75rem + 5vw, 7.5rem)" },
+  { name: "wax-seal", x: "-8%", y: "78%", r: 8, w: "clamp(4.25rem, 2.75rem + 5vw, 7.5rem)" },
+  { name: "record-player", x: "91%", y: "44%", r: -7, w: "clamp(4.75rem, 3rem + 6vw, 9rem)" },
+  { name: "typewriter", x: "-34%", y: "64%", r: -5, w: "8.25rem", wide: true },
+  { name: "envelope", x: "112%", y: "8%", r: 6, w: "8.5rem", wide: true },
+];
+
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="hm-hero band-sky">
-      <span aria-hidden className="hm-hero__sun" />
-      <Biplane banner="No app · no login · never expires" />
+    <section aria-labelledby="hero-title" className="hm-hero">
       <div className="wrap hm-hero__inner">
-        <p className="hm-hero__tag tag">A ceramic envelope · tap the heart to open</p>
-        <h1 id="hero-title" className="hm-hero__title">
-          <span className="script hm-hero__greet">Greetings from someone who</span>
-          <LargeLetters word="Misses you" photos={PHOTOS} className="hm-hero__ll" delay={200} />
-        </h1>
-        <p className="hm-hero__lede">
-          Photos, a letter in your own words, your voice and a song, inside a ceramic envelope. They hold their phone to the heart, and it opens like a real
-          letter. No app, no login, no occasion needed.
-        </p>
-        <div className="hm-hero__ctas">
-          <InkLink href="/claim" size="lg">
-            Claim your code
-          </InkLink>
-          <InkLink href="/recover" variant="secondary" size="lg">
-            Find my link
-          </InkLink>
-        </div>
-      </div>
-      {/* Postcards tucked behind the perforated edge (gumroad.com's peeking cards, as postcards) */}
-      <div className="hm-hero__peek" aria-hidden>
-        <div className="hm-peek hm-peek--a postcard">
-          <Image src="/demo/photos/01.jpg" alt="" width={1600} height={1067} sizes="(min-width: 768px) 17rem, 45vw" className="hm-peek__img" priority />
-          <p className="hm-peek__cap">the pier where we said goodbye</p>
-        </div>
-        <div className="hm-peek hm-peek--b">
-          <EnvelopeBack />
-          <span className="hm-peek__seal">
-            <HeartSeal size={52} glow />
-          </span>
-          <span className="hm-peek__for">for Theo</span>
-        </div>
-        <div className="hm-peek hm-peek--c">
-          <PostcardBack
-            message={<p className="hm-hand">Dear Theo, it&apos;s raining here the way it used to on Thursdays…</p>}
-            to={<span>To: Theo</span>}
-            stamp={<Stamp kind="letter" width={44} rotate={4} />}
-          />
+        <div className="hm-hero__stage">
+          {/* a little pile of the brand's stationery under the postcard (pp. 19, 21): a Faded Blue
+              striped card and a harlequin swing tag, each showing only an edge */}
+          <span aria-hidden className="hm-hero__under hm-hero__under--stripes band-stripes" />
+          <span aria-hidden className="hm-hero__under hm-hero__under--tag band-harlequin" />
+          <div className="hm-hero__card edge-checker">
+            {/* washi tape holding the postcard down (p.13); on phones the corners belong to the stickers */}
+            <span aria-hidden className="hm-hero__tape hm-hero__tape--a tape max-md:hidden">
+              Suente
+            </span>
+            <span aria-hidden className="hm-hero__tape hm-hero__tape--b tape max-md:hidden">
+              <span className="script">Suente</span>
+            </span>
+            <p className="hm-hero__tag tag">A ceramic envelope · tap the heart to open</p>
+            <h1 id="hero-title" className="hm-hero__title">
+              <span className="script hm-hero__greet">Greetings from someone who</span>
+              <StampedWord text="Misses you" stacked delay={260} className="display ink-worn hm-hero__word" />
+            </h1>
+            <p className="hm-hero__lede">
+              Photos, a letter in your own words, your voice and a song, inside a ceramic envelope. They hold their phone to the heart, and it opens like a real
+              letter. No app, no login, no occasion needed.
+            </p>
+            <div className="hm-hero__ctas">
+              <InkLink href="/claim" size="lg">
+                Claim your code
+              </InkLink>
+              <InkLink href="/recover" variant="secondary" size="lg">
+                Find my link
+              </InkLink>
+            </div>
+          </div>
+          <ul aria-hidden className="hm-hero__stickers">
+            {HERO_STICKERS.map((s, i) => (
+              <li
+                key={s.name}
+                className={s.wide ? "hm-hero__sticker hm-hero__sticker--wide" : "hm-hero__sticker"}
+                style={v({ "--x": s.x, "--y": s.y, "--i": i })}
+              >
+                <Sticker name={s.name} width={s.w} rotate={s.r} priority />
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
@@ -123,8 +128,12 @@ const STEPS: { title: string; scene: string; art: ReactNode; message: string; to
     title: "They tap the heart",
     scene: "hm-scene--coral",
     art: (
+      // the seal on a little cream envelope, so the wax reads on the Burgundy card
       <div className="hm-tapart">
-        <HeartSeal size={78} glow />
+        <span aria-hidden className="hm-tapart__env" />
+        <span className="hm-tapart__seal">
+          <HeartSeal size={64} glow />
+        </span>
       </div>
     ),
     message: "They hold their phone to the heart. The seal lifts, the envelope opens, and the stamps land one by one.",
@@ -138,7 +147,7 @@ export function HowItWorks() {
     <section id="how" aria-labelledby="how-title" className="section-y scroll-mt-20">
       <div className="wrap">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow text-terracotta-ink">How it works</p>
+          <p className="kicker mx-auto">How it works</p>
           <h2 id="how-title" className="display mt-4 text-d1">
             Three postcards, <em>one moment.</em>
           </h2>
@@ -151,8 +160,8 @@ export function HowItWorks() {
                 label={s.title}
                 tilt={s.tilt}
                 front={
-                  <div className="hm-front">
-                    <div className={`hm-scene ${s.scene}`}>
+                  <div className={`hm-front ${s.scene}`}>
+                    <div className="hm-scene">
                       <span className="hm-scene__n">{i + 1}</span>
                       <div className="hm-scene__art">{s.art}</div>
                       <h3 className="hm-scene__title">{s.title}</h3>
@@ -163,7 +172,7 @@ export function HowItWorks() {
                   <PostcardBack
                     message={<p className="hm-hand">{s.message}</p>}
                     to={<span>{s.to}</span>}
-                    stamp={<Postmark variant="circle" size={58} rotate={-12} place="SAUDADE · BY HAND" ink="red" opacity={0.85} />}
+                    stamp={<Postmark variant="circle" size={58} rotate={-12} place="SUENTE · BY HAND" ink="red" opacity={0.85} />}
                   />
                 }
               />
@@ -227,7 +236,7 @@ function RackDetail({ kind }: { kind: StampKind }) {
       <h3 className="display mt-3 text-d2">{def.label}</h3>
       {w.count ? (
         <p className="hm-count">
-          <Odometer value={w.count[0]} className="font-display" />
+          <Odometer value={w.count[0]} />
           <span className="eyebrow">{w.count[1]}</span>
         </p>
       ) : null}
@@ -254,10 +263,10 @@ function RackDetail({ kind }: { kind: StampKind }) {
 export function FourStamps() {
   const items: RackItem[] = STAMP_KINDS.map((k) => ({ key: k, name: STAMPS[k].label, card: <RackCard kind={k} />, detail: <RackDetail kind={k} /> }));
   return (
-    <section id="stamps" aria-labelledby="stamps-title" className="hm-rack band-sea perf-edge scroll-mt-20">
+    <section id="stamps" aria-labelledby="stamps-title" className="hm-rack band-burgundy sheet perf-edge scroll-mt-20">
       <div className="wrap section-y">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow text-ochre">Four small worlds</p>
+          <p className="kicker mx-auto">Four small worlds</p>
           <h2 id="stamps-title" className="display mt-4 text-d1">
             One envelope, <em>four stamps.</em>
           </h2>
@@ -272,18 +281,18 @@ export function FourStamps() {
 // ─── 4. Occasions: a sheet of stamps ───────────────────────────────────────
 
 const OCCASIONS: { label: string; icon: keyof typeof OCCASION_ICONS; tone: string; value: string }[] = [
-  { label: "A birthday far away", icon: "cake", tone: "var(--accent-rose)", value: "1♥" },
-  { label: "Long distance", icon: "plane", tone: "var(--accent-dusty-blue)", value: "2♥" },
-  { label: "Missing home", icon: "house", tone: "var(--accent-ochre)", value: "1♥" },
-  { label: "Cap and gown", icon: "cap", tone: "var(--accent-sage)", value: "3♥" },
-  { label: "Moving abroad", icon: "suitcase", tone: "var(--accent-terracotta)", value: "2♥" },
-  { label: "Just because", icon: "heart", tone: "var(--accent-rose)", value: "1♥" },
-  { label: "Sunday calls", icon: "sun", tone: "var(--accent-ochre)", value: "1♥" },
-  { label: "A hard week", icon: "moon", tone: "var(--accent-dusty-blue)", value: "2♥" },
-  { label: "Get well soon", icon: "flower", tone: "var(--accent-sage)", value: "1♥" },
-  { label: "Coffee for two", icon: "cup", tone: "var(--accent-terracotta)", value: "2♥" },
-  { label: "A thank-you", icon: "gift", tone: "var(--accent-rose)", value: "1♥" },
-  { label: "A year together", icon: "star", tone: "var(--accent-ochre)", value: "3♥" },
+  { label: "A birthday far away", icon: "cake", tone: "var(--brand-gold)", value: "1♥" },
+  { label: "Long distance", icon: "plane", tone: "var(--brand-blue)", value: "2♥" },
+  { label: "Missing home", icon: "house", tone: "var(--brand-sage)", value: "1♥" },
+  { label: "Cap and gown", icon: "cap", tone: "var(--paper-deep)", value: "3♥" },
+  { label: "Moving abroad", icon: "suitcase", tone: "var(--brand-terracotta)", value: "2♥" },
+  { label: "Just because", icon: "heart", tone: "var(--brand-blue)", value: "1♥" },
+  { label: "Sunday calls", icon: "sun", tone: "var(--brand-gold)", value: "1♥" },
+  { label: "A hard week", icon: "moon", tone: "var(--brand-sage)", value: "2♥" },
+  { label: "Get well soon", icon: "flower", tone: "var(--paper-deep)", value: "1♥" },
+  { label: "Coffee for two", icon: "cup", tone: "var(--brand-terracotta)", value: "2♥" },
+  { label: "A thank-you", icon: "gift", tone: "var(--brand-blue)", value: "1♥" },
+  { label: "A year together", icon: "star", tone: "var(--brand-gold)", value: "3♥" },
 ];
 
 export function Occasions() {
@@ -291,7 +300,7 @@ export function Occasions() {
     <section aria-labelledby="occ-title" className="section-y">
       <div className="wrap grid grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
         <div>
-          <p className="eyebrow text-terracotta-ink">No occasion needed</p>
+          <p className="kicker">No occasion needed</p>
           <h2 id="occ-title" className="display mt-4 text-d1">
             Though people <em>do send one</em> for all sorts.
           </h2>
@@ -321,7 +330,7 @@ export function Occasions() {
   );
 }
 
-// ─── 5. Wish you were here: written across a sunset ────────────────────────
+// ─── 5. Wish you were here: written across a Faded Blue sheet ──────────────
 
 const STICKERS: { text: string; shape: string }[] = [
   { text: "No app", shape: "hm-stk--circle" },
@@ -333,7 +342,7 @@ const STICKERS: { text: string; shape: string }[] = [
 
 export function Wish() {
   return (
-    <ExpandBand aria-labelledby="wish-title" className="hm-wish band-sunset perf-edge">
+    <ExpandBand aria-labelledby="wish-title" className="hm-wish band-sky perf-edge">
       <div className="wrap section-y text-center">
         <InView as="h2" effect="write" id="wish-title" className="script hm-wish__title">
           Wish you were here.
@@ -350,6 +359,55 @@ export function Wish() {
         </InView>
       </div>
     </ExpandBand>
+  );
+}
+
+// ─── Between scenes: the brand's washi tape, three rolls crossing (p.13) ─────
+
+const TAPE_STICKERS: StickerName[] = ["wax-seal", "typewriter", "bouquet", "postage-stamp", "record-player", "envelope"];
+
+/** One roll's pattern, printed twice so the strip can run on without a seam. */
+function TapeRun({ children }: { children: ReactNode }) {
+  return (
+    <span className="hm-tapes__run">
+      <span className="hm-tapes__print">{children}</span>
+      <span className="hm-tapes__print">{children}</span>
+    </span>
+  );
+}
+
+export function TapeCross() {
+  const times = Array.from({ length: 6 });
+  return (
+    <div aria-hidden className="hm-tapes">
+      {/* the stamped and the signed rolls cross in an X; the sticker roll is laid over both */}
+      <span className="hm-tapes__strip hm-tapes__strip--blue">
+        <TapeRun>
+          {times.map((_, i) => (
+            <span key={i} className="script hm-tapes__script">
+              Suente
+            </span>
+          ))}
+        </TapeRun>
+      </span>
+      <span className="hm-tapes__strip hm-tapes__strip--terracotta">
+        <TapeRun>
+          {times.map((_, i) => (
+            <span key={i} className="display ink-worn hm-tapes__word">
+              Suente
+            </span>
+          ))}
+        </TapeRun>
+      </span>
+      <span className="hm-tapes__strip hm-tapes__strip--cream">
+        <TapeRun>
+          {/* twice round the set, so one print is longer than the widest screen (no gap) */}
+          {[...TAPE_STICKERS, ...TAPE_STICKERS].map((n, i) => (
+            <Sticker key={`${n}-${i}`} name={n} width="clamp(2.9rem, 2.2rem + 1.8vw, 4rem)" />
+          ))}
+        </TapeRun>
+      </span>
+    </div>
   );
 }
 

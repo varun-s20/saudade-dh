@@ -1,132 +1,176 @@
 /*
- * Saudade design tokens: the single source of truth for every visual value.
+ * Suente design tokens: the single source of truth for every visual value.
  *
- * Direction: "WISH YOU WERE HERE" (DECISIONS.md D-060, DIRECTIONS.md §F). The 1940s linen
- * "large-letter" postcard: giant dimensional block letters with photographs inside them, a
- * script "Greetings from…", turquoise skies and sunset coral printed slightly faded on a linen
- * weave, a white postcard border, and on the back a typewriter, a fountain pen and a stamp box.
- * References still studied for patterns (later.com, gumroad.com, oatly.com), nothing copied.
+ * Direction: the Suente brand suite (Brand Presentation, 17/11/2026; DECISIONS.md D-093). A
+ * vintage, well-travelled keepsake box: a muted palette on aged paper, worn ink-stamp capitals
+ * (Gryphius MVB), an inky handwritten script (Emmascript MVB Std), a classic serif for reading
+ * (FreeSerif), postal motifs, collected stickers and patterned grounds (harlequin diamonds,
+ * cabana stripes, a checkered postcard edge). Colour is flat, in blocks, never in gradients.
  * Motion follows Emil Kowalski's rules (purposeful, ease-out, short, interruptible).
+ *
+ * How the colour is spent (D-094, read from the presentation's moodboard and mockups, pp. 04,
+ * 13–21): vibrant, never loud. Paper carries most of the page; burgundy is mostly the ink; colour
+ * arrives on the things laid on the paper.
+ *   Paper      Vintage Paper and its tints: the ground of most screens.
+ *   Light      Worn Sage, Faded Blue, Golden Love lay soft fields, one per screen, as a sheet on the
+ *              paper with cream cards on it.
+ *   Strong     Burgundy fills a field on purpose (the four stamps, the footer, with the wordmark in
+ *              Faded Blue); otherwise the strong colours appear on objects: Burgundy and Terracotta
+ *              postcards, buttons, seals; Terracotta stickers, stamps, tape, harlequin and checks,
+ *              always beside cream.
  *
  * Rules
  * - Components never use raw hex/px values: tokens directly, or the Tailwind utilities mapped
  *   in globals.css.
- * - The post-launch rebrand (~Dec 2026) should only need edits here, in app/fonts.ts and in
- *   the stamp asset map (config/stamps.ts).
+ * - Token NAMES are kept from the pre-brand build so every screen re-skins from here; the old
+ *   names map onto the six brand colours (e.g. --accent-navy and --accent-cobalt are Burgundy
+ *   Ink, --accent-sky is Faded Blue). New code should prefer the brand names below.
+ * - The six brand colours are exact (sampled from the presentation). Every other value is a
+ *   tint or shade of one of them.
  * - Text/background pairs listed in comments meet WCAG 2.2 AA (4.5:1 body, 3:1 large/UI).
- * - The public footer keeps its own pinned values (public.css `.ft-scope`), by request.
+ *   Burgundy on Terracotta is 4.2:1: large text only; small text there uses --ink-deep.
  */
 
 :root {
   color-scheme: light;
 
-  /* ── Paper ─────────────────────────────────────────────── */
-  --paper: #fbf5eb; /* postcard white: page ground */
-  --paper-raised: #fffbf4; /* cards, letter sheet */
-  --paper-deep: #f2e8d8; /* linen card stock, envelope body, alternate bands */
-  --paper-shadow: #e2d4be; /* folds, hairlines */
-  --paper-edge: #c8b496; /* deckled edges, borders on paper */
-  --paper-liner: #a8dce2; /* envelope liner: pale turquoise */
+  /* ── The brand palette (exact) ─────────────────────────── */
+  --brand-paper: #f6e8df; /* Vintage Paper: aged paper and keepsakes */
+  --brand-sage: #bdd1b9; /* Worn Sage */
+  --brand-terracotta: #df7551; /* Terracotta Postcard */
+  --brand-blue: #acc0eb; /* Faded Blue */
+  --brand-burgundy: #5f1723; /* Burgundy Ink */
+  --brand-gold: #f3cf70; /* Golden Love */
+  --brand-cream: #f4f0e1; /* the note-chip cream used through the presentation */
 
-  /* ── Ink (sepia, like a postcard back) ─────────────────── */
-  --ink: #2f231b; /* body text: 14.1:1 on --paper */
-  --ink-soft: #574739; /* secondary text: 8.2:1 on --paper */
-  --ink-faded: #76655a; /* captions/meta: 5.1:1 on --paper, 4.6:1 on --paper-deep */
-  --ink-inverse: #fbf5eb;
-  --ink-letter: #23345a; /* blue-black fountain pen for the handwritten letter: 12:1 on --paper-raised */
+  /* ── Paper ─────────────────────────────────────────────── */
+  --paper: var(--brand-paper); /* page ground */
+  --paper-raised: #fcf6f1; /* cards, the letter sheet */
+  --paper-deep: #f1ddd0; /* alternate bands, envelope body */
+  --paper-shadow: #e4cbbd; /* folds, hairlines */
+  --paper-edge: #c9a596; /* deckled edges, borders on paper */
+  --paper-liner: var(--brand-blue); /* envelope liner */
+  --paper-cream: var(--brand-cream);
+
+  /* ── Ink (Burgundy Ink, like a rubber stamp) ───────────── */
+  --ink: var(--brand-burgundy); /* body text: 10.7:1 on --paper, 9.8:1 on --paper-deep */
+  --ink-soft: #7a3a43; /* secondary text: 7:1 on --paper, 4.6:1 on Faded Blue */
+  --ink-faded: #835158; /* captions/meta: 5.3:1 on --paper, 4.9:1 on --paper-deep */
+  --ink-deep: #3f0d16; /* small text on Terracotta: 5.3:1 */
+  --ink-inverse: var(--brand-paper); /* on Burgundy: 10.7:1 */
+  --ink-letter: var(--brand-burgundy); /* the sender's handwriting: 12:1 on --paper-raised */
 
   /* ── Postal ────────────────────────────────────────────── */
-  --postmark: #213a63; /* navy cancellation ink: 10.5:1 on --paper */
-  --postmark-faded: rgb(33 58 99 / 0.5);
+  --postmark: var(--brand-burgundy); /* cancellation ink */
+  --postmark-faded: rgb(95 23 35 / 0.5);
 
-  /* ── Linen postcard colours (fills) + "-ink" partners for text on paper ── */
-  --accent-terracotta: #f07a5a; /* sunset coral. Fill: --ink on it 5.6:1 */
-  --accent-terracotta-ink: #b5432a; /* 5.1:1 on --paper */
-  --accent-dusty-blue: #b7c5d6; /* pale dusty blue (D-082: no cyan). --ink on it 9.5:1 */
-  --accent-dusty-blue-ink: #3b5878; /* 6.7:1 on --paper */
-  --accent-sage: #b5dbb0; /* palm-leaf green. --ink on it 10:1 */
-  --accent-sage-ink: #2e6a40; /* 6:1 on --paper */
-  --accent-rose: #f3a9b9; /* postcard pink. --ink on it 8.1:1 */
-  --accent-rose-ink: #a23e57; /* 5.8:1 on --paper */
-  --accent-red: #b5432a; /* brick coral: THE call-to-action colour. --paper text 5.1:1 */
-  --accent-red-ink: #93341f; /* 7:1 on --paper */
-  --accent-ochre: #f0b437; /* mustard sun. --ink on it 8.2:1 */
-  --accent-ochre-ink: #7a560a; /* 6.1:1 on --paper */
-  --accent-cobalt: #2f4a68; /* muted dark blue sea: colour bands, the reveal stage. --paper text 8.4:1 */
-  --accent-cobalt-deep: #233a52; /* --paper text 11:1 */
-  --accent-vermilion: #f07a5a; /* bright coral, decorative */
-  --accent-lilac: #b7c5d6; /* kept for older names: pale dusty blue */
-  --accent-navy: #213a63; /* block-letter extrusions, postmarks, strong outlines. --paper text 10.5:1 */
-  --accent-sky: #3b5878; /* muted dark blue sky (D-082). --paper text on it 6.7:1 */
-  --accent-palm: #4e9a63; /* decorative */
+  /* ── Accents: the brand fills + "-ink" partners for text on paper ── */
+  --accent-terracotta: var(--brand-terracotta); /* fill: --ink-deep on it 5.3:1 */
+  --accent-terracotta-ink: #a3442a; /* 5.1:1 on --paper */
+  --accent-dusty-blue: var(--brand-blue); /* fill: --ink on it 7:1 */
+  --accent-dusty-blue-ink: #3d5a94; /* 5.7:1 on --paper */
+  --accent-sage: var(--brand-sage); /* fill: --ink on it 8:1 */
+  --accent-sage-ink: #3f6440; /* 5.6:1 on --paper */
+  --accent-rose: #efb7a3; /* a sun-faded Terracotta tint (the brand has no pink). --ink on it 6:1 */
+  --accent-rose-ink: #a3442a;
+  --accent-red: var(--brand-burgundy); /* THE call-to-action colour: --paper text 10.7:1 */
+  --accent-red-ink: #4a0f1b;
+  --accent-ochre: var(--brand-gold); /* fill: --ink on it 8.6:1 */
+  --accent-ochre-ink: #7a5a0a; /* 5.3:1 on --paper */
+  --accent-cobalt: var(--brand-burgundy); /* ink fills only (buttons, seals): --paper text 10.7:1 */
+  --accent-cobalt-deep: #4a0f1b;
+  --accent-vermilion: var(--brand-terracotta);
+  --accent-lilac: var(--brand-blue);
+  --accent-navy: var(--brand-burgundy); /* outlines, postmarks, hard print shadows */
+  --accent-sky: var(--brand-blue); /* a LIGHT field now: --ink text on it */
+  --accent-palm: #8fae8a; /* decorative, a deeper Worn Sage */
 
-  /* ── Gradients ─────────────────────────────────────────── */
-  --grad-sky: linear-gradient(180deg, #314c6b 0%, #3b5878 45%, #47637f 80%, #56718d 100%); /* muted dark blue, deepening upward; --paper text ≥ 5:1 down to 80% */
-  --grad-sunset: linear-gradient(180deg, #f6c46a 0%, #f39a63 52%, #ee7b5c 100%);
-  --grad-sea: linear-gradient(180deg, #2f4a68 0%, #233a52 100%);
-  /* Accent words inside headlines (kept for older screens): coral → navy */
-  --grad-word: linear-gradient(100deg, var(--accent-red) 0%, var(--accent-navy) 100%);
-  --grad-word-light: linear-gradient(100deg, var(--accent-ochre) 0%, var(--accent-rose) 100%);
+  /* ── Patterns (brand assets, pages 06–08, 19–21) ───────── */
+  /* Harlequin diamonds: Terracotta on Vintage Paper (the wrapping paper, the swing tag) */
+  --pattern-harlequin: conic-gradient(from 45deg, var(--brand-terracotta) 0 25%, var(--brand-paper) 0 50%, var(--brand-terracotta) 0 75%, var(--brand-paper) 0);
+  --pattern-harlequin-size: 4.5rem 4.5rem;
+  /* Cabana stripes: Faded Blue on paper (the business card) */
+  --pattern-cabana: repeating-linear-gradient(90deg, var(--brand-blue) 0 2.75rem, var(--paper-raised) 2.75rem 5.5rem);
+  /* The checkered postcard edge: Burgundy and Faded Blue squares (set --edge for the square) */
+  --pattern-edge: conic-gradient(var(--brand-burgundy) 0 25%, var(--brand-blue) 0 50%, var(--brand-burgundy) 0 75%, var(--brand-blue) 0);
+  --edge: 0.6rem;
+  /* The square checker (the matchbox): Terracotta and paper */
+  --pattern-checker: conic-gradient(var(--brand-terracotta) 0 25%, var(--paper-raised) 0 50%, var(--brand-terracotta) 0 75%, var(--paper-raised) 0);
+  --pattern-checker-size: 6rem 6rem;
+  /* A torn paper edge all round (the blue scrap under the wordmark on the social banner, p.17) */
+  --clip-torn: polygon(0% 5.1%, 3.8% 7.3%, 7.7% 8.6%, 11.5% 2.6%, 15.4% 6.9%, 19.2% 6.3%, 23.1% 6%, 26.9% 1%, 30.8% 0.2%, 34.6% 3.5%, 38.5% 6.7%, 42.3% 2.3%, 46.2% 4.5%, 50% 2.9%, 53.8% 7.6%, 57.7% 8.5%, 61.5% 3.6%, 65.4% 9%, 69.2% 0.6%, 73.1% 7.3%, 76.9% 7.9%, 80.8% 1.4%, 84.6% 6.4%, 88.5% 5%, 92.3% 8.6%, 96.2% 1.9%, 100% 5.2%, 98.9% 26.1%, 99.6% 46.7%, 98.9% 74.8%, 100% 93%, 96.2% 98.7%, 92.3% 92.7%, 88.5% 92.7%, 84.6% 91.7%, 80.8% 99.8%, 76.9% 96.7%, 73.1% 99.5%, 69.2% 93.2%, 65.4% 96.8%, 61.5% 91.4%, 57.7% 96.6%, 53.8% 93%, 50% 92.2%, 46.2% 97.8%, 42.3% 95%, 38.5% 91.4%, 34.6% 95.3%, 30.8% 96.8%, 26.9% 97.6%, 23.1% 92.9%, 19.2% 98.3%, 15.4% 94.6%, 11.5% 95%, 7.7% 95%, 3.8% 98.8%, 0% 94.4%, 1.1% 73.6%, 0.4% 53.3%, 0.7% 23.2%);
+
+  /* ── Gradients: the brand is flat, so these are single colours (names kept). The old warm and
+   * dark grounds now point at the light fields (D-094). ── */
+  --grad-sky: linear-gradient(var(--brand-blue), var(--brand-blue));
+  --grad-sunset: linear-gradient(var(--brand-gold), var(--brand-gold));
+  --grad-sea: linear-gradient(var(--brand-sage), var(--brand-sage));
+  --grad-word: linear-gradient(var(--brand-burgundy), var(--brand-burgundy));
+  --grad-word-light: linear-gradient(var(--brand-gold), var(--brand-gold));
   --grad-dusk: var(--grad-sunset);
-  --grad-dusk-diag: linear-gradient(160deg, #f39a63 0%, #f6c46a 100%);
+  --grad-dusk-diag: linear-gradient(var(--brand-gold), var(--brand-gold));
 
   /* ── Feedback ──────────────────────────────────────────── */
-  --success: #2e6a40;
-  --danger: #a8331c; /* 5.9:1 on --paper */
-  --warning: #7a560a;
+  --success: #3f6440; /* 5.6:1 on --paper */
+  --danger: #a3301f; /* 5.8:1 on --paper */
+  --warning: #7a5a0a;
 
   /* ── Special materials ─────────────────────────────────── */
-  --wax: #b8342a;
-  --wax-highlight: #e8634f;
-  --wax-shadow: #6b1a14;
-  --vinyl: #1d1713;
-  --vinyl-groove: #2e2620;
+  --wax: var(--brand-burgundy); /* the seal: Burgundy Ink, like the traditional stamp */
+  --wax-highlight: #8c2c3b;
+  --wax-shadow: #3a0b13;
+  --vinyl: #24151a;
+  --vinyl-groove: #352027;
   --vinyl-sheen: rgb(255 255 255 / 0.08);
-  --desk: #e9dcc6;
+  --desk: #eedcd0;
 
   /* ── Admin (calm, same family) ─────────────────────────── */
-  --admin-bg: #f6efe3;
-  --admin-surface: #fffbf4;
-  --admin-line: #e3d6c2;
-  --admin-ink: #2f231b;
-  --admin-ink-soft: #574739; /* 8:1 on --admin-surface */
+  --admin-bg: #f8efe9;
+  --admin-surface: #fdf8f4;
+  --admin-line: #e8d3c6;
+  --admin-ink: var(--brand-burgundy);
+  --admin-ink-soft: #7a3a43; /* 7.6:1 on --admin-surface */
 
   /* ── Focus ─────────────────────────────────────────────── */
-  --focus-ring: #3b5878;
+  --focus-ring: #3d5a94; /* deep Faded Blue: 5.7:1 on paper, 3.7:1 on Faded Blue */
 
-  /* ── Typography (families wired by next/font in app/fonts.ts) ── */
-  --ff-display: var(--font-bowlby), "Arial Black", Impact, sans-serif; /* large-letter block capitals */
-  /* three faces (D-082): display, hand, UI. The script accents use the hand; labels use the UI face. */
-  --ff-script: var(--font-nanum-pen), "Bradley Hand", "Segoe Print", cursive; /* "Greetings from…" */
-  --ff-hand: var(--font-nanum-pen), "Bradley Hand", "Segoe Print", cursive;
-  /* The script accents were sized for Grand Hotel (capitals 0.68 of the em); Nanum Pen draws them at
-   * 0.56, so they are scaled to match (D-082). Layout (line boxes) is unchanged. */
-  --fsa-script: cap-height 0.68;
-  --ff-postal: var(--font-karla), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; /* labels: tracked caps */
-  --ff-ui: var(--font-karla), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* ── Typography (families wired by next/font in app/fonts.ts) ──
+   * Primary (headers, titles): Gryphius MVB. Secondary (subheadings, script accents, the sender's
+   * hand): Emmascript MVB Std. Supporting (body copy, UI): FreeSerif Medium. Until the licensed
+   * Gryphius and Emmascript web fonts are in, app/fonts.ts loads the closest open stand-ins
+   * (IM Fell English SC, La Belle Aurore) into the same variables. */
+  --ff-display: var(--font-brand-display), "Gryphius MVB", Georgia, "Times New Roman", serif;
+  --ff-script: var(--font-brand-script), "Emmascript MVB Std", "Segoe Script", cursive;
+  --ff-hand: var(--font-brand-script), "Emmascript MVB Std", "Segoe Script", cursive;
+  --fsa-script: none;
+  --ff-postal: var(--font-brand-serif), "FreeSerif", Georgia, "Times New Roman", serif; /* labels: tracked caps */
+  --ff-ui: var(--font-brand-serif), "FreeSerif", Georgia, "Times New Roman", serif;
+  /* Figures: the display face's old-style numerals read "15" as "I5", so counts, stats and dates
+   * are set in the supporting serif's bold, which has full-height figures. */
+  --ff-figures: var(--font-brand-serif), "FreeSerif", Georgia, "Times New Roman", serif;
   --ff-hand-fallback: var(--ff-ui);
   --ff-marker-fallback: var(--ff-postal);
 
-  /* Type scale (fluid, 390px → 1440px). Display = Bowlby One, always capitals. */
-  --fs-mega: clamp(3.4rem, 0.6rem + 11.5vw, 11.5rem); /* the large letters */
-  --fs-hero: clamp(2.4rem, 1.2rem + 5vw, 5.5rem);
-  --fs-d1: clamp(1.9rem, 1.25rem + 2.7vw, 3.6rem); /* 30px → 58px */
-  --fs-d2: clamp(1.5rem, 1.15rem + 1.45vw, 2.4rem);
-  --fs-d3: clamp(1.15rem, 1.02rem + 0.5vw, 1.45rem);
-  --fs-lede: clamp(1.08rem, 1rem + 0.35vw, 1.3rem);
-  --fs-script: clamp(2rem, 1.3rem + 2.8vw, 3.8rem);
-  --leading-display: 0.98;
-  --tracking-display: 0.005em;
+  /* Type scale (fluid, 390px → 1440px). Display = always capitals. */
+  --fs-mega: clamp(3.6rem, 0.8rem + 11.5vw, 12rem);
+  --fs-hero: clamp(2.6rem, 1.3rem + 5.2vw, 6rem);
+  --fs-d1: clamp(2.05rem, 1.35rem + 2.9vw, 3.9rem);
+  --fs-d2: clamp(1.6rem, 1.22rem + 1.55vw, 2.55rem);
+  --fs-d3: clamp(1.22rem, 1.08rem + 0.55vw, 1.55rem);
+  --fs-lede: clamp(1.15rem, 1.06rem + 0.4vw, 1.4rem);
+  --fs-script: clamp(2rem, 1.35rem + 2.8vw, 3.9rem);
+  --leading-display: 1;
+  --tracking-display: 0.01em;
 
-  --text-letter: 1.875rem; /* Nanum Pen runs small: 30px ≈ 19px optical */
-  --leading-letter: 1.4;
-  --text-postal: 0.75rem;
-  --tracking-postal: 0.12em;
+  --text-letter: 1.6rem; /* the script hand, sized for reading a whole page */
+  --leading-letter: 1.55;
+  --text-postal: 0.78rem;
+  --tracking-postal: 0.14em;
 
-  /* ── Radii: postcards have softly rounded corners ───────── */
-  --r-paper: 4px;
-  --r-soft: 10px;
-  --r-card: 14px;
+  /* ── Radii: printed cards, softly rounded ──────────────── */
+  --r-paper: 3px;
+  --r-soft: 8px;
+  --r-card: 12px;
   --r-sheet: 22px;
   --r-pill: 999px;
 
@@ -136,7 +180,7 @@
   --notch: 0.75rem;
   --cut: clamp(3.5rem, 2rem + 6vw, 8.5rem);
   --perf: 7px; /* stamp perforation radius on band edges */
-  --border-card: 10px; /* the white border round a postcard picture */
+  --border-card: 10px; /* the paper border round a postcard picture */
 
   /* ── Motion (Emil Kowalski): strong custom curves, short UI durations ── */
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1); /* entering, responding */
@@ -153,19 +197,22 @@
   --reveal-ease: var(--ease-out-strong);
   --reveal-dur: 700ms;
 
-  /* ── Elevation ─────────────────────────────────────────── */
-  --elev-flat: 0 1px 0 rgb(47 35 27 / 0.06);
-  --elev-paper: 0 1px 2px rgb(47 35 27 / 0.08), 0 14px 30px -18px rgb(47 35 27 / 0.32);
-  --elev-stamp: 0 1px 1px rgb(47 35 27 / 0.14), 0 6px 12px -5px rgb(47 35 27 / 0.28);
-  --elev-lifted: 0 2px 4px rgb(47 35 27 / 0.08), 0 28px 54px -24px rgb(47 35 27 / 0.42);
-  --elev-envelope: 0 42px 72px -38px rgb(47 35 27 / 0.48), 0 14px 26px -14px rgb(47 35 27 / 0.2);
-  --elev-sheet: 0 -10px 44px -14px rgb(47 35 27 / 0.3);
-  /* Hard offset shadow (the gumroad.com reference), in navy postmark ink */
-  --elev-print: 4px 4px 0 var(--accent-navy);
-  --elev-print-sm: 3px 3px 0 var(--accent-navy);
-  --elev-extrude: 6px 6px 0 var(--accent-navy);
-  /* A postcard resting on the desk */
-  --elev-card: 0 1px 1px rgb(47 35 27 / 0.12), 0 10px 18px -10px rgb(47 35 27 / 0.35), 0 30px 46px -30px rgb(47 35 27 / 0.3);
+  /* ── Elevation (shadows in Burgundy Ink) ───────────────── */
+  --elev-flat: 0 1px 0 rgb(63 13 22 / 0.06);
+  --elev-paper: 0 1px 2px rgb(63 13 22 / 0.08), 0 14px 30px -18px rgb(63 13 22 / 0.3);
+  --elev-stamp: 0 1px 1px rgb(63 13 22 / 0.14), 0 6px 12px -5px rgb(63 13 22 / 0.26);
+  --elev-lifted: 0 2px 4px rgb(63 13 22 / 0.08), 0 28px 54px -24px rgb(63 13 22 / 0.4);
+  --elev-envelope: 0 42px 72px -38px rgb(63 13 22 / 0.45), 0 14px 26px -14px rgb(63 13 22 / 0.2);
+  --elev-sheet: 0 -10px 44px -14px rgb(63 13 22 / 0.28);
+  /* Hard offset shadow: a print slightly off register. Burgundy outline over a Faded Blue print,
+   * the same pair as the checkered edge, so a framed card reads as stationery, not as a slab of
+   * ink. Fields that are themselves blue swap the print to cream (globals.css, band-sky). */
+  --print-shade: var(--brand-blue);
+  --elev-print: 4px 4px 0 var(--print-shade);
+  --elev-print-sm: 3px 3px 0 var(--print-shade);
+  --elev-extrude: 6px 6px 0 var(--print-shade);
+  /* A card resting on the table */
+  --elev-card: 0 1px 1px rgb(63 13 22 / 0.12), 0 10px 18px -10px rgb(63 13 22 / 0.32), 0 30px 46px -30px rgb(63 13 22 / 0.28);
 
   /* ── Layering ──────────────────────────────────────────── */
   --z-base: 0;
@@ -199,48 +246,52 @@
   --motion-ease-press: cubic-bezier(0.55, 0, 0.75, 0.2);
 
   /* ── Textures (self-made; see docs/ASSETS.md) ──────────── */
-  --texture-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .18 0 0 0 0 .14 0 0 0 0 .1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --texture-fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .5' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .47 0 0 0 0 .36 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  /* Worn paper: a fine burgundy-brown grain */
+  --texture-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .1 0 0 0 0 .12 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --texture-fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .5' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .32 0 0 0 0 .3 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
   --texture-grain-size: 220px;
-  /* Linen weave: the embossed crosshatch of a 1940s linen postcard (sepia on paper) */
-  --texture-linen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='5' height='5'%3E%3Cpath d='M0 .5h5M0 3h5' stroke='%232f231b' stroke-opacity='.045'/%3E%3Cpath d='M.5 0v5M3 0v5' stroke='%232f231b' stroke-opacity='.035'/%3E%3C/svg%3E");
-  /* …and white on colour fields */
-  --texture-linen-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='5' height='5'%3E%3Cpath d='M0 .5h5M0 3h5' stroke='%23fff' stroke-opacity='.09'/%3E%3Cpath d='M.5 0v5M3 0v5' stroke='%23fff' stroke-opacity='.07'/%3E%3C/svg%3E");
-  --texture-linen-size: 5px 5px;
-  /* Sunburst rays (souvenir postcards): paint behind skies and sunsets */
-  --texture-rays: repeating-conic-gradient(from 0deg at 50% 100%, rgb(255 255 255 / 0.16) 0deg 5deg, transparent 5deg 12deg);
+  /* Aged-paper mottling (the presentation's "worn textures"); the old linen names point here */
+  --texture-linen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .3 0 0 0 0 .25 0 0 0 .075 -.01'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+  --texture-linen-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02' numOctaves='3' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .14 -.02'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+  --texture-linen-size: 400px 400px;
+  /* The souvenir sunburst is retired with the brand (flat colour); kept as a no-op */
+  --texture-rays: linear-gradient(transparent, transparent);
   --texture-riso: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -2.2 1.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23r)' opacity='.12'/%3E%3C/svg%3E");
-  --texture-grid: linear-gradient(rgb(47 35 27 / 0.06) 1px, transparent 1px), linear-gradient(90deg, rgb(47 35 27 / 0.06) 1px, transparent 1px);
+  --texture-grid: linear-gradient(rgb(95 23 35 / 0.06) 1px, transparent 1px), linear-gradient(90deg, rgb(95 23 35 / 0.06) 1px, transparent 1px);
   --texture-grid-size: 18px 18px;
-  --texture-halftone: radial-gradient(rgb(47 35 27 / 0.2) 1.1px, transparent 1.5px);
+  --texture-halftone: radial-gradient(rgb(95 23 35 / 0.2) 1.1px, transparent 1.5px);
   --texture-halftone-size: 9px 9px;
   --texture-waves: var(--texture-linen);
   --texture-waves-light: var(--texture-linen-light);
   --texture-waves-size: var(--texture-linen-size);
   --texture-azulejo: var(--texture-linen-light);
   --texture-azulejo-ink: var(--texture-linen);
-  --texture-azulejo-size: 5px;
-  /* Airmail border stripes */
-  --texture-airmail: repeating-linear-gradient(-45deg, var(--accent-red) 0 12px, transparent 12px 20px, var(--accent-navy) 20px 32px, transparent 32px 40px);
+  --texture-azulejo-size: var(--texture-linen-size);
+  /* The checkered postcard border (was the airmail stripe): Burgundy and Faded Blue squares */
+  --texture-airmail: repeating-linear-gradient(90deg, var(--brand-burgundy) 0 12px, var(--brand-blue) 12px 24px);
 }
 
 /*
  * Design-system additions (masked shapes, stationery, materials). Names unchanged.
  */
 :root {
-  --elev-stamp-drop: drop-shadow(0 1px 0.5px rgb(47 35 27 / 0.2)) drop-shadow(0 4px 5px rgb(47 35 27 / 0.16));
-  --elev-paper-drop: drop-shadow(0 1px 1px rgb(47 35 27 / 0.08)) drop-shadow(0 12px 14px rgb(47 35 27 / 0.14));
-  --elev-lifted-drop: drop-shadow(0 2px 2px rgb(47 35 27 / 0.1)) drop-shadow(0 18px 20px rgb(47 35 27 / 0.2));
+  --elev-stamp-drop: drop-shadow(0 1px 0.5px rgb(63 13 22 / 0.2)) drop-shadow(0 4px 5px rgb(63 13 22 / 0.15));
+  --elev-paper-drop: drop-shadow(0 1px 1px rgb(63 13 22 / 0.08)) drop-shadow(0 12px 14px rgb(63 13 22 / 0.13));
+  --elev-lifted-drop: drop-shadow(0 2px 2px rgb(63 13 22 / 0.1)) drop-shadow(0 18px 20px rgb(63 13 22 / 0.19));
 
-  --paper-rule: color-mix(in srgb, var(--postmark) 16%, transparent);
-  --paper-rule-margin: color-mix(in srgb, var(--accent-red) 30%, transparent);
+  --paper-rule: color-mix(in srgb, var(--brand-blue) 55%, transparent);
+  --paper-rule-margin: color-mix(in srgb, var(--brand-terracotta) 45%, transparent);
   --rule-letter: calc(var(--text-letter) * var(--leading-letter));
   --paper-foxing: color-mix(in srgb, var(--paper-edge) 30%, transparent);
 
   --wax-glow: color-mix(in srgb, var(--wax-highlight) 42%, transparent);
 
+  /* Ink-stamp wear: a speckle mask that cuts tiny gaps into stamped type and marks */
   --texture-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='i'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7 5.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23i)'/%3E%3C/svg%3E");
   --texture-ink-size: 160px;
+  /* A lighter wear for headlines: fewer, smaller gaps, so the words stay crisp to read */
+  --texture-ink-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='i'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -11 9.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23i)'/%3E%3C/svg%3E");
+  --texture-ink-light-size: 200px;
 }
 
 /*
@@ -248,15 +299,15 @@
  * opacity is animated (never box-shadow/filter), so the reveal stays on the compositor.
  */
 :root {
-  --liner-line: rgb(30 111 125 / 0.42);
-  --liner-dot: rgb(251 245 235 / 0.75);
-  --crease-dark: rgb(47 35 27 / 0.08);
-  --crease-light: rgb(255 255 255 / 0.65);
-  --shade: rgb(47 35 27);
-  --cast-shadow: rgb(47 35 27 / 0.3);
-  --seal-glow: rgb(232 99 79 / 0.55);
-  --dial-glow: rgb(240 180 55 / 0.85);
-  --scrim: rgb(19 30 36 / 0.55);
+  --liner-line: rgb(95 23 35 / 0.32);
+  --liner-dot: rgb(246 232 223 / 0.75);
+  --crease-dark: rgb(63 13 22 / 0.08);
+  --crease-light: rgb(255 255 255 / 0.6);
+  --shade: rgb(63 13 22);
+  --cast-shadow: rgb(63 13 22 / 0.28);
+  --seal-glow: rgb(140 44 59 / 0.5);
+  --dial-glow: rgb(243 207 112 / 0.85);
+  --scrim: rgb(40 9 15 / 0.55);
 
   --motion-ease-lift: cubic-bezier(0.33, 0, 0.15, 1);
   --motion-ease-fall: cubic-bezier(0.5, 0, 0.75, 0);

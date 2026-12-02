@@ -147,7 +147,7 @@ export function PreviewScreen() {
               postmarkDate={env.sealedAt ?? today}
               emptyNote={
                 <div className={cn("mt-6 flex flex-col items-center gap-3")}>
-                  <p className="text-sm text-paper/80">Preview: this is what they&apos;ll see until you add something and seal the envelope.</p>
+                  <p className="text-sm text-ink-soft">Preview: this is what they&apos;ll see until you add something and seal the envelope.</p>
                   <InkLink href={`/s/${token}`} variant="secondary">
                     Add something
                   </InkLink>

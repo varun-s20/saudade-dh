@@ -253,7 +253,7 @@ function EnvelopeBox({
       ) : null}
       {postmark ? (
         <div className={cn("pointer-events-none absolute", postmark.animate && "ss-postmark-land")} style={{ right: "-2%", top: "-12%", zIndex: 9 }}>
-          <Postmark variant="wavy" wavySide="left" date={postmark.date} place="SAUDADE · SEALED" size={Math.max(64, Math.round(width * 0.24))} rotate={-8} />
+          <Postmark variant="wavy" wavySide="left" date={postmark.date} place="SUENTE · SEALED" size={Math.max(64, Math.round(width * 0.24))} rotate={-8} />
         </div>
       ) : null}
     </div>

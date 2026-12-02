@@ -9,28 +9,27 @@
 
 @layer components {
   /* ── Masthead ─────────────────────────────────────────────────────────── */
+  /* a sheet laid on the paper just under the header (inset, rounded at the top), not a wall of
+   * colour (D-094) */
   .ix-head {
     --perf: 8px;
     position: relative;
     overflow: hidden;
+    margin: calc(var(--head-h, 4.75rem) + env(safe-area-inset-top)) clamp(0.5rem, 0.1rem + 1.6vw, 1.5rem) 0;
+    border-radius: var(--r-sheet) var(--r-sheet) 0 0;
     -webkit-mask: radial-gradient(circle at 50% 100%, transparent var(--perf), #000 calc(var(--perf) + 0.5px)) bottom / calc(var(--perf) * 3) 100% repeat-x;
     mask: radial-gradient(circle at 50% 100%, transparent var(--perf), #000 calc(var(--perf) + 0.5px)) bottom / calc(var(--perf) * 3) 100% repeat-x;
   }
+  /* The brand is flat colour: the old sun glow becomes the checkered postcard edge, a strip
+   * along the masthead's foot just above the perforations */
   .ix-head__sun {
     position: absolute;
-    right: -8%;
-    bottom: -30%;
-    width: min(80vw, 44rem);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgb(255 222 140 / 0.9) 0 45%, rgb(255 222 140 / 0) 70%);
+    right: 0;
+    bottom: calc(var(--perf) * 2.2);
+    left: 0;
+    height: 0.6rem;
+    background: var(--pattern-edge) 0 0 / 1.2rem 1.2rem;
     pointer-events: none;
-  }
-  .ix-head--sea .ix-head__sun {
-    background: radial-gradient(circle, rgb(183 197 214 / 0.3) 0 40%, rgb(183 197 214 / 0) 70%);
-  }
-  .ix-head--sky .ix-head__sun {
-    background: radial-gradient(circle, rgb(240 190 110 / 0.28) 0 45%, rgb(240 190 110 / 0) 70%);
   }
   .ix-head__inner {
     position: relative;
@@ -40,7 +39,7 @@
     gap: 2.5rem;
     /* each step is the smaller of a width-based and a height-based size: a wide but short
      * laptop screen gets a shorter masthead, so the page's main button stays above the fold */
-    padding-top: calc(var(--head-h, 4.75rem) + clamp(1.25rem, min(1rem + 3.5vw, 5svh), 3.75rem));
+    padding-top: clamp(1.75rem, min(1.25rem + 3.5vw, 6svh), 4rem);
     padding-bottom: clamp(5.5rem, min(5rem + 5vw, 13svh), 9rem);
   }
   @media (min-width: 60rem) {
@@ -83,9 +82,6 @@
     font-weight: 500;
     line-height: 1.5;
     animation: ix-rise 640ms var(--ease-out-strong) 300ms backwards;
-  }
-  :is(.ix-head--sea, .ix-head--sky) .ix-head__lede {
-    color: color-mix(in srgb, var(--paper) 92%, transparent);
   }
   .ix-head__art {
     position: relative;
@@ -190,7 +186,7 @@
     flex-direction: column;
     gap: 1.5rem;
   }
-  /* "Dear Saudade," in the script hand, at the top of the message side */
+  /* "Dear Suente," in the script hand, at the top of the message side */
   .ix-dear {
     font-family: var(--ff-script);
     font-size-adjust: var(--fsa-script);
@@ -502,38 +498,98 @@
     transition: background-size 520ms var(--ease-in-out-strong);
   }
 
-  /* ── 404: returned to sender ──────────────────────────────────────────── */
+  /* ── 404: returned to sender, a postcard laid on the paper (D-094) ─────── */
   .ix-404 {
-    --perf: 9px;
     position: relative;
+    isolation: isolate;
     overflow: hidden;
+    padding-top: var(--head-h, 4.75rem);
     text-align: center;
-    -webkit-mask: radial-gradient(circle at 50% 100%, transparent var(--perf), #000 calc(var(--perf) + 0.5px)) bottom / calc(var(--perf) * 3) 100% repeat-x;
-    mask: radial-gradient(circle at 50% 100%, transparent var(--perf), #000 calc(var(--perf) + 0.5px)) bottom / calc(var(--perf) * 3) 100% repeat-x;
   }
   .ix-404__inner {
-    position: relative;
-    z-index: 2;
-    padding-top: calc(var(--head-h, 4.75rem) + clamp(3.5rem, 2rem + 4vw, 5.5rem));
-    padding-bottom: clamp(4.5rem, 3rem + 5vw, 7rem);
+    padding-block: clamp(3.5rem, 2rem + 4vw, 5.5rem) clamp(3.5rem, 2rem + 4vw, 5rem);
   }
-  .ix-404__ll {
+  .ix-404__stage {
     position: relative;
-    display: inline-block;
-    margin-top: 0.1em;
-    font-size: clamp(5.5rem, 3rem + 14vw, 13rem);
+    max-width: 44rem;
+    margin-inline: auto;
+  }
+  /* a Faded Blue striped card under the postcard, showing an edge (p.19) */
+  .ix-404__under {
+    position: absolute;
+    inset: 0;
+    border-radius: 4px;
+    outline: 8px solid var(--paper-raised);
+    outline-offset: -8px;
+    box-shadow: var(--elev-card);
+    translate: 3% 4%;
+    rotate: 5deg;
+  }
+  .ix-404__tape {
+    --tape: var(--brand-gold);
+    position: absolute;
+    top: -0.9rem;
+    left: 50%;
+    z-index: 2;
+    translate: -50% 0;
+    rotate: -2deg;
+    font-size: clamp(0.8rem, 0.7rem + 0.35vw, 1rem);
+  }
+  .ix-404__card {
+    --edge: 0.7rem;
+    position: relative;
+    padding: clamp(2.5rem, 1.8rem + 3vw, 3.75rem) clamp(1.1rem, 0.2rem + 3.6vw, 3.25rem) clamp(2.25rem, 1.6rem + 2.4vw, 3rem);
+    border-radius: 3px;
+    box-shadow: var(--elev-lifted);
+    rotate: 1deg;
+  }
+  .ix-404__greet {
+    display: block;
+    font-size: clamp(1.7rem, 1.1rem + 2.4vw, 3rem);
+    line-height: 1.15;
+    color: var(--ink-soft);
+  }
+  .ix-404__word {
+    margin-top: 0.15em;
+    font-size: clamp(2.9rem, 1.2rem + 7vw, 6rem);
+    line-height: 0.95;
+    color: var(--ink);
   }
   .ix-404__mark {
     position: absolute;
-    top: 50%;
-    left: 50%;
-    width: clamp(8rem, 5rem + 12vw, 13rem);
-    translate: -50% -50%;
-    animation: ix-thunk 420ms var(--ease-out-strong) 1100ms backwards;
+    top: clamp(-2.5rem, -1rem - 2vw, -1.5rem);
+    right: clamp(-2.25rem, -0.5rem - 2vw, -1rem);
+    width: clamp(6.5rem, 4.5rem + 6vw, 9.5rem);
+    animation: ix-thunk 420ms var(--ease-out-strong) 1500ms backwards;
   }
   .ix-404__mark > svg {
     width: 100%;
     height: auto;
+  }
+  .ix-404__lede {
+    max-width: 34rem;
+    margin: 1.5rem auto 0;
+    font-size: var(--fs-lede);
+    color: var(--ink-soft);
+  }
+  .ix-404__sticker {
+    position: absolute;
+    animation: ix-stick 560ms var(--ease-settle) 1100ms backwards;
+  }
+  .ix-404__sticker--a {
+    bottom: clamp(-3rem, -1.5rem - 2vw, -2rem);
+    left: clamp(-3.5rem, -1rem - 3vw, -1.25rem);
+  }
+  .ix-404__sticker--b {
+    bottom: clamp(-2.5rem, -1rem - 2vw, -1.5rem);
+    right: clamp(-3rem, -1rem - 3vw, -1rem);
+    animation-delay: 1200ms;
+  }
+  @keyframes ix-stick {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.92) rotate(8deg);
+    }
   }
 
   /* ── Clip-path tabs (tap help) ───────────────────────────────────────── */

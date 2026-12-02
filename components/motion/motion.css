@@ -44,7 +44,7 @@
     -webkit-text-stroke: 0.03em var(--paper-raised);
     paint-order: stroke fill;
     filter: drop-shadow(0.022em 0.022em 0 var(--accent-navy)) drop-shadow(0.022em 0.022em 0 var(--accent-navy)) drop-shadow(0.018em 0.018em 0 var(--accent-navy))
-      drop-shadow(0 0.16em 0.18em rgb(19 30 36 / 0.22));
+      drop-shadow(0 0.16em 0.18em rgb(63 13 22 / 0.22));
     animation: ll-land 680ms var(--ease-settle) both;
     animation-delay: calc(var(--ll-delay, 0ms) + var(--i, 0) * 55ms);
   }
@@ -219,14 +219,14 @@
     width: 7px;
     translate: -50% 0;
     border-radius: 4px;
-    background: linear-gradient(90deg, #7d6b5c, #e4d9c8 45%, #7d6b5c);
+    background: linear-gradient(90deg, var(--ink-faded), var(--paper-shadow) 45%, var(--ink-faded));
   }
   .rk__base {
     width: calc(var(--card-w) * 1.5);
     height: 1.1rem;
     margin-top: -0.4rem;
     border-radius: 50%;
-    background: radial-gradient(closest-side, rgb(19 30 36 / 0.35), transparent);
+    background: radial-gradient(closest-side, rgb(63 13 22 / 0.35), transparent);
   }
   .rk__controls {
     display: flex;

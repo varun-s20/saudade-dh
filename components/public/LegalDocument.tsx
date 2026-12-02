@@ -4,7 +4,7 @@ import { PageMasthead } from "./Interior";
 import { PublicShell } from "./PublicShell";
 
 /**
- * /privacy and /terms (S6). We build and style the page; the WORDING comes from Saudade (their
+ * /privacy and /terms (S6). We build and style the page; the WORDING comes from Suente (their
  * lawyer or a service like Termly), CLIENT_GUIDE §10, OPEN_QUESTIONS O14, and lives in
  * content/legal.ts. A section with paragraphs shows them; an empty one shows a clearly marked
  * placeholder, and so does the date until it is supplied. Never write legal text ourselves.
@@ -17,7 +17,7 @@ export function LegalDocument({ doc }: { doc: LegalDoc }) {
       .replace(/^-|-$/g, "");
   const complete = wordingSupplied(doc);
   return (
-    <PublicShell headTone="light">
+    <PublicShell>
       <PageMasthead
         tone="sky"
         eyebrow={`${site.name} · The fine print`}
@@ -51,7 +51,7 @@ export function LegalDocument({ doc }: { doc: LegalDoc }) {
                 {doc.intro}{" "}
                 {doc.draft
                   ? "It is being reviewed and may change before it takes effect."
-                  : "The wording will be supplied by Saudade (a lawyer or a service like Termly) and dropped in here, section by section."}
+                  : "The wording will be supplied by Suente (a lawyer or a service like Termly) and dropped in here, section by section."}
               </p>
             </div>
           )}
@@ -99,7 +99,7 @@ function Placeholder({ inline, children }: { inline?: boolean; children?: string
   return (
     <div className="mt-3 rounded-soft border-2 border-dashed border-ink/25 bg-paper px-4 py-4">
       <p className="postal-label text-ink-faded">Placeholder</p>
-      <p className="mt-1 text-ink-soft">Wording to be supplied by Saudade (lawyer or a service like Termly).</p>
+      <p className="mt-1 text-ink-soft">Wording to be supplied by Suente (lawyer or a service like Termly).</p>
       {/* Faint "lines of text to come" so the page shows its finished rhythm. */}
       <div aria-hidden className="mt-4 space-y-2.5">
         <span className="block h-2 w-full bg-paper-shadow/60" />

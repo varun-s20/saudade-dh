@@ -1,5 +1,6 @@
 import { Postmark } from "@/components/paper/Postmark";
 import { cn } from "@/lib/utils/cn";
+import { site } from "@/config/site";
 
 /**
  * The printed code card from the box, drawn in real type (decorative; copy beside it explains).
@@ -15,7 +16,7 @@ export function CodeCard({ className }: { className?: string }) {
       )}
     >
       <div className="flex items-start justify-between">
-        <span className="font-display text-[clamp(1.35rem,1rem+1.4vw,1.85rem)] leading-none font-black tracking-[-0.045em]">saudade</span>
+        <span className="font-display text-[clamp(1.35rem,1rem+1.4vw,1.85rem)] leading-none tracking-[0.02em]">Suente</span>
         <span className="grid aspect-[5/6] w-[15%] place-items-center bg-cobalt text-rose shadow-stamp">
           <svg viewBox="0 0 24 24" className="w-[62%]" fill="currentColor">
             <path d="M12 21s-7.5-4.6-9.4-9.3C1.2 8.2 3.4 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.6 0 5.8 3.7 4.4 7.2C19.5 16.4 12 21 12 21z" />
@@ -31,11 +32,11 @@ export function CodeCard({ className }: { className?: string }) {
       </p>
       <div className="absolute inset-x-[6%] bottom-[8%] flex items-end justify-between gap-4 border-t-2 border-ink/10 pt-[3%]">
         <span className="text-[0.7rem] leading-snug text-ink-faded sm:text-xs">
-          Enter it at <b className="font-semibold text-ink-soft">saudade.example/claim</b>
+          Enter it at <b className="font-semibold text-ink-soft">{site.displayDomain}/claim</b>
           <br />
           It never expires.
         </span>
-        <Postmark variant="circle" size={46} rotate={-12} place="SAUDADE" ink="red" opacity={0.6} />
+        <Postmark variant="circle" size={46} rotate={-12} place="SUENTE" ink="red" opacity={0.6} />
       </div>
     </div>
   );

@@ -1,0 +1,67 @@
+/*
+ * Suente brand pieces: stickers, the stamped headline, the submark, the script logo.
+ * Plain global CSS with an `sd-` prefix (the turbopack CSS rule disables CSS Modules). Tokens only.
+ */
+@layer theme, base, components, utilities;
+
+@layer components {
+  /* A sticker lies on the paper: a soft shadow under its colour block */
+  .sd-sticker {
+    display: block;
+    max-width: none;
+    filter: drop-shadow(0 1px 0.5px rgb(63 13 22 / 0.18)) drop-shadow(0 6px 8px rgb(63 13 22 / 0.16));
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .sd-submark {
+    display: block;
+    max-width: none;
+    filter: drop-shadow(0 2px 2px rgb(63 13 22 / 0.18)) drop-shadow(0 10px 14px rgb(63 13 22 / 0.18));
+    user-select: none;
+  }
+  .sd-scriptlogo {
+    display: inline-block;
+    aspect-ratio: 759 / 230;
+    background-color: currentColor;
+    -webkit-mask: url("/brand/suente-script.svg") center / contain no-repeat;
+    mask: url("/brand/suente-script.svg") center / contain no-repeat;
+  }
+
+  /* ── The stamped headline ── */
+  .sd-stamped {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 0.28em;
+  }
+  .sd-stamped--stacked {
+    flex-direction: column;
+    align-items: center;
+    row-gap: 0;
+  }
+  .sd-stamped__word {
+    display: inline-flex;
+    white-space: nowrap;
+  }
+  .sd-stamped__ch {
+    display: inline-block;
+    rotate: var(--r);
+    translate: 0 var(--y);
+  }
+  .sd-stamped--in .sd-stamped__ch {
+    animation: sd-stamp-press 360ms var(--ease-out-strong) var(--d) backwards;
+  }
+  @keyframes sd-stamp-press {
+    0% {
+      opacity: 0;
+      scale: 1.35;
+    }
+    35% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+}

@@ -20,11 +20,13 @@
    * under the pointer (no hover flicker at the edges, no press that slips off and loses the click).
    * Only translate/scale/filter/background-color transition, never `all`. ─── */
   .sd-ink {
+    /* Burgundy Ink face, printed slightly off register over a Faded Blue shadow (the checkered
+     * edge's pair; a Terracotta shadow beside the burgundy was the loudest thing on a page) */
     --face: var(--accent-red);
     --face-hover: var(--accent-red-ink);
     --fg: var(--paper-raised);
     --line: var(--ink);
-    --shade: var(--accent-navy);
+    --shade: var(--print-shade);
     --cut: 0.625rem;
     position: relative;
     isolation: isolate;
@@ -41,9 +43,9 @@
     color: var(--fg);
     filter: drop-shadow(3px 3px 0 var(--shade));
     font-family: var(--ff-ui);
-    font-size: 1rem;
+    font-size: 1.05rem;
     font-weight: 700;
-    letter-spacing: 0;
+    letter-spacing: 0.01em;
     line-height: 1.15;
     text-decoration: none;
     user-select: none;
@@ -201,27 +203,28 @@
     filter: none;
   }
 
-  /* Secondary: postcard white with a sepia outline */
+  /* Secondary: paper with a burgundy outline, on the same Faded Blue print */
   .sd-ink--secondary {
     --face: var(--paper-raised);
-    --face-hover: var(--paper);
+    --face-hover: var(--brand-cream);
     --fg: var(--ink);
+    --shade: var(--print-shade);
   }
 
-  /* Ink: navy, with a coral shadow */
+  /* Ink: Burgundy with a Golden Love shadow (for a Faded Blue field, where blue would vanish) */
   .sd-ink--ink {
     --face: var(--accent-navy);
-    --face-hover: #2a4a7c;
+    --face-hover: var(--accent-red-ink);
     --fg: var(--paper-raised);
-    --shade: var(--accent-red);
+    --shade: var(--brand-gold);
   }
 
-  /* Paper: postcard white on colour fields, mustard shadow */
+  /* Paper: paper on colour fields, a Golden Love shadow */
   .sd-ink--paper {
     --face: var(--paper-raised);
-    --face-hover: var(--paper);
+    --face-hover: var(--brand-cream);
     --fg: var(--ink);
-    --shade: var(--accent-ochre);
+    --shade: var(--brand-gold);
   }
 
   .sd-ink--danger {
@@ -247,17 +250,19 @@
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 0.3em;
-    text-decoration-color: var(--accent-red);
+    text-decoration-color: var(--brand-terracotta);
     transition: text-decoration-color var(--dur-ui) ease;
   }
   .sd-ink--quiet .sd-ink__arrow {
-    color: var(--accent-red);
+    color: var(--accent-terracotta-ink);
   }
-  :where(.band-cobalt, .band-sea, .band-ink, .band-sky) .sd-ink--quiet .sd-ink__label {
-    text-decoration-color: var(--accent-ochre);
+  /* On the light fields the quiet link's rule and arrow take the ink, so Terracotta never sits on
+   * Golden Love or Faded Blue */
+  :where(.band-sky, .band-cobalt, .band-mist, .band-sea, .band-sunset, .band-dusk, .band-gold) .sd-ink--quiet .sd-ink__label {
+    text-decoration-color: currentColor;
   }
-  :where(.band-cobalt, .band-sea, .band-ink, .band-sky) .sd-ink--quiet .sd-ink__arrow {
-    color: var(--accent-ochre);
+  :where(.band-sky, .band-cobalt, .band-mist, .band-sea, .band-sunset, .band-dusk, .band-gold) .sd-ink--quiet .sd-ink__arrow {
+    color: currentColor;
   }
   @media (hover: hover) and (pointer: fine) {
     .sd-ink--quiet:hover .sd-ink__label {
@@ -268,10 +273,29 @@
     translate: none;
   }
 
-  /* On colour bands, the outlined button turns postcard-white with a mustard shadow */
-  :where(.band-cobalt, .band-sea, .band-ink, .band-sky) .sd-ink--secondary {
-    --line: var(--ink);
-    --shade: var(--accent-ochre);
+  /* On Burgundy a burgundy button would vanish: it prints in paper over Terracotta, Golden Love on
+   * hover; the outlined one keeps its paper face over Golden Love; the quiet link rules in gold */
+  :where(.band-burgundy) .sd-ink:not(.sd-ink--secondary, .sd-ink--paper, .sd-ink--quiet, .sd-ink--danger, .sd-ink--ink) {
+    --face: var(--paper-raised);
+    --face-hover: var(--brand-gold);
+    --fg: var(--ink);
+    --shade: var(--brand-terracotta);
+  }
+  :where(.band-burgundy) .sd-ink--secondary {
+    --shade: var(--brand-gold);
+  }
+  :where(.band-burgundy) .sd-ink--quiet .sd-ink__label {
+    text-decoration-color: var(--brand-gold);
+  }
+  :where(.band-burgundy) .sd-ink--quiet .sd-ink__arrow {
+    color: var(--brand-gold);
+  }
+  /* On Terracotta the quiet link takes the deep ink, rule and arrow */
+  :where(.band-terracotta) .sd-ink--quiet .sd-ink__label {
+    text-decoration-color: currentColor;
+  }
+  :where(.band-terracotta) .sd-ink--quiet .sd-ink__arrow {
+    color: currentColor;
   }
 
   .sd-ink--sm {
@@ -506,5 +530,17 @@
   }
   html[data-motion="reduce"] :is(.sd-ink__spin, .sd-progress__sweep, .sd-loader__orbit, .sd-loader__dot) {
     animation: none !important;
+  }
+}
+
+/* ── The Suente wordmark (components/ui/Logo.tsx): the primary logo painted through a mask, so
+ * it prints in the current text colour. 772 × 155 artwork. ─── */
+@layer components {
+  .sd-wordmark {
+    display: block;
+    aspect-ratio: 772 / 155;
+    background-color: currentColor;
+    -webkit-mask: url("/brand/suente-wordmark.svg") center / contain no-repeat;
+    mask: url("/brand/suente-wordmark.svg") center / contain no-repeat;
   }
 }

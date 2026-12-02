@@ -1055,6 +1055,67 @@ that holds at 375 px with images blocked. Words live once in `lib/email/template
 is never stored or returned by the API (it carries the private link or code). Images and links use
 `PUBLIC_APP_ORIGIN`, else the address the request came in on.
 
+
+### D-093 · The Suente rebrand (Brand Presentation, 17/11/2026)
+The client renamed the brand **Suente** and sent the branding manager's suite (01 Dec). The site now follows it:
+- **Colour:** the six brand colours exactly (Vintage Paper `#f6e8df`, Worn Sage `#bdd1b9`, Terracotta Postcard
+  `#df7551`, Faded Blue `#acc0eb`, Burgundy Ink `#5f1723`, Golden Love `#f3cf70`), flat, never in gradients.
+  Burgundy is the ink for all text and the call to action. Old token names are kept and re-pointed
+  (`--accent-navy`/`--accent-cobalt` = Burgundy, `--accent-sky` = Faded Blue, now a LIGHT field with burgundy
+  text), so every screen re-skins from `styles/tokens.css`. Burgundy on Terracotta is 4.2:1, so small text on
+  Terracotta uses `--ink-deep` (5.3:1).
+- **Type:** Gryphius MVB (titles, capitals), Emmascript MVB Std (subheadings, script words, the sender's hand),
+  FreeSerif (body and interface). FreeSerif is self-hosted (GNU FreeFont). The two MVB faces are commercial and
+  need a web licence, so the open look-alikes IM Fell English SC and La Belle Aurore stand in until the files
+  arrive (OPEN_QUESTIONS O16); the swap is two loaders in `app/fonts.ts`. Numbers (stats, counts, dates) are set
+  in FreeSerif bold, because the display face's old-style "1" reads as "I".
+- **Logo suite:** the primary wordmark, the script logo and the submark were exported as vectors from the
+  presentation (`public/brand/`, mapped in `config/brand.ts`). The header and footer show the wordmark (a mask,
+  so it takes the text colour); the favicon is the submark's stamped S; the emails use the wordmark and the seal.
+- **Brand assets:** the six sticker illustrations (`public/brand/stickers/`), the harlequin diamonds, the cabana
+  stripes and the checkered postcard edge (`--pattern-*`, `band-harlequin`, `band-stripes`, `edge-checker`).
+- **Home page:** the hero is now a postcard with the checkered edge on harlequin wrapping paper, "MISSES YOU"
+  stamped on letter by letter at the logo's own angles (`<StampedWord>`), with the stickers laid round it. The
+  biplane, the sunburst skies and the photo-filled large letters are retired from the public pages. The 404 is
+  rebuilt the same way ("Return to sender").
+- **Stamps:** Letter = the typewriter sticker, Song = the record player, each on its stamp's colour. The suite
+  has no camera or wireless, so Photos and Voice carry a camera and a cathedral radio drawn by us in the same
+  sticker style (O4 asks the branding manager for matching ones).
+- **Name:** "Suente" in every visible string, page title, postmark, email and the legal drafts. **Kept on
+  purpose:** the `SAUD-` code prefix (already on printed cards and in the database; O17), the code-hash context
+  `saudade/code/v1` (changing it would invalidate every stored code), the admin cookie and CSRF header names,
+  browser storage keys, and the `saudade.example` placeholder chip domain the launch checks look for. Copy that
+  shows a domain uses `site.displayDomain` (hellosuente.com until the chip domain is set).
+
+### D-094 · Vibrant, never loud: how the brand colour is spent (2026-12-02)
+The first pass of D-093 used the palette at full strength everywhere: a full-width Terracotta harlequin hero,
+Burgundy bands (help masthead, footer, admin, the recipient's desk), Terracotta stat and help bands. The client
+found it "too in the face". Rereading the presentation (moodboard p.04, assets pp.13–14, social p.17, mockups
+pp.19–21): the paper carries the page, Burgundy is mostly the *ink*, and colour arrives on the things laid on the
+paper. A second pass then went too far the other way ("too subtle with burgundy"), so the strong colours came
+back in a few chosen places. The rule, now in `styles/tokens.css`:
+- **Paper carries the page.** Vintage Paper and its tints are the ground of most screens.
+- **Light fields as sheets.** Sage, Blue and Gold lay soft fields, one per screen, inset and rounded (`sheet`),
+  with cream cards on them (p.17): Wish on Blue, the stats on Gold, the year's seasons through Blue → paper →
+  Sage → Gold → Blue, interior mastheads, the sender's desk (Sage), the recipient's desk (Blue, p.20).
+- **Burgundy fields, on purpose:** the four stamps and the footer (`band-burgundy`: cream text, Golden Love
+  script word, paper buttons over Terracotta). The footer keeps the approved layout, with the full-width
+  wordmark in two tones, Faded Blue over a Terracotta print. (Tried and dropped for the footer: pale paper,
+  harlequin under a cream card, Terracotta with a harlequin strip or a fade. The client chose Burgundy.)
+  `band-terracotta` stays available for a single Terracotta field.
+- **Strong colour on objects:** the three how-it-works postcards are three colours (Terracotta, Burgundy, Faded
+  Blue), each in a checkered edge that shows against it; Terracotta on stickers, stamps, washi tape, the harlequin swing
+  tag and envelope liner, and the matchbox checks under the seal on "Private by design" (p.20).
+- **The washi tape band (p.13)** between the occasions and the year: Faded Blue (the signature) and Terracotta
+  (stamped SUENTE) crossing in an X, the cream sticker roll laid over both; each runs on slowly, the stickers fastest.
+- **Old names can't turn loud by accident:** `band-cobalt`/`band-sea`/`band-ink`/`band-sunset`/`band-dusk`
+  resolve to light fields; the strong fields have their own names.
+- **Script words take the same ink** as the capitals (Golden Love on Burgundy); section kickers are the
+  presentation's cream label chip (`kicker`, pp.08, 16).
+- **Hard print shadows are Faded Blue** (`--print-shade`, the checkered edge's pair), cream on blue fields,
+  Terracotta on Burgundy.
+- **Hero / 404:** the postcard lies on the paper over a striped card and a harlequin swing tag, held by washi
+  tape (`tape`), the stickers round it.
 ## Sender & recipient build + integration (2026-10-08)
 
 ### D-041 · Prototype media stored as bytes, not Blobs

@@ -1,4 +1,4 @@
-# ASSETS — Saudade prototype asset register
+# ASSETS — Suente asset register
 
 Every third-party or generated asset in the prototype is listed here with its source, author and licence.
 **Golden rule: licensed or self-made assets only, and record every source.** If an asset has no row in
@@ -27,9 +27,19 @@ this file, it does not ship.
 
 ## Fonts
 
-Direction F, "Wish You Were Here" (DECISIONS D-060, D-064). Every family comes from Google Fonts and
-is loaded with `next/font/google`, which self-hosts the files at build time: visitors' browsers make
-no runtime requests to Google, and the OFL allows this bundling.
+The Suente brand suite (DECISIONS D-093, Brand Presentation p.10). Loaded in `app/fonts.ts`; every file is
+self-hosted at build time, so visitors' browsers make no runtime requests to a font service.
+
+| Asset | Used for | Source / author | Licence | Notes |
+| --- | --- | --- | --- | --- |
+| **FreeSerif** (Regular, Italic, Bold, Bold Italic) | Supporting font: body copy, the interface, labels, and numbers (`--ff-ui`, `--ff-postal`, `--ff-figures`) | GNU FreeFont 20120503, [ftp.gnu.org/gnu/freefont](https://ftp.gnu.org/gnu/freefont/) (`freefont-otf-20120503.tar.gz`). Subset to Latin + punctuation and converted to WOFF2 with fontTools: `styles/fonts/freeserif-*.woff2` (30–37 KB each) | [GNU GPL v3 with the font exception](https://www.gnu.org/software/freefont/license.html): embedding the font in a document (a web page) does not make the page GPL. Licence text: `styles/fonts/FREEFONT-COPYING.txt` | Downloaded 2026-12-02. The presentation names it "FreeSerif Medium"; FreeFont ships Regular, which is the same design. |
+| **IM Fell English SC** | **Stand-in** for the primary font Gryphius MVB: headers and titles (`--ff-display`) | [fonts.google.com/specimen/IM+Fell+English+SC](https://fonts.google.com/specimen/IM+Fell+English+SC). Designer: Igino Marini | [SIL Open Font License 1.1](https://openfontlicense.org/open-font-license-official-text/) | Until the Gryphius MVB web licence arrives (OPEN_QUESTIONS O16). |
+| **La Belle Aurore** | **Stand-in** for the secondary font Emmascript MVB Std: subheadings, script words, the sender's hand (`--ff-script`, `--ff-hand`) | [fonts.google.com/specimen/La+Belle+Aurore](https://fonts.google.com/specimen/La+Belle+Aurore). Designer: Kimberly Geswein | [SIL Open Font License 1.1](https://openfontlicense.org/open-font-license-official-text/) | Until the Emmascript MVB Std web licence arrives (O16). |
+| *Gryphius MVB*, *Emmascript MVB Std* | The brand's primary and secondary fonts | MVB Fonts (also on Adobe Fonts) | **Commercial: a web licence is needed. Not shipped.** The copies embedded in the presentation PDF are not licensed for the website and must not be extracted. | Swap in `app/fonts.ts` when the licensed `.woff2` files are supplied; add the licence terms here. |
+
+### Retired fonts (pre-brand build)
+
+Direction F, "Wish You Were Here" (DECISIONS D-060, D-064), replaced by the brand suite on 2026-12-02.
 
 | Asset | Used for | Source / author | Licence | Notes |
 | --- | --- | --- | --- | --- |
@@ -106,11 +116,31 @@ speaker's written consent recorded here.
 
 ---
 
+## Suente brand artwork (client-owned)
+
+From the branding manager's Brand Presentation (17/11/2026), delivered by the client on 2026-12-01. Exported
+as vectors (not traced, not redrawn) from the presentation PDF with PyMuPDF; colours normalised to the six brand
+colours. Mapped only in `config/brand.ts`.
+
+| Asset | Used for | Source / author | Licence | Notes |
+| --- | --- | --- | --- | --- |
+| `public/brand/suente-wordmark.svg` | Primary logo: header, footer, emails | Brand Presentation p.06 | Client-owned (brand identity) | Shown through a CSS mask so it takes the text colour. |
+| `public/brand/suente-script.svg` | Secondary logo | Brand Presentation p.07 | Client-owned | |
+| `public/brand/suente-submark.svg` | Submark seal: email seal | Brand Presentation p.08 | Client-owned | |
+| `app/icon.svg` | Favicon | The submark's stamped S on a Burgundy circle | Client-owned | |
+| `public/brand/stickers/{wax-seal,typewriter,postage-stamp,bouquet,envelope,record-player}.svg` | Brand illustrations: the home hero, the 404, the Letter and Song stamps | Brand Presentation p.14 | Client-owned | |
+| Harlequin, cabana stripe and checkered-edge patterns | Bands, postcard edges, labels | Rebuilt in CSS from pp.06–08, 19–21 (`--pattern-*` in `styles/tokens.css`) | Client-owned design, team-built code | |
+
+**Ask for the source files:** the presentation is the only source today. Request the logo suite and the stickers
+as the branding manager's original SVG/AI files, then replace these exports.
+
 ## Stamp artwork & heart seal
 
 | Asset | Used for | Source / author | Licence | Notes |
 | --- | --- | --- | --- | --- |
-| Placeholder stamps: Photos, Letter, Voice, Song | Stamps on the envelope and the reveal choreography | Original placeholders drawn in SVG by the team: `public/placeholders/stamps/{photos,letter,voice,song}.svg` (4–7 KB each, no external refs) | Original, team-owned | **Built.** Each is visibly marked **`PLACEHOLDER · CLIENT ART PENDING`** (+ `PLACEHOLDER_LABEL` title). Mapped only in `/config/stamps.ts`. They don't imitate real postage stamps or other brands' art. |
+| `public/stamps/letter.svg`, `song.svg` | The Letter and Song stamps | Composed by the team from the client's typewriter and record-player stickers on the stamp's brand colour | Client-owned artwork | **Built.** Mapped in `/config/stamps.ts`. |
+| `public/stamps/photos.svg`, `voice.svg` | The Photos and Voice stamps | **Interim**, drawn by the team in the stickers' style (a camera, a cathedral radio) | Original, team-owned | The suite has no camera or wireless: ask the branding manager for matching ones (O4 update). |
+| ~~Placeholder stamps: Photos, Letter, Voice, Song~~ | Retired 2026-12-02 (kept in `public/placeholders/stamps/` for reference) | Original placeholders drawn in SVG by the team | Original, team-owned | No longer mapped. |
 | Heart seal / NFC heart stamp | Seal on the envelope, sealing step and first-tap reveal | Original placeholder drawn in SVG by the team: `public/placeholders/stamps/heart-seal.svg`; the wax around it is drawn in code | Original, team-owned | **Built.** Marked placeholder. |
 | *Final stamp and seal artwork* | Replaces the rows above | **Supplied by the client** (open question **O4**: delivery date and formats, SVG or transparent PNG @2x/@3x) | Client-owned. Record the licence or assignment terms when it is delivered | Swap only in `/config/stamps.ts`, then update this table. |
 
@@ -126,7 +156,7 @@ speaker's written consent recorded here.
 
 | Asset | Used for | Source / author | Licence | Notes |
 | --- | --- | --- | --- | --- |
-| `public/email/logo.png`, `postmark.png`, `airmail.png` | The header, postmark and airmail stripe of every email (`lib/email/html.ts`) | Drawn by `scripts/email-assets.mjs` from the site's own logo mark, colours and Nanum Pen Script (SIL OFL 1.1) | Original, team-owned | PNG at 2×: Gmail can't show SVG. Re-run the script after the rebrand. |
+| `public/email/logo.png`, `postmark.png`, `airmail.png` | The header wordmark, the seal and the checkered edge of every email (`lib/email/html.ts`) | Drawn by `scripts/email-assets.mjs` from `public/brand/` (wordmark, submark) and the brand colours | Client-owned artwork | PNG at 2×: Gmail can't show SVG. Re-run the script if the brand art changes. |
 
 ---
 

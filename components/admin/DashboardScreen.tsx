@@ -51,7 +51,7 @@ export function DashboardScreen() {
   return (
     <>
       <PageHeader
-        eyebrow="Saudade admin"
+        eyebrow="Suente admin"
         title="Overview"
         description="Every envelope, from the factory run to the first tap."
         actions={

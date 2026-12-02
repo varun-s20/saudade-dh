@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "How to tap" };
 /** S5: how to open the envelope with a phone (iPhone banner, Android NFC), and what to try next. */
 export default function TapHelpPage() {
   return (
-    <PublicShell headTone="light">
+    <PublicShell>
       <PageMasthead
         tone="sea"
         eyebrow="Help · Opening the envelope"

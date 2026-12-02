@@ -269,16 +269,18 @@
 }
 
 /*
- * ── The footer (D-078): the approved layout (D-060) in the site's own language ───────────
- * A navy linen band (`band-ink`) with a perforated top edge, a postmark's wavy cancellation
- * lines over the weave, block capitals with a script word, typewritten labels, and the site's
- * ticket button. Tokens only.
+ * ── The footer (D-078, D-094): the approved layout (D-060) in the site's own language ───────
+ * A Burgundy Ink band (`band-burgundy`) with a perforated top edge, a postmark's wavy
+ * cancellation lines over it, stamped capitals in cream with a Golden Love script word, serif
+ * labels, the site's ticket button (paper over Terracotta on this band), and the wordmark in
+ * Faded Blue over a Terracotta print. Tokens only.
  */
 @layer components {
   .ft {
     --perf: 9px;
     position: relative;
     isolation: isolate;
+    margin-top: clamp(2rem, 1rem + 4vw, 4rem);
     -webkit-mask: radial-gradient(circle at 50% 0, transparent var(--perf), #000 calc(var(--perf) + 0.5px)) top / calc(var(--perf) * 3) 100% repeat-x;
     mask: radial-gradient(circle at 50% 0, transparent var(--perf), #000 calc(var(--perf) + 0.5px)) top / calc(var(--perf) * 3) 100% repeat-x;
   }
@@ -288,7 +290,7 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='44' fill='none' stroke='%23fffbf4' stroke-opacity='.07' stroke-width='1.3'%3E%3Cpath d='M0 5.5q40-9 80 0t80 0 80 0 80 0M0 16.5q40-9 80 0t80 0 80 0 80 0M0 27.5q40-9 80 0t80 0 80 0 80 0M0 38.5q40-9 80 0t80 0 80 0 80 0'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='44' fill='none' stroke='%23f6e8df' stroke-opacity='.06' stroke-width='1.3'%3E%3Cpath d='M0 5.5q40-9 80 0t80 0 80 0 80 0M0 16.5q40-9 80 0t80 0 80 0 80 0M0 27.5q40-9 80 0t80 0 80 0 80 0M0 38.5q40-9 80 0t80 0 80 0 80 0'/%3E%3C/svg%3E");
     background-size: 320px 44px;
     pointer-events: none;
   }
@@ -298,19 +300,17 @@
   }
   .ft-lede {
     font-size: var(--fs-lede);
-    color: color-mix(in srgb, var(--paper) 82%, transparent);
+    color: color-mix(in srgb, var(--paper) 86%, transparent);
   }
-  /* cream ticket, coral shadow; on hover it turns mustard (the approved footer button's colours) */
-  .ft-cta {
-    --face-hover: var(--accent-ochre);
-    --shade: var(--accent-terracotta);
+  .ft-label {
+    color: var(--brand-gold);
   }
   .ft-link {
     display: inline-flex;
     align-items: center;
     min-width: var(--tap-min);
     min-height: var(--tap-min);
-    color: color-mix(in srgb, var(--paper) 82%, transparent);
+    color: color-mix(in srgb, var(--paper) 86%, transparent);
     font-weight: 500;
     text-decoration-line: underline;
     text-decoration-color: transparent;
@@ -322,36 +322,22 @@
   }
   .ft-link:hover {
     color: var(--paper-raised);
-    text-decoration-color: var(--accent-ochre);
+    text-decoration-color: var(--brand-gold);
   }
   .ft-base {
-    border-top: 2px dashed color-mix(in srgb, var(--paper) 22%, transparent);
+    border-top: 2px dashed color-mix(in srgb, var(--paper) 24%, transparent);
     font-size: 0.875rem;
     line-height: 1.25rem;
-    color: color-mix(in srgb, var(--paper) 72%, transparent);
+    color: color-mix(in srgb, var(--paper) 74%, transparent);
   }
-  /* The giant wordmark: large-letter capitals, cream on an extruded coral side */
+  /* The giant wordmark in two tones: the primary logo in Faded Blue printed over a Terracotta
+   * offset, cropped by the page edge (a drop-shadow on the wrapper, since the logo is a mask) */
   .ft-mark {
-    margin: 0 0 -0.12em;
-    font-family: var(--ff-display);
-    font-weight: 400;
-    font-size: clamp(3.4rem, 16.8vw, 15.5rem);
-    line-height: 0.82;
-    letter-spacing: -0.01em;
-    text-transform: uppercase;
-    color: var(--paper-raised);
-    white-space: nowrap;
-    text-align: center;
-    text-shadow:
-      1px 1px 0 var(--accent-terracotta),
-      2px 2px 0 var(--accent-terracotta),
-      3px 3px 0 var(--accent-terracotta),
-      4px 4px 0 var(--accent-terracotta),
-      5px 5px 0 var(--accent-terracotta),
-      6px 6px 0 var(--accent-terracotta),
-      7px 7px 0 var(--accent-terracotta),
-      8px 8px 0 var(--accent-terracotta),
-      9px 9px 0 var(--accent-terracotta),
-      10px 10px 0 var(--accent-terracotta);
+    margin-bottom: -2.2%;
+    color: var(--brand-blue);
+    filter: drop-shadow(0.35rem 0.35rem 0 var(--brand-terracotta));
+  }
+  .ft-mark .sd-wordmark {
+    width: 100%;
   }
 }

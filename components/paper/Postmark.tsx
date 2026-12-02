@@ -16,7 +16,7 @@ export type PostmarkInk = "postmark" | "red" | "terracotta";
 export interface PostmarkProps {
   /** ISO date ("2026-10-08…") printed in the ring as "08 OCT / 2026", or preformatted text. Omit for an undated mark. */
   date?: string;
-  /** Text around the ring (top arc), e.g. "SAUDADE · BY HAND". */
+  /** Text around the ring (top arc), e.g. "SUENTE · BY HAND". */
   place?: string;
   /** "circle" = round cancellation; "wavy" = circle + wavy cancellation lines; "new" = small "NEW" mark. */
   variant?: "circle" | "wavy" | "new";
@@ -95,7 +95,7 @@ function wavyLines(x0: number, seed: number): string {
 
 export function Postmark({
   date,
-  place = "SAUDADE",
+  place = "SUENTE",
   variant = "circle",
   size = 88,
   rotate = 0,

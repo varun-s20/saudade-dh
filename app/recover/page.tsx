@@ -6,6 +6,7 @@ import { MailLoop } from "@/components/public/MailLoop";
 import { PublicShell } from "@/components/public/PublicShell";
 import { RecoverForm } from "@/components/public/RecoverForm";
 import { Stamp } from "@/components/stamps/Stamp";
+import { site } from "@/config/site";
 
 export const metadata: Metadata = { title: "Find your link" };
 
@@ -32,7 +33,7 @@ export default function RecoverPage() {
             <>
               <div className="ix-sidetop">
                 <InView effect="thunk" delay={300} className="pt-2">
-                  <Postmark variant="wavy" size={84} rotate={-8} place="SAUDADE · RESENT" ink="postmark" />
+                  <Postmark variant="wavy" size={84} rotate={-8} place="SUENTE · RESENT" ink="postmark" />
                 </InView>
                 <StampBox className="shrink-0">
                   <Stamp kind="letter" width={76} rotate={-4} />
@@ -41,14 +42,14 @@ export default function RecoverPage() {
               <AddressLines
                 items={[
                   ["To", <span key="to" className="ix-hand mt-0! block">you, again</span>],
-                  ["Your private link", <span key="l" className="font-postal font-bold tracking-wide text-ink">saudade.example/s/•••••</span>],
+                  ["Your private link", <span key="l" className="font-postal font-bold tracking-wide text-ink">{site.displayDomain}/s/•••••</span>],
                   ["Delivery", "By email, usually within a minute or two."],
                 ]}
               />
             </>
           }
         >
-          <p className="ix-dear">Dear Saudade,</p>
+          <p className="ix-dear">Dear Suente,</p>
           <p className="ix-hand">I&apos;ve lost my link. Could you send it again?</p>
           <RecoverForm />
         </PostcardSheet>
